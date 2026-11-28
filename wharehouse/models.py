@@ -1,0 +1,33 @@
+from django.db import models
+
+class WhareHouse(models.Model):
+
+    # cnpj
+    internalCode = models.CharField(
+        max_length=20,
+        null=False,
+        blank=False,
+        unique=True
+    )
+    businessName = models.CharField(
+        max_length=20,
+        null=False,
+        blank=False,
+        unique=True
+    )
+    address = models.CharField(
+        max_length=20,
+        null=False,
+        blank=False,
+    )
+    create_at = models.DateTimeField(auto_now_add=True)
+    update_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.businessName
+    
+    class Meta:
+        db_table = 'tb_wharehouse'
+        verbose_name = 'wharehouse'
+        verbose_name_plural = 'wharehouses'
+    

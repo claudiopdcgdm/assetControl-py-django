@@ -1,0 +1,30 @@
+from django import forms
+from .models import WhareHouse
+
+class WhareHouseForm(forms.ModelForm):
+
+    class Meta:
+        model = WhareHouse
+
+        fields = [
+            'internalCode',
+            'businessName',
+            'address',
+        ]
+
+        widgets = {
+            'internalCode': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Cnpj'
+            }),
+
+            'businessName': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
+
+            'address': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Paiz / Cidade'
+            }),
+        }
