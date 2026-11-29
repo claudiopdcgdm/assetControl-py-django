@@ -2,7 +2,7 @@ from django.shortcuts import render,redirect, get_object_or_404
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
 
-
+# ASSETS
 def index_asset(request):
     template_name = 'asset/index_asset.html'
     assets = Assets.objects.all().order_by('-create_at')
@@ -45,7 +45,7 @@ def details_asset(request, id):
     }
     return render(request, template_name, context)
 
-
+# TYPE_ASSETS
 def create_type_asset(request):
     template_name = 'type_asset/create_update_asset_type.html'
     assetTypes = AssetType.objects.all()
@@ -96,3 +96,10 @@ def details_type_asset(request, id):
         'assetType':assetType
     }
     return render(request, template_name, context)
+
+def delete_type_asset(request, id):
+    if request.method == 'POST':
+        assetType = get_object_or_404(AssetType, id=id)
+        assetType.delete()
+
+        return redirect('create_type_asset')

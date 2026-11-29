@@ -10,4 +10,5 @@ urlpatterns = [
     path('assetType/create/', views.create_type_asset, name='create_type_asset'),
     path('assetType/update/<int:id>/', views.update_type_asset, name='update_type_asset'),
     path('assetType/details/<int:id>/', views.details_type_asset, name='details_type_asset'),
+    path('assetType/delete/<int:id>/', views.delete_type_asset, name='delete_type_asset'),
 ]
