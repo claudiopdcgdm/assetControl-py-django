@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
+from django.http import HttpResponseForbidden
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
 
@@ -91,6 +92,8 @@ def update_type_asset(request, id):
 
 def details_type_asset(request, id):
     template_name = 'type_asset/details.html'
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return HttpResponseForbidden('Acesso não permitido.')
     assetType = get_object_or_404(AssetType, id=id)
     context = {
         'assetType':assetType

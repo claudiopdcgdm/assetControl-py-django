@@ -13,7 +13,7 @@ class AssetTypeForm(forms.ModelForm):
         widgets = {
             'descriptionType': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'ex: impressora, notebook, desktop...'
+                'placeholder': 'impressora, notebook, desktop...'
             }),
         }
 
