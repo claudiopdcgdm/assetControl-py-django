@@ -48,7 +48,7 @@ def details_asset(request, id):
 
 # TYPE_ASSETS
 def create_type_asset(request):
-    template_name = 'type_asset/create_update_asset_type.html'
+    template_name = 'type_asset/index.html'
     assetTypes = AssetType.objects.all()
 
     if request.method == 'POST':
@@ -68,7 +68,7 @@ def create_type_asset(request):
     return render(request, template_name, context)
 
 def update_type_asset(request, id):
-    template_name = 'type_asset/create_update_asset_type.html'
+    template_name = 'type_asset/index.html'
 
     assetType = get_object_or_404(AssetType, id=id)
     assetTypes = AssetType.objects.all()

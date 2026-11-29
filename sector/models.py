@@ -14,9 +14,8 @@ class Sector(models.Model):
     # posto de trabalho (bancada, checkout)
     positon = models.CharField(
         max_length=20,
-        null=True,
-        blank=True,
-        unique=True
+        null=False,
+        blank=False
     )
 
     client = models.ForeignKey(

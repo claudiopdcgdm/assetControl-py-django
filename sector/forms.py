@@ -30,6 +30,6 @@ class SectorForm(forms.ModelForm):
             }),
             
             'isActive': forms.CheckboxInput(attrs={
-                'class': 'form-control'
+                'class': 'form-check-input'
             })
         }
