@@ -1,6 +1,7 @@
 from django.db import models
 from client.models import Client
 
+
 # colaborador
 class Sector(models.Model):
     name = models.CharField(
@@ -22,7 +23,8 @@ class Sector(models.Model):
         Client,
         on_delete=models.PROTECT,
         related_name='clients',
-        null=True
+        null=True,
+        blank=True
     )
 
     
