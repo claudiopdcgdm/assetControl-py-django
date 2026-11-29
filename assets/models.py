@@ -30,6 +30,13 @@ class Assets(models.Model):
         ('desativado', 'Desativado'),
     ]
 
+    NETWORK_CHOICES = [
+        ('estatico', 'Estatico'),
+        ('reservado', 'Reservado'),
+        ('dhcp', 'DHCP'),
+    ]
+    
+
     internal_code = models.CharField(
         max_length=100,
         unique=True
@@ -47,6 +54,33 @@ class Assets(models.Model):
         blank=True
     )
 
+    network_config = models.CharField(
+        max_length=10,
+        choices=NETWORK_CHOICES,
+        null=True,
+        blank=True,
+        default='dhcp'
+    )
+
+
+    ip = models.CharField(
+        null=True,
+        max_length=20,
+        unique=True,
+        blank=True
+    )
+    
+    # comodato
+    gratuitous_loan = models.BooleanField(
+        default=False
+    )
+
+    guarantee_days = models.CharField(
+        max_length=20,
+        null=True,
+        blank=True
+    )
+
     asset_model = models.CharField(
         max_length=20,
         null=True,
@@ -60,6 +94,13 @@ class Assets(models.Model):
         unique=True
     )
 
+    manufacturer = models.CharField(
+        max_length=20,
+        null=True,
+        blank=True,
+    )
+    
+
     description = models.TextField(
         null=True,
         blank=True
@@ -72,6 +113,7 @@ class Assets(models.Model):
         blank=True,
         default='estoque'
     )
+
 
     suppliers = models.ManyToManyField(
         Suppliers,
