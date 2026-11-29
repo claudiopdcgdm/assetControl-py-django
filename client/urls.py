@@ -1,9 +1,10 @@
 from django.urls import path
-from . import views
+from .views import *
 
 urlpatterns = [
-    path('', views.index, name='client_index'),
-    # path('create/', views.create, name='create_assets'),
-    # path('update/<int:id>/', views.update, name='update_assets'),
-    # path('details/<int:id>/', views.details, name='details_assets'),
+    path('', view=index, name='client_index'),
+    path('update/<int:id>/', view=update, name="client_update"),
+    path('detail/<int:id>/', view=detail, name="client_detail"),
+    path('delete/<int:id>/', view=delete, name="client_delete"),
+
 ]

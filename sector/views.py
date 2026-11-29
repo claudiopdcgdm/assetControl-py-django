@@ -3,8 +3,8 @@ from django.http import HttpResponseForbidden
 from .models import Sector
 from .forms import SectorForm
 
-def create(request):
-    template_name = 'sector/sector.html'
+def index(request):
+    template_name = 'sector/index.html'
     sectors = Sector.objects.all()
     
     if request.method == 'POST':
@@ -12,7 +12,7 @@ def create(request):
 
         if form.is_valid():
             form.save()
-            return redirect('sector_create')
+            return redirect('sector_index')
     else:
         form = SectorForm()
     
@@ -24,7 +24,7 @@ def create(request):
     return render(request, template_name, context)
 
 def update(request, id):
-    template_name = 'sector/sector.html'
+    template_name = 'sector/index.html'
     
     sector = get_object_or_404(Sector, id=id)
     sectors = Sector.objects.all()
@@ -34,7 +34,7 @@ def update(request, id):
 
         if form.is_valid():
             form.save()
-            return redirect('sector_create')
+            return redirect('sector_index')
     else:
         form = SectorForm(instance=sector)
 
@@ -63,4 +63,4 @@ def delete(request,id):
         sector = get_object_or_404(Sector, id=id)
         sector.delete()
 
-        return redirect('sector_create')
+        return redirect('sector_index')

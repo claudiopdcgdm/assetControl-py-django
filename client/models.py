@@ -7,6 +7,11 @@ class Client(models.Model):
         ('inativo', 'Inativo'),
     ]
     
+    internal_code = models.CharField(
+        max_length=100,
+        unique=True
+    )
+    
     name = models.CharField(
         max_length=50,
         null=False,

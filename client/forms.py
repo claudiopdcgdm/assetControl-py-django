@@ -1,0 +1,32 @@
+from django import forms
+from .models import Client
+
+class ClientForm(forms.ModelForm):
+
+    class Meta:
+        model = Client
+
+        fields = [
+            'internal_code',
+            'name',
+            'status',
+        ]
+
+        widgets = {
+            'internal_code': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'cnpj'
+            }),
+            
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome'
+            }),
+            
+
+            'status': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': 'Selecione'
+            }),
+            
+        }
