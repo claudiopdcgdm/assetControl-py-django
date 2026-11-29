@@ -10,7 +10,7 @@ def index(request):
     pass
 
 def create(request):
-    template_name = 'wharehouse/create_update.html'
+    template_name = 'wharehouse/wharehouse.html'
     wharehouses = WhareHouse.objects.all()
     
     if request.method == 'POST':
@@ -30,7 +30,7 @@ def create(request):
     return render(request, template_name, context)
 
 def update(request, id):
-    template_name = 'wharehouse/create_update.html'
+    template_name = 'wharehouse/wharehouse.html'
     
     wharehouse = get_object_or_404(WhareHouse, id=id)
     wharehouses = WhareHouse.objects.all()

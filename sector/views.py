@@ -1,9 +1,10 @@
 from django.shortcuts import render,redirect, get_object_or_404
+from django.http import HttpResponseForbidden
 from .models import Sector
 from .forms import SectorForm
 
 def create(request):
-    template_name = 'sector/create_update.html'
+    template_name = 'sector/sector.html'
     sectors = Sector.objects.all()
     
     if request.method == 'POST':
@@ -23,7 +24,7 @@ def create(request):
     return render(request, template_name, context)
 
 def update(request, id):
-    template_name = 'sector/create_update.html'
+    template_name = 'sector/sector.html'
     
     sector = get_object_or_404(Sector, id=id)
     sectors = Sector.objects.all()
@@ -48,8 +49,8 @@ def update(request, id):
 def detail(request,id):
     template_name = 'sector/details.html'
     
-    # if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
-    #     return HttpResponseForbidden('Acesso não permitido.')
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+         return HttpResponseForbidden('Acesso não permitido.')
     
     sector = get_object_or_404(Sector, id=id)
     context = {
