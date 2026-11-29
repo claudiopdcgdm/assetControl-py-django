@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect, get_object_or_404
+from django.http import HttpResponseForbidden, HttpResponse
 
 # Create your views here.
 from django.shortcuts import render,get_object_or_404,redirect
@@ -9,7 +10,7 @@ def index(request):
     pass
 
 def create(request):
-    template_name = 'wharehouse/create.html'
+    template_name = 'wharehouse/create_update.html'
     wharehouses = WhareHouse.objects.all()
     
     if request.method == 'POST':
@@ -28,13 +29,44 @@ def create(request):
     
     return render(request, template_name, context)
 
- 
-   
-
-    
-
 def update(request, id):
-    pass
+    template_name = 'wharehouse/create_update.html'
+    
+    wharehouse = get_object_or_404(WhareHouse, id=id)
+    wharehouses = WhareHouse.objects.all()
+
+    if request.method == 'POST':
+        form = WhareHouseForm(request.POST, instance=wharehouse)
+
+        if form.is_valid():
+            form.save()
+            return redirect('wharehouse_create')
+    else:
+        form = WhareHouseForm(instance=wharehouse)
+
+    context = {
+        'form': form,
+        'wharehouses': wharehouses,
+        'wharehouse': wharehouses
+    }
+
+    return render(request, template_name, context)
 
 def details(request, id):
-    pass
+    template_name = 'wharehouse/details.html'
+
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+       return HttpResponseForbidden('Acesso não permitido.')
+    
+    wharehouse = get_object_or_404(WhareHouse, id=id)
+    context = {
+        'wharehouse':wharehouse
+    }
+    return render(request, template_name, context)
+
+def delete(request, id):
+    if request.method == 'POST':
+        wharehouse = get_object_or_404(WhareHouse, id=id)
+        wharehouse.delete()
+
+        return redirect('wharehouse_create')
