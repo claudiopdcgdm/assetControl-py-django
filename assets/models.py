@@ -36,6 +36,11 @@ class Assets(models.Model):
         ('dhcp', 'DHCP'),
     ]
     
+    GRATUITOS_LOAN = [
+        ('sim', 'Sim'),
+        ('nao', 'Não'),
+    ]
+    
 
     internal_code = models.CharField(
         max_length=100,
@@ -71,8 +76,12 @@ class Assets(models.Model):
     )
     
     # comodato
-    gratuitous_loan = models.BooleanField(
-        default=False
+    gratuitous_loan = models.CharField(
+        max_length=10,
+        choices=GRATUITOS_LOAN,
+        null=True,
+        blank=True,
+        default='nao'
     )
 
     guarantee_days = models.CharField(

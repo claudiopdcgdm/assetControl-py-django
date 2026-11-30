@@ -39,8 +39,6 @@
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
-
-                               
                                 
                                 <div class="col-sm-2 mb-3">
                                     <label>Número de série</label>
@@ -57,6 +55,7 @@
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
+
                                 <div class="col-sm-2 mb-3">
                                     <label>MAC</label>
                                     {{ form.mac_address }}
@@ -64,6 +63,49 @@
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Network</label>
+                                    {{ form.network_config }}
+                                    {% for error in form.network_config.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>IP</label>
+                                    {{ form.ip }}
+                                    {% for error in form.ip.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Comodato</label>
+                                    {{ form.gratuitous_loan }}
+                                    {% for error in form.gratuitous_loan.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="col-sm-2 mb-3">
+                                    <label>Garantia</label>
+                                    {{ form.guarantee_days }}
+                                    {% for error in form.guarantee_days.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="col-sm-2 mb-3">
+                                    <label>Fabricante</label>
+                                    {{ form.manufacturer }}
+                                    {% for error in form.manufacturer.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                                
+                                
+
                                 <div class="col-sm-3 mb-3">
                                     <label>Modelo</label>
                                     {{ form.asset_model }}

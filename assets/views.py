@@ -40,11 +40,20 @@ def update_asset(request, id):
 
 def details_asset(request, id):
     template_name = 'asset/details_asset.html'
-    assets = get_object_or_404(Assets,id=id)
+    asset = get_object_or_404(Assets,id=id)
     context = {
-        'asset': assets,
+        'asset': asset,
     }
     return render(request, template_name, context)
+
+def delete_asset(request, id):
+    if request.method == 'POST':
+        asset = get_object_or_404(Assets, id=id)
+        asset.delete()
+
+        return redirect('index_assets')
+
+
 
 # TYPE_ASSETS
 def create_type_asset(request):

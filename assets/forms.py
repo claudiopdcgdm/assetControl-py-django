@@ -28,10 +28,15 @@ class AssetForm(forms.ModelForm):
             'serial_number',
             'asset_tag',
             'mac_address',
+            'ip',
+            'gratuitous_loan',
+            'guarantee_days',
+            'manufacturer',
             'asset_model',
             'asset_type',
             'description',
             'status',
+            'network_config',
             'sector',
             'supplier',
             
@@ -62,11 +67,31 @@ class AssetForm(forms.ModelForm):
                 'placeholder': 'MAC'
             }),
 
-            'mac_address': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'MAC'
+            'network_config': forms.Select(attrs={
+                'class': 'form-control'
             }),
 
+            'ip': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'ip'
+            }),
+            
+
+            'gratuitous_loan': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': 'Selecione'
+            }),
+            
+            'guarantee_days': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'garantia(dias)'
+            }),
+
+            'manufacturer': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Fabricante'
+            }),
+            
             'asset_model': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Modelo do equipamento'
@@ -93,6 +118,4 @@ class AssetForm(forms.ModelForm):
             'supplier': forms.SelectMultiple(attrs={
                 'class': 'form-control'
             }),
-
-            
         }
