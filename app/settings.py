@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'controlDevice',
     'sector',
     'client',
+    'address',
 ]
 
 MIDDLEWARE = [

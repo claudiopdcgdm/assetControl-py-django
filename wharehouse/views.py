@@ -7,10 +7,7 @@ from .models import WhareHouse
 from .forms import WhareHouseForm
 
 def index(request):
-    pass
-
-def create(request):
-    template_name = 'wharehouse/wharehouse.html'
+    template_name = 'wharehouse/index.html'
     wharehouses = WhareHouse.objects.all()
     
     if request.method == 'POST':
@@ -18,7 +15,7 @@ def create(request):
 
         if form.is_valid():
             form.save()
-            return redirect('wharehouse_create')
+            return redirect('wharehouse_index')
     else:
         form = WhareHouseForm()
     
@@ -30,7 +27,7 @@ def create(request):
     return render(request, template_name, context)
 
 def update(request, id):
-    template_name = 'wharehouse/wharehouse.html'
+    template_name = 'wharehouse/index.html'
     
     wharehouse = get_object_or_404(WhareHouse, id=id)
     wharehouses = WhareHouse.objects.all()
@@ -40,7 +37,7 @@ def update(request, id):
 
         if form.is_valid():
             form.save()
-            return redirect('wharehouse_create')
+            return redirect('wharehouse_index')
     else:
         form = WhareHouseForm(instance=wharehouse)
 
@@ -69,4 +66,4 @@ def delete(request, id):
         wharehouse = get_object_or_404(WhareHouse, id=id)
         wharehouse.delete()
 
-        return redirect('wharehouse_create')
+        return redirect('wharehouse_index')

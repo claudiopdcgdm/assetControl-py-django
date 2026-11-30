@@ -10,5 +10,6 @@ urlpatterns = [
     path('sector/', include('sector.urls')),
     path('supplier/', include('supplier.urls')),
     path('wharehouse/', include('wharehouse.urls')),
+    path('address/', include('address.urls')),
     path('admin/', admin.site.urls),
 ]

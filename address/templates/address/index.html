@@ -1,0 +1,203 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Address
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="card o-hidden border-0 shadow-lg">
+        <div class="card-body p-0">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-5">
+                        <form method="POST" class="user">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="form-group">
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">CEP</div>
+                                            </div>
+                                            {{ form.cep }}
+                                        </div>
+                                        {% for error in form.cep.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Rua</div>
+                                            </div>
+                                            {{ form.street }}
+                                        </div>
+                                        {% for error in form.street.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Cidade</div>
+                                            </div>
+                                            {{ form.city }}
+                                        </div>
+                                        {% for error in form.city.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                        <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">UF</div>
+                                            </div>
+                                            {{ form.federation }}
+                                        </div>
+                                        {% for error in form.federation.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>       
+                                    
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">País</div>
+                                            </div>
+                                            {{ form.country }}
+                                        </div>
+                                        {% for error in form.country.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                    
+                                </div>
+                                <hr>
+                                <div class="form-group row justify-content-end text-center">
+                                    <div class="col-sm-2 mb-3">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                        </button>
+                                    </div>
+
+                                    <div class="col-sm-2 mb-3">
+                                        <a href="{% url 'sector_index' %}" class="btn btn-danger btn-block">
+                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <hr>
+                        <!--TABLE -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th>CEP</th>
+                                        <th>Rua</th>
+                                        <th>Cidade</th>
+                                        <th>Federação</th>
+                                        <th>País</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                               
+                                <tbody>
+                                    {% for wharehouse in wharehouses %}
+                                    <tr>
+                                        <td>{{ address.cep}}</td>
+                                        <td>{{ address.street}}</td>
+                                        <td>{{ address.city}}</td>
+                                        <td>{{ address.federation}}</td>
+                                        <td>{{ address.country}}</td>
+                                        
+                                        <td>
+                                            <!-- Editar -->
+                                            <a href="{% url 'wharehouse_update' wharehouse.id %}" class="btn btn-primary btn-xs" title="Editar">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+
+                                           <!-- Excluir -->
+                                           <a href="#"
+                                                class="btn btn-danger btn-xs"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                onclick="loadModal(this)"
+                                                data-url="{%url 'wharehouse_details' wharehouse.id %}"
+                                                >
+                                                <i class="fas fa-trash"></i> Deletar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                        <tr>
+                                        <td colspan="8" class="text-center">
+                                            Nenhum CEP cadastrado.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!--modalDelete-->
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <h5 class="modal-title text-white" id="exampleModalLabel">Confirma exclusão?</h5>
+                
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            
+                
+            </div>
+            
+              <div class="modal-body" id="modalContent">
+                Carregando...
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+<!--show modalDelete -->
+<script>
+    function loadModal(event) {
+        var button = $(event.relatedTarget);
+        var url = button.data('url');
+
+        $('#modalContent').load(url);
+    }
+  
+    $('#deleteModal').on('show.bs.modal', loadModal);
+</script>
+
+{% endblock %}
