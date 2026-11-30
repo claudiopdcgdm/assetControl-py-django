@@ -47,7 +47,7 @@ def update(request, id):
     return render(request, template_name, context)
 
 def detail(request,id):
-    template_name = 'address/details.html'
+    template_name = 'address/detail.html'
     
     if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
          return HttpResponseForbidden('Acesso não permitido.')

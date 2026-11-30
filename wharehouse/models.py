@@ -1,4 +1,5 @@
 from django.db import models
+from address.models import Address
 
 class WhareHouse(models.Model):
 
@@ -15,10 +16,18 @@ class WhareHouse(models.Model):
         blank=False,
         unique=True
     )
-    address = models.CharField(
-        max_length=20,
-        null=False,
-        blank=False,
+    
+    # address = models.CharField(
+    #     max_length=20,
+    #     null=False,
+    #     blank=False,
+    # )
+    address = models.ForeignKey(
+        Address,
+        on_delete=models.SET_NULL,
+        related_name='assets',
+        null=True,
+        blank=True
     )
     create_at = models.DateTimeField(auto_now_add=True)
     update_at = models.DateTimeField(auto_now=True)

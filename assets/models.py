@@ -67,7 +67,6 @@ class Assets(models.Model):
         default='dhcp'
     )
 
-
     ip = models.CharField(
         null=True,
         max_length=20,
@@ -108,7 +107,6 @@ class Assets(models.Model):
         null=True,
         blank=True,
     )
-    
 
     description = models.TextField(
         null=True,
@@ -122,7 +120,6 @@ class Assets(models.Model):
         blank=True,
         default='estoque'
     )
-
 
     supplier = models.ManyToManyField(
         Supplier,

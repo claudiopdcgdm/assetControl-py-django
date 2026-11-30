@@ -23,8 +23,8 @@ class WhareHouseForm(forms.ModelForm):
                 'placeholder': 'Nome'
             }),
 
-            'address': forms.TextInput(attrs={
+            'address': forms.Select(attrs={
                 'class': 'form-control',
-                'placeholder': 'Paiz / Cidade'
+                'placeholder': 'Selecione'
             }),
         }

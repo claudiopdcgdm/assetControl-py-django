@@ -121,7 +121,7 @@
                                 </thead>
                                
                                 <tbody>
-                                    {% for wharehouse in wharehouses %}
+                                    {% for address in addresses %}
                                     <tr>
                                         <td>{{ address.cep}}</td>
                                         <td>{{ address.street}}</td>
@@ -131,7 +131,7 @@
                                         
                                         <td>
                                             <!-- Editar -->
-                                            <a href="{% url 'wharehouse_update' wharehouse.id %}" class="btn btn-primary btn-xs" title="Editar">
+                                            <a href="{% url 'address_update' address.id %}" class="btn btn-primary btn-xs" title="Editar">
                                                 <i class="fas fa-edit"></i> Editar
                                             </a>
 
@@ -141,7 +141,7 @@
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
                                                 onclick="loadModal(this)"
-                                                data-url="{%url 'wharehouse_details' wharehouse.id %}"
+                                                data-url="{%url 'address_detail' address.id %}"
                                                 >
                                                 <i class="fas fa-trash"></i> Deletar
                                             </a>
