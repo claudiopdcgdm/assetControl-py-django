@@ -1,20 +1,67 @@
-from django.shortcuts import render,get_object_or_404,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .models import Supplier
+from .forms import SupplierForm
+from django.http import HttpResponseForbidden
 
-# Create your views here.
 def index(request):
+    template_name = 'supplier/index.html'
     suppliers = Supplier.objects.all()
-    template_name = 'suppliers/index.html'
+    
+    if request.method == 'POST':
+        form = SupplierForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('supplier_index')
+    else:
+        form = SupplierForm()
+    
     context = {
-        'suppliers':suppliers,
+        'form': form,
+        'suppliers':suppliers
     }
+
     return render(request, template_name, context)
 
-def create(request):
-    pass
-
 def update(request, id):
-    pass
+    template_name = 'supplier/index.html'
+    
+    supplier = get_object_or_404(Supplier, id=id)
+    suppliers = Supplier.objects.all()
 
-def details(request, id):
-    pass
+    if request.method == 'POST':
+        form = SupplierForm(request.POST, instance=supplier)
+
+        if form.is_valid():
+            form.save()
+            return redirect('supplier_index')
+    else:
+        form = SupplierForm(instance=supplier)
+
+    context = {
+        'form': form,
+        'suppliers': suppliers,
+        'supplier': supplier
+    }
+
+    return render(request, template_name, context)
+
+def detail(request,id):
+
+    template_name = 'supplier/details.html'
+    
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return HttpResponseForbidden('Acesso não permitido.')
+    
+    supplier = get_object_or_404(Supplier, id=id)
+    context = {
+        'supplier':supplier
+    }
+    return render(request, template_name, context)
+    
+def delete(request,id):
+    if request.method == 'POST':
+        supplier = get_object_or_404(Supplier, id=id)
+        supplier.delete()
+
+        return redirect('supplier_index')

@@ -118,7 +118,8 @@ class Assets(models.Model):
     supplier = models.ManyToManyField(
         Supplier,
         related_name='suppliers',
-        blank=True
+        blank=True,
+        db_table='tb_assets_suppliers'
     )
 
     asset_type = models.ForeignKey(
@@ -131,7 +132,7 @@ class Assets(models.Model):
     wharehouse = models.ForeignKey(
         WhareHouse,
         on_delete=models.PROTECT,
-        related_name='assets',
+        related_name='wharehouses',
         null=True
     )
 

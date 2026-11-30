@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Create Asset
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="card o-hidden border-0 shadow-lg">
+        <div class="card-body p-0">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-5">
+                        <form method="POST" class="user">
+                            {% csrf_token %}
+                            
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="form-group">
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">CNPJ</div>
+                                            </div>
+                                            {{ form.internalCode }}
+                                        </div>
+                                        {% for error in form.internalCode.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Nome Fantasia</div>
+                                            </div>
+                                            {{ form.businessName }}
+                                        </div>
+                                        {% for error in form.businessName.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Contato</div>
+                                            </div>
+                                            {{ form.contactName }}
+                                        </div>
+                                        {% for error in form.contactName.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Fone</div>
+                                            </div>
+                                            {{ form.phone }}
+                                        </div>
+                                        {% for error in form.phone.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Email</div>
+                                            </div>
+                                            {{ form.email }}
+                                        </div>
+                                        {% for error in form.email.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text">Site</div>
+                                            </div>
+                                            {{ form.SupportUrl }}
+                                        </div>
+                                        {% for error in form.SupportUrl.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                    
+
+                                </div>
+
+                                <hr>
+
+                                <div class="form-group row justify-content-end text-center">
+                                    <div class="col-sm-2 mb-3">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                        </button>
+                                    </div>
+
+                                    <div class="col-sm-2 mb-3">
+                                        <a href="{% url 'client_index' %}" class="btn btn-danger btn-block">
+                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                          
+                            <hr>
+                        </form>
+
+                        <!--TABLE -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th>CNPJ</th>
+                                        <th>Nome Fantasia</th>
+                                        <th>Contato</th>
+                                        <th>Fone</th>
+                                        <th>Email</th>
+                                        <th>Site</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                               
+                                <tbody>
+                                    {% for supplier in suppliers %}
+                                    <tr>
+                                        <td>{{ supplier.internalCode}}</td>
+                                        <td>{{ supplier.businessName}}</td>
+                                        <td>{{ supplier.contactName}}</td>
+                                        <td>{{ supplier.phone}}</td>
+                                        <td>{{ supplier.email}}</td>
+                                        <td>{{ supplier.SupportUrl}}</td>
+                                        <td>
+                                            <!-- Editar -->
+                                            <a href="{% url 'supplier_update' supplier.id %}" class="btn btn-primary btn-xs" title="Editar">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+
+                                           <!-- Excluir -->
+                                           <a href="#"
+                                                class="btn btn-danger btn-xs"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                onclick="loadModal(this)"
+                                                data-url="{%url 'supplier_detail' supplier.id%}"
+                                                >
+                                                    <i class="fas fa-trash"></i> Deletar
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                        <tr>
+                                        <td colspan="8" class="text-center">
+                                            Nenhum dado encontrado!
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!--modalDelete-->
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-danger">
+                <h5 class="modal-title text-white" id="exampleModalLabel">Confirma exclusão?</h5>
+                
+                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            
+                
+            </div>
+            
+              <div class="modal-body" id="modalContent">
+                Carregando...
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+
+<!--show modalDelete -->
+<script>
+    function loadModal(event) {
+        var button = $(event.relatedTarget);
+        var url = button.data('url');
+
+        $('#modalContent').load(url);
+    }
+  
+    $('#deleteModal').on('show.bs.modal', loadModal);
+</script>
+
+{% endblock %}

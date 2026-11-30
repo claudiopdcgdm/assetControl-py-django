@@ -1,32 +1,48 @@
 from django import forms
-
-
-class ClientForm(forms.ModelForm):
+from .models import Supplier
+class SupplierForm(forms.ModelForm):
 
     class Meta:
-        model = Client
+        model = Supplier
 
         fields = [
-            'internal_code',
-            'name',
-            'status',
+            'internalCode',
+            'businessName',
+            'contactName',
+            'contactName',
+            'phone',
+            'email',
+            'SupportUrl',
         ]
 
         widgets = {
-            'internal_code': forms.TextInput(attrs={
+            'internalCode': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'cnpj'
             }),
             
-            'name': forms.TextInput(attrs={
+            'businessName': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome'
+                'placeholder': 'Nome Fantasia'
             }),
             
+            'contactName': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Representante'
+            }),
+            
+            'phone': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': '(DDD) 9 9999-9999'
+            }),
 
-            'status': forms.Select(attrs={
+            'email': forms.EmailInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Selecione'
+                'placeholder': 'email@email.com.br'
             }),
-            
+
+            'SupportUrl': forms.TelInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'http://empresa.com.br/suporte'
+            }),
         }
