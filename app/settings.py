@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'assets',
     'dashboard',
     'sample',
-    'suppliers',
+    'supplier',
     'wharehouse',
     'controlDevice',
     'sector',

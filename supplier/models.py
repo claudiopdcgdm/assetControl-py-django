@@ -1,6 +1,6 @@
 from django.db import models
 
-class Suppliers(models.Model):
+class Supplier(models.Model):
 
     internalCode = models.CharField(
         max_length=20,
@@ -8,12 +8,14 @@ class Suppliers(models.Model):
         blank=False,
         unique=True
     )
+
     businessName = models.CharField(
         max_length=20,
         null=False,
         blank=False,
         unique=True
     )
+
     contactName = models.CharField(
         max_length=20,
         null=False,

@@ -10,7 +10,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('sector', '0001_initial'),
-        ('suppliers', '0001_initial'),
+        ('supplier', '0001_initial'),
         ('wharehouse', '0001_initial'),
     ]
 
@@ -41,7 +41,7 @@ class Migration(migrations.Migration):
                 ('create_at', models.DateTimeField(auto_now_add=True)),
                 ('update_at', models.DateTimeField(auto_now=True)),
                 ('sector', models.ForeignKey(null=True, on_delete=django.db.models.deletion.PROTECT, related_name='sectors', to='sector.sector')),
-                ('suppliers', models.ManyToManyField(blank=True, related_name='suppliers', to='suppliers.suppliers')),
+                ('supplier', models.ManyToManyField(blank=True, related_name='supplier', to='supplier.supplier')),
                 ('wharehouse', models.ForeignKey(null=True, on_delete=django.db.models.deletion.PROTECT, related_name='assets', to='wharehouse.wharehouse')),
                 ('asset_type', models.ForeignKey(null=True, on_delete=django.db.models.deletion.PROTECT, related_name='assets', to='assets.assettype')),
             ],

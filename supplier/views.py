@@ -1,9 +1,9 @@
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Suppliers
+from .models import Supplier
 
 # Create your views here.
 def index(request):
-    suppliers = Suppliers.objects.all()
+    suppliers = Supplier.objects.all()
     template_name = 'suppliers/index.html'
     context = {
         'suppliers':suppliers,

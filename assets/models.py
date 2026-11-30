@@ -1,5 +1,5 @@
 from django.db import models
-from suppliers.models import Suppliers
+from supplier.models import Supplier
 from wharehouse.models import WhareHouse
 from sector.models import Sector
 
@@ -115,8 +115,8 @@ class Assets(models.Model):
     )
 
 
-    suppliers = models.ManyToManyField(
-        Suppliers,
+    supplier = models.ManyToManyField(
+        Supplier,
         related_name='suppliers',
         blank=True
     )

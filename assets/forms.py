@@ -33,7 +33,7 @@ class AssetForm(forms.ModelForm):
             'description',
             'status',
             'sector',
-            'suppliers',
+            'supplier',
             
         ]
 
@@ -90,7 +90,7 @@ class AssetForm(forms.ModelForm):
                 'class': 'form-control'
             }),
 
-            'suppliers': forms.SelectMultiple(attrs={
+            'supplier': forms.SelectMultiple(attrs={
                 'class': 'form-control'
             }),
 
