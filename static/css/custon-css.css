@@ -5,3 +5,11 @@
     border-radius: 0.2rem;
 }
 
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.clickable-row:hover {
+    background-color: #e8f0fe !important;
+}

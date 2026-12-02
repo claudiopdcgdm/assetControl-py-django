@@ -20,7 +20,7 @@ class WhareHouseForm(forms.ModelForm):
 
             'businessName': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome'
+                'placeholder': 'Nome Fantasia'
             }),
 
             'address': forms.Select(attrs={

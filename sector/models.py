@@ -6,16 +6,15 @@ from client.models import Client
 class Sector(models.Model):
     name = models.CharField(
         max_length=50,
-        null=False,
-        blank=False,
-        unique=True
+        null=True,
+        blank=True,
     )
 
     # posto de trabalho (bancada, checkout)
     positon = models.CharField(
         max_length=20,
-        null=False,
-        blank=False
+        null=True,
+        blank=True
     )
 
     client = models.ForeignKey(

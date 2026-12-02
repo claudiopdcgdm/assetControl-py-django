@@ -6,7 +6,16 @@
 {% block title %}
     Create Asset
 {% endblock %}
+<style>
+    .clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
 
+.clickable-row:hover {
+    background-color: #e8f0fe !important;
+}
+</style>
 {% block content %}
 
 <div class="container">
@@ -30,7 +39,9 @@
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">CNPJ</div>
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-id-card text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.internalCode }}
                                         </div>
@@ -42,7 +53,9 @@
                                     <div class="d-flex flex-column flex-grow-1 ml-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">Nome Fantasia</div>
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-building text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.businessName }}
                                         </div>
@@ -50,11 +63,15 @@
                                             <small class="text-danger">{{ error }}</small>
                                         {% endfor %}
                                     </div>
+                                </div>
 
-                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">Contato</div>
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas a-regular fa-id-card text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.contactName }}
                                         </div>
@@ -66,7 +83,9 @@
                                     <div class="d-flex flex-column flex-grow-1 ml-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">Fone</div>
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-phone text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.phone }}
                                         </div>
@@ -78,7 +97,9 @@
                                     <div class="d-flex flex-column flex-grow-1 ml-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">Email</div>
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-envelope text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.email }}
                                         </div>
@@ -86,11 +107,14 @@
                                             <small class="text-danger">{{ error }}</small>
                                         {% endfor %}
                                     </div>
-
-                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                </div>
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
-                                                <div class="input-group-text">Site</div>
+                                                <div class="input-group-text  bg-primary">
+                                                    <i class="fas fa-solid fa-link text-white"></i>
+                                                </div>
                                             </div>
                                             {{ form.SupportUrl }}
                                         </div>
@@ -112,7 +136,7 @@
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
-                                        <a href="{% url 'client_index' %}" class="btn btn-danger btn-block">
+                                        <a href="{% url 'supplier_index' %}" class="btn btn-danger btn-block">
                                             <i class="fas fa-times fa-fw"></i>Cancel
                                         </a>
                                     </div>
@@ -139,7 +163,8 @@
                                
                                 <tbody>
                                     {% for supplier in suppliers %}
-                                    <tr>
+                                    <tr class="clickable-row"
+                                        data-href="{% url 'supplier_update' supplier.id %}">
                                         <td>{{ supplier.internalCode}}</td>
                                         <td>{{ supplier.businessName}}</td>
                                         <td>{{ supplier.contactName}}</td>
@@ -147,20 +172,16 @@
                                         <td>{{ supplier.email}}</td>
                                         <td>{{ supplier.SupportUrl}}</td>
                                         <td>
-                                            <!-- Editar -->
-                                            <a href="{% url 'supplier_update' supplier.id %}" class="btn btn-primary btn-xs" title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a>
 
                                            <!-- Excluir -->
                                            <a href="#"
-                                                class="btn btn-danger btn-xs"
+                                                class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
                                                 onclick="loadModal(this)"
                                                 data-url="{%url 'supplier_detail' supplier.id%}"
                                                 >
-                                                    <i class="fas fa-trash"></i> Deletar
+                                                    <i class="fas fa-trash text-danger"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -182,40 +203,7 @@
     </div>
 </div>
 
-<!--modalDelete-->
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header bg-danger">
-                <h5 class="modal-title text-white" id="exampleModalLabel">Confirma exclusão?</h5>
-                
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            
-                
-            </div>
-            
-              <div class="modal-body" id="modalContent">
-                Carregando...
-            </div>
-            
-        </div>
-    </div>
-</div>
-
-
-<!--show modalDelete -->
-<script>
-    function loadModal(event) {
-        var button = $(event.relatedTarget);
-        var url = button.data('url');
-
-        $('#modalContent').load(url);
-    }
-  
-    $('#deleteModal').on('show.bs.modal', loadModal);
-</script>
+{% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}

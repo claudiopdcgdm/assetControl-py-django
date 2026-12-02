@@ -16,13 +16,13 @@ class SectorForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome'
+                'placeholder': 'Piso-Posto-Posicao(A/B/C..)'
             }),
 
-            'positon': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Posto de trabalho'
-            }),
+            # 'positon': forms.TextInput(attrs={
+            #     'class': 'form-control',
+            #     'placeholder': 'Posto de trabalho'
+            # }),
 
             'client': forms.Select(attrs={
                 'class': 'form-control',

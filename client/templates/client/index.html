@@ -7,6 +7,17 @@
     Create Asset
 {% endblock %}
 
+<style>
+    .clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.clickable-row:hover {
+    background-color: #e8f0fe !important;
+}
+</style>
+
 {% block content %}
 
 <div class="container">
@@ -99,25 +110,21 @@
                                
                                 <tbody>
                                     {% for client in clients %}
-                                    <tr>
+                                    <tr class="clickable-row"
+                                        data-href="{% url 'client_update' client.id %}">
                                         <td>{{ client.internal_code}}</td>
                                         <td>{{ client.name}}</td>
                                         <td>{{ client.status}}</td>
                                         <td>
-                                            <!-- Editar -->
-                                            <a href="{% url 'client_update' client.id %}" class="btn btn-primary btn-xs" title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a>
-
                                            <!-- Excluir -->
                                            <a href="#"
-                                                class="btn btn-danger btn-xs"
+                                                class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
                                                 onclick="loadModal(this)"
                                                 data-url="{%url 'client_detail' client.id%}"
                                                 >
-                                                    <i class="fas fa-trash"></i> Deletar
+                                                    <i class="fas fa-trash text-danger"></i>
                                             </a>
                                         </td>
                                     </tr>
@@ -139,40 +146,7 @@
     </div>
 </div>
 
-<!--modalDelete-->
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header bg-danger">
-                <h5 class="modal-title text-white" id="exampleModalLabel">Confirma exclusão?</h5>
-                
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            
-                
-            </div>
-            
-              <div class="modal-body" id="modalContent">
-                Carregando...
-            </div>
-            
-        </div>
-    </div>
-</div>
-
-
-<!--show modalDelete -->
-<script>
-    function loadModal(event) {
-        var button = $(event.relatedTarget);
-        var url = button.data('url');
-
-        $('#modalContent').load(url);
-    }
-  
-    $('#deleteModal').on('show.bs.modal', loadModal);
-</script>
+{% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}
