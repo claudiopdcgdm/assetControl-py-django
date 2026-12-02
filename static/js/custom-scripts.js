@@ -21,3 +21,4 @@ $('#deleteModal').on('show.bs.modal', loadModal);
 
     });
 });
+
