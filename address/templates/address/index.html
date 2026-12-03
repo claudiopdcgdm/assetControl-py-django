@@ -171,7 +171,7 @@
                                             <a href="#"
                                             class="btn btn-danger btn-xs"
                                             data-toggle="modal"
-                                            data-target="#deleteModal"
+                                            data-target="#createModal"
                                             onclick="loadModal(this)"
                                             data-url="{% url 'address_detail' address.id %}">
                                                 <i class="fas fa-trash"></i>
@@ -201,6 +201,9 @@
 </div>
 
 <!-- MODAL DELETE -->
- {% include 'partials/_modalDelete.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
+{% include 'partials/_modalDelete.html'%}
+ {% include 'partials/_modalCreate.html'%}
+
+
 {% endblock %}

@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden,HttpResponse
 from .models import Address
 from .forms import AddressForm
 
@@ -19,6 +19,28 @@ def index(request):
     context = {
         'form': form,
         'addresses':addresses
+    }
+
+    return render(request, template_name, context)
+
+def create(request):
+    
+    template_name = 'address/create.html'
+
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+       return HttpResponseForbidden('Acesso não permitido.')
+    
+    if request.method == 'POST':
+            form = AddressForm(request.POST)
+    
+            if form.is_valid():
+                form.save()
+                return redirect('address_index')
+    else:
+        form = AddressForm()
+
+    context = {
+        'form': form,
     }
 
     return render(request, template_name, context)
