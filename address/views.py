@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from django.http import HttpResponseForbidden,HttpResponse
+from django.http import HttpResponseForbidden,JsonResponse
 from .models import Address
 from .forms import AddressForm
 
@@ -23,27 +23,55 @@ def index(request):
 
     return render(request, template_name, context)
 
+# def create(request):
+    
+#     template_name = 'address/create.html'
+
+#     if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+#        return HttpResponseForbidden('Acesso não permitido.')
+    
+#     if request.method == 'POST':
+#             form = AddressForm(request.POST)
+    
+#             if form.is_valid():
+#                 form.save()
+#                 return redirect('wharehouse_index')
+#     else:
+#         form = AddressForm()
+
+#     context = {
+#         'form': form,
+#     }
+
+#     return render(request, template_name, context)
 def create(request):
-    
-    template_name = 'address/create.html'
-
-    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
-       return HttpResponseForbidden('Acesso não permitido.')
-    
     if request.method == 'POST':
-            form = AddressForm(request.POST)
-    
-            if form.is_valid():
-                form.save()
-                return redirect('address_index')
-    else:
-        form = AddressForm()
+  
+        form = AddressForm(request.POST)
 
-    context = {
-        'form': form,
-    }
+        if form.is_valid():
 
-    return render(request, template_name, context)
+            address = form.save()
+
+            return JsonResponse({
+                'id': address.pk,
+                'description': str(address)
+            })
+
+        return render(
+            request,
+            'address/create.html',
+            {'form': form},
+            status=400
+        )
+
+    form = AddressForm()
+
+    return render(
+        request,
+        'address/create.html',
+        {'form': form}
+    )
 
 def update(request, id):
     template_name = 'address/index.html'

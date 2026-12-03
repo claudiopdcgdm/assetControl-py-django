@@ -1,4 +1,4 @@
- <form method="POST" class="user">
+ <form method="POST" class="user" id="addressForm">
     {% csrf_token %}
 
     {% if form.non_field_errors %}
@@ -90,8 +90,9 @@
                 </button>
             </div>
 
+
             <div class="col-sm-2 mb-3">
-                <a href="{% url 'address_index' %}" class="btn btn-danger btn-block">
+                <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
                     <i class="fas fa-times fa-fw"></i>Cancel
                 </a>
             </div>
