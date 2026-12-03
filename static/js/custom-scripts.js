@@ -22,3 +22,10 @@ $('#deleteModal').on('show.bs.modal', loadModal);
     });
 });
 
+
+// cnpj mask
+$(document).ready(function () {
+    $('[data-mask]').each(function () {
+        $(this).mask($(this).attr('data-mask'));
+    });
+});
