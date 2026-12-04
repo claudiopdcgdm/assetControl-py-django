@@ -41,6 +41,7 @@
 
                             <div class="form-group">
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    {% comment %} CNPJ {% endcomment %}
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
@@ -55,6 +56,7 @@
                                         {% endfor %}
                                     </div>
 
+                                    {% comment %} nome fantasia {% endcomment %}
                                     <div class="d-flex flex-column flex-grow-1 ml-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
@@ -69,6 +71,7 @@
                                         {% endfor %}
                                     </div>
                                 </div>
+                                {% comment %} endereço {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
@@ -78,24 +81,30 @@
                                                 </div>
                                             </div>
                                             {{ form.address }}
-                                            <div class="input-group-text bg-success ml-1">
-                                                 <a href="{% url 'wharehouse_index' %}" >
-                                            <i class="fas fa-plus text-white"></i>
-                                        </a>
-                                                
-                                            </div>
+                                            {% for error in form.address.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+
+                                            <!-- ADD NOVO ENDEREÇO -->
+                                            <a href="#"
+                                            class="btn btn-success btn-xs ml-1"
+                                            data-toggle="modal"
+                                            data-target="#createModal"
+                                            data-url="{% url 'address_create'%}">
+                                                <i class="fas fa-plus text-white"></i>
+                                            </a>
                                         </div>
-                                        {% for error in form.address.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
+                                        
                                     </div>
                                 </div>
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
+
                                         <button type="submit" class="btn btn-primary btn-block">
                                             <i class="fas fa-save fa-fw"></i>Salvar
                                         </button>
+                                    
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
@@ -130,19 +139,11 @@
 
                                         <td class="text-center">
 
-                                            <!-- Editar
-                                            <a href="{% url 'wharehouse_update' wharehouse.id %}"
-                                            class="btn btn-primary btn-xs"
-                                            title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a> -->
-
                                             <!-- Excluir -->
                                             <a href="#"
                                             class="btn btn-xs"
                                             data-toggle="modal"
                                             data-target="#deleteModal"
-                                            onclick="loadModal(this)"
                                             data-url="{% url 'wharehouse_details' wharehouse.id %}">
                                                 <i class="fas fa-trash text-danger"></i>
                                             </a>
@@ -168,7 +169,8 @@
     </div>
 </div>
 {% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
-{% comment %} <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script> {% endcomment %}
+
 
 {% endblock %}

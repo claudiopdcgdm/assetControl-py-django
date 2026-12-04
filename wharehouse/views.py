@@ -26,6 +26,18 @@ def index(request):
     
     return render(request, template_name, context)
 
+def create(request):
+    template_name = 'wharehouse/create.html'
+
+    # if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+    #    return HttpResponseForbidden('Acesso não permitido.')
+    
+    wharehouses = WhareHouse.objects.all()
+    context = {
+        'wharehouse':wharehouses
+    }
+    return render(request, template_name, context)
+
 def update(request, id):
     template_name = 'wharehouse/index.html'
     
