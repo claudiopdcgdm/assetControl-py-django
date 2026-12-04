@@ -7,18 +7,6 @@
     wharehouse
 {% endblock %}
 
-<style>
-    .clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-
-</style>
-
 {% block content %}
 
 <div class="container">
@@ -130,10 +118,11 @@
                                 </thead>
                                 <tbody>
                                     {% for wharehouse in wharehouses %}
-                                      {% comment %} <tr 
+                                      <tr 
+                                        class="clickable-row"
                                         onclick="window.location.href='{% url 'wharehouse_update' wharehouse.id %}'"
-                                        style="cursor: pointer;"> {% endcomment %}
-                                        <tr>
+                                        >
+                                        
 
                                         <td>{{ wharehouse.internalCode }}</td>
                                         <td>{{ wharehouse.businessName }}</td>
@@ -151,14 +140,14 @@
                                             </a> {% endcomment %}
 
                                             <!-- Excluir -->
-<a href="#"
-   onclick="loadModal(event)"
-   class="btn btn-xs"
-   data-toggle="modal"
-   data-target="#deleteModal"
-   data-url="{% url 'wharehouse_details' wharehouse.id %}">
-    <i class="fas fa-trash text-danger"></i>
-</a>
+                                            <a href="#"
+                                            onclick="loadModal(event)"
+                                            class="btn btn-xs"
+                                            data-toggle="modal"
+                                            data-target="#deleteModal"
+                                            data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                <i class="fas fa-trash text-danger"></i>
+                                            </a>
 
                                         </td>
                                     </tr>
