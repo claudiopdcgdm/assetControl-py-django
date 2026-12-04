@@ -97,7 +97,7 @@
     {% for error in form.status.errors %}
         <small class="text-danger">{{ error }}</small>
     {% endfor %}
-</div>
+                        </div>
 
                                 </div>
 
@@ -146,7 +146,7 @@
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(this)"
+                                                onclick="loadModal(event)"
                                                 data-url="{%url 'client_detail' client.id%}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>

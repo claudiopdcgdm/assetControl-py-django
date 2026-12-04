@@ -130,23 +130,35 @@
                                 </thead>
                                 <tbody>
                                     {% for wharehouse in wharehouses %}
-                                    <tr class="clickable-row"
-                                        data-href="{% url 'wharehouse_update' wharehouse.id %}">
+                                      {% comment %} <tr 
+                                        onclick="window.location.href='{% url 'wharehouse_update' wharehouse.id %}'"
+                                        style="cursor: pointer;"> {% endcomment %}
+                                        <tr>
 
                                         <td>{{ wharehouse.internalCode }}</td>
                                         <td>{{ wharehouse.businessName }}</td>
                                         <td>{{ wharehouse.address }}</td>
 
                                         <td class="text-center">
+                                            
+                                            <!-- Editar -->
+                                            {% comment %} <a 
+                                                href="{% url 'wharehouse_update' wharehouse.id %}"
+                                                class="btn btn-xs"
+                                                 data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                            >
+                                                    <i class="fas fa-edit text-primary"></i>
+                                            </a> {% endcomment %}
 
                                             <!-- Excluir -->
-                                            <a href="#"
-                                            class="btn btn-xs"
-                                            data-toggle="modal"
-                                            data-target="#deleteModal"
-                                            data-url="{% url 'wharehouse_details' wharehouse.id %}">
-                                                <i class="fas fa-trash text-danger"></i>
-                                            </a>
+<a href="#"
+   onclick="loadModal(event)"
+   class="btn btn-xs"
+   data-toggle="modal"
+   data-target="#deleteModal"
+   data-url="{% url 'wharehouse_details' wharehouse.id %}">
+    <i class="fas fa-trash text-danger"></i>
+</a>
 
                                         </td>
                                     </tr>
@@ -168,8 +180,8 @@
         </div>
     </div>
 </div>
+
 {% include 'partials/_modalDelete.html'%}
-{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
 
