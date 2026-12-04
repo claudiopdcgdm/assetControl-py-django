@@ -165,20 +165,6 @@ transition: background-color 0.2s ease;
 </div>
 
 <!-- MODAL DELETE -->
- {% include 'partials/_modalDelete.html'%}
-<script src="{%static 'js/custom-scripts.js'%}"></script>
-
-
-<!-- show modalDelete
-<script>
-    function loadModal(event) {
-        var button = $(event.relatedTarget);
-        var url = button.data('url');
-
-        $('#modalContent').load(url);
-    }
-  
-    $('#deleteModal').on('show.bs.modal', loadModal);
-</script> -->
+{% include 'partials/_modalDelete.html'%}
 
 {% endblock %}
