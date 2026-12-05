@@ -5,7 +5,8 @@ from client.models import Client
 # colaborador
 class Sector(models.Model):
 
-    POSITION_CHOICES = [
+    STATION_CHOICES = [
+        ('n/a', 'N/A'),
         ('a', 'A'),
         ('b', 'B'),
         ('c', 'C'),
@@ -34,6 +35,7 @@ class Sector(models.Model):
         ('z', 'Z'),
     ]
     NUMBER_CHOICES = [
+        ('n/a', 'N/A'),
         ('0', '0'),
         ('1', '1'),
         ('2', '2'),
@@ -145,19 +147,19 @@ class Sector(models.Model):
     )
 
     floor = models.CharField(
-        max_length=3,
+        max_length=5,
         choices=NUMBER_CHOICES,
-        null=True,
-        blank=True,
-        default='1'
+        null=False,
+        blank=False,
+        default='-1'
     )
 
     # Estação de trabalho(A,B,C,D)
-    position = models.CharField(
-        max_length=1,
-        choices=POSITION_CHOICES,
-        null=True,
-        blank=True,
+    station = models.CharField(
+        max_length=5,
+        choices=STATION_CHOICES,
+        null=False,
+        blank=False,
         default='a'
     )
     
@@ -166,17 +168,17 @@ class Sector(models.Model):
         Client,
         on_delete=models.PROTECT,
         related_name='clients',
-        null=True,
-        blank=True
+        null=False,
+        blank=False
     )
 
     #  # posto de trabalho (P1,P2,...)
-    duty = models.CharField(
+    post_work = models.CharField(
         max_length=3,
         choices=NUMBER_CHOICES,
-        null=True,
-        blank=True,
-        default='1'
+        null=False,
+        blank=False,
+        default='-1'
     )
 
     

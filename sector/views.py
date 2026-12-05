@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect, get_object_or_404
 from django.http import HttpResponseForbidden
 from .models import Sector
 from .forms import SectorForm
+from django.contrib import messages
 
 def index(request):
     template_name = 'sector/index.html'
@@ -12,7 +13,8 @@ def index(request):
 
         if form.is_valid():
             form.save()
-            return redirect('sector_index')
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            # return redirect('sector_index')
     else:
         form = SectorForm()
     

@@ -39,12 +39,21 @@ $(document).ready(function () {
     function generateName() {
 
         var floor = $('#id_floor').val();
-        var position = $('#id_position').val();
+        var post_work = $('#id_post_work').val();
         var station = $('#id_station').val();
         // var client = $('#id_client').val();
         var client = $('#id_client option:selected').text();
 
         var name = '';
+
+        
+        if(floor == 'n/a'){
+            name = 'não se aplica';
+             // UPDATE INPUT
+            $('#id_name').val(name);
+            return;
+        }
+        
 
         // FLOOR
         if (floor) {
@@ -52,8 +61,8 @@ $(document).ready(function () {
         }
 
         // POSITION
-        if (position && name) {
-            name += '-P' + position;
+        if (post_work && name) {
+            name += '-P' + post_work;
         }
 
         // STATION

@@ -53,9 +53,9 @@
                                                         <i class="text-white">Posto</i>
                                                     </div>
                                                 </div>
-                                                {{ form.duty }}
+                                                {{ form.post_work }}
                                             </div>
-                                            {% for error in form.duty.errors %}
+                                            {% for error in form.post_work.errors %}
                                                 <small class="text-danger">{{ error }}</small>
                                             {% endfor %}
                                         </div>
@@ -68,9 +68,9 @@
                                                         <i class="text-white">Estação</i>
                                                     </div>
                                                 </div>
-                                                {{ form.position }}
+                                                {{ form.station }}
                                             </div>
-                                            {% for error in form.position.errors %}
+                                            {% for error in form.station.errors %}
                                                 <small class="text-danger">{{ error }}</small>
                                             {% endfor %}
                                         </div>
@@ -107,7 +107,7 @@
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
-                                                    <i class="text-white">Nome</i>
+                                                    <i class="text-white">Endereço</i>
                                                 </div>
                                             </div>
                                             {{ form.name }}
@@ -124,13 +124,13 @@
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
                                         <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                            <i class="fas fa-save fa-fw"></i>
                                         </button>
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
                                         <a href="{% url 'sector_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                            <i class="fas fa-times fa-fw"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -161,13 +161,13 @@
 
                                         <td>{{ sector.name}}</td>
                                         <td>{{ sector.floor}}</td>
-                                        <td>{{ sector.duty}}</td>
-                                        <td>{{ sector.position}}</td>
+                                        <td>{{ sector.post_work}}</td>
+                                        <td>{{ sector.station}}</td>
                                         <td>{{ sector.client}}</td>
                                         {%if sector.isActive%}
-                                            <td>Sim</td>
+                                            <td class="bg-success">Sim</td>
                                         {%else%}
-                                            <td>Não</td>
+                                            <td class="bg-danger text-white">Não</td>
                                         {%endif%}
                                         <td>
 
