@@ -117,7 +117,7 @@ transition: background-color 0.2s ease;
                                 <tbody>
                                     {% for sector in sectors %}
                                     <tr class="clickable-row"
-                                        data-href="{% url 'sector_update' sector.id %}">
+                                        data-url="{% url 'sector_update' sector.id %}">
 
                                         <td>{{ sector.name}}</td>
                                         <!-- <td>{{ sector.positon}}</td> -->
@@ -128,17 +128,12 @@ transition: background-color 0.2s ease;
                                             <td>Não</td>
                                         {%endif%}
                                         <td>
-                                            <!-- Editar
-                                            <a href="{% url 'sector_update' sector.id %}" class="btn btn-primary btn-xs" title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a> -->
 
                                            <!-- Excluir -->
                                            <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(event)"
                                                 data-url="{%url 'sector_detail' sector.id%}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
@@ -166,5 +161,6 @@ transition: background-color 0.2s ease;
 
 <!-- MODAL DELETE -->
 {% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}
