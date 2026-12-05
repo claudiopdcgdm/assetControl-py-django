@@ -149,8 +149,10 @@
                                 </thead>
                                 <tbody>
                                     {% for address in addresses %}
-                                    <tr class="clickable-row"
-                                        data-href="{% url 'address_update' address.id %}">
+                                    <tr 
+                                        class="clickable-row"
+                                        data-url="{% url 'address_update' address.id %}"
+                                        >
 
                                         <td>{{ address.cep}}</td>
                                         <td>{{ address.street}}</td>
@@ -160,21 +162,13 @@
 
                                         <td class="text-center">
 
-                                            <!-- Editar
-                                            <a href="{% url 'address_update' address.id %}"
-                                            class="btn btn-primary btn-xs"
-                                            title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a> -->
-
                                             <!-- Excluir -->
                                             <a href="#"
-                                            class="btn btn-danger btn-xs"
+                                            class="btn btn-xs"
                                             data-toggle="modal"
                                             data-target="#deleteModal"
-                                            onclick="loadModal(event)"
                                             data-url="{% url 'address_detail' address.id %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="fas fa-trash text-danger"></i>
                                             </a>
 
                                         </td>
@@ -202,6 +196,7 @@
 
 <!-- MODAL DELETE -->
 {% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
  
 
 

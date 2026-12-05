@@ -127,16 +127,7 @@
                                         <td>{{ wharehouse.address }}</td>
 
                                         <td class="text-center">
-                                            
-                                            <!-- Editar -->
-                                            {% comment %} <a 
-                                                href="{% url 'wharehouse_update' wharehouse.id %}"
-                                                class="btn btn-xs"
-                                                 data-url="{% url 'wharehouse_details' wharehouse.id %}">
-                                            >
-                                                    <i class="fas fa-edit text-primary"></i>
-                                            </a> {% endcomment %}
-
+                                           
                                             <!-- Excluir -->
                                             <a href="#"
                                                 class="btn btn-xs"
@@ -169,7 +160,6 @@
 
 
 {% include 'partials/_modalDelete.html'%}
-{% comment %} <script>{%include 'partials/_head.html'%}</script> {% endcomment %}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}
