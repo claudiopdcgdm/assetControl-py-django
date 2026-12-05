@@ -120,10 +120,8 @@
                                     {% for wharehouse in wharehouses %}
                                       <tr 
                                         class="clickable-row"
-                                        onclick="window.location.href='{% url 'wharehouse_update' wharehouse.id %}'"
+                                        data-url="{% url 'wharehouse_update' wharehouse.id %}"
                                         >
-                                        
-
                                         <td>{{ wharehouse.internalCode }}</td>
                                         <td>{{ wharehouse.businessName }}</td>
                                         <td>{{ wharehouse.address }}</td>
@@ -141,12 +139,11 @@
 
                                             <!-- Excluir -->
                                             <a href="#"
-                                            onclick="loadModal(event)"
-                                            class="btn btn-xs"
-                                            data-toggle="modal"
-                                            data-target="#deleteModal"
-                                            data-url="{% url 'wharehouse_details' wharehouse.id %}">
-                                                <i class="fas fa-trash text-danger"></i>
+                                                class="btn btn-xs"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                    <i class="fas fa-trash text-danger"></i>
                                             </a>
 
                                         </td>
@@ -170,6 +167,9 @@
     </div>
 </div>
 
+
 {% include 'partials/_modalDelete.html'%}
+{% comment %} <script>{%include 'partials/_head.html'%}</script> {% endcomment %}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}

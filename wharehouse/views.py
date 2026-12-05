@@ -64,8 +64,8 @@ def update(request, id):
 def details(request, id):
     template_name = 'wharehouse/details.html'
 
-    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
-       return HttpResponseForbidden('Acesso não permitido.')
+    # if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+    #    return HttpResponseForbidden('Acesso não permitido.')
     
     wharehouse = get_object_or_404(WhareHouse, id=id)
     context = {
