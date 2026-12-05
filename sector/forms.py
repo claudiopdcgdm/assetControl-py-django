@@ -20,28 +20,34 @@ class SectorForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'name',
                 'readonly': True,
-                'value':'12345'
+                'id': 'id_name'
             }),
             
             'floor': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': "Andar/Piso",
+                'id': 'id_floor'
             }),
 
             'duty': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': "Andar/Piso",
+                'id': 'id_position'
+                
             }),
 
 
             'position': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': "Posto de trabalho",
+                'id': 'id_station'
+                
             }),
 
             'client': forms.Select(attrs={
                 'class': 'form-control',
-                'placeholder': 'Selecione'
+                'placeholder': 'Selecione',
+                'id': 'id_client'
             }),
             
             'isActive': forms.CheckboxInput(attrs={

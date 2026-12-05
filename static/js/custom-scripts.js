@@ -32,3 +32,49 @@ $('#deleteModal').on('show.bs.modal', function (event) {
     $('#modalContentDelete').load(url);
 
 });
+
+// GENERATE NAME AUTOMATICALLY (SECTOR)
+$(document).ready(function () {
+
+    function generateName() {
+
+        var floor = $('#id_floor').val();
+        var position = $('#id_position').val();
+        var station = $('#id_station').val();
+        // var client = $('#id_client').val();
+        var client = $('#id_client option:selected').text();
+
+        var name = '';
+
+        // FLOOR
+        if (floor) {
+            name = 'A' + floor;
+        }
+
+        // POSITION
+        if (position && name) {
+            name += '-P' + position;
+        }
+
+        // STATION
+        if (station && name) {
+            name += '-' + station.toUpperCase();
+        }
+
+        // CLIENT
+        if (client && name) {
+            name += '-' + client.toUpperCase();
+        }
+
+        // UPDATE INPUT
+        $('#id_name').val(name);
+    }
+
+    // LISTEN TO CHANGES
+    $('#id_floor, #id_position, #id_station, #id_client')
+        .on('change', generateName);
+
+    // GENERATE ON PAGE LOAD
+    generateName();
+
+});
