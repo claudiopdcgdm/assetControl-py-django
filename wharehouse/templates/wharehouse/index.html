@@ -84,19 +84,37 @@
                                         
                                     </div>
                                 </div>
+                                {% comment %} setores {% endcomment %}
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                                </div>
+                                            </div>
+                                            {{ form.sector }}
+                                            {% for error in form.sector.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
 
                                         <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                            <i class="fas fa-save fa-fw"></i>
                                         </button>
                                     
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
                                         <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                            <i class="fas fa-times fa-fw"></i>
                                         </a>
                                     </div>
                                 </div>

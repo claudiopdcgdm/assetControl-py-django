@@ -1,6 +1,7 @@
 from django import forms
 from .models import WhareHouse
 
+
 class WhareHouseForm(forms.ModelForm):
 
     class Meta:
@@ -10,6 +11,7 @@ class WhareHouseForm(forms.ModelForm):
             'internalCode',
             'businessName',
             'address',
+            'sector',
         ]
 
         widgets = {
@@ -28,4 +30,10 @@ class WhareHouseForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Selecione'
             }),
+
+            'sector': forms.SelectMultiple(attrs={
+                'class': 'form-control',
+                'placeholder': 'Selecione'
+            }),
+            
         }

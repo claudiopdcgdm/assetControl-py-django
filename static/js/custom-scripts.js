@@ -33,10 +33,10 @@ $('#deleteModal').on('show.bs.modal', function (event) {
 
 });
 
-// GENERATE NAME AUTOMATICALLY (SECTOR)
+// GENERATE internal_address AUTOMATICALLY (SECTOR)
 $(document).ready(function () {
 
-    function generateName() {
+    function generateinternal_address() {
 
         var floor = $('#id_floor').val();
         var post_work = $('#id_post_work').val();
@@ -44,46 +44,46 @@ $(document).ready(function () {
         // var client = $('#id_client').val();
         var client = $('#id_client option:selected').text();
 
-        var name = '';
+        var internal_address = '';
 
         
         if(floor == 'n/a'){
-            name = 'não se aplica';
+            internal_address = 'não se aplica';
              // UPDATE INPUT
-            $('#id_name').val(name);
+            $('#id_internal_address').val(internal_address);
             return;
         }
         
 
         // FLOOR
         if (floor) {
-            name = 'A' + floor;
+            internal_address = 'A' + floor;
         }
 
         // POSITION
-        if (post_work && name) {
-            name += '-P' + post_work;
+        if (post_work && internal_address) {
+            internal_address += '-P' + post_work;
         }
 
         // STATION
-        if (station && name) {
-            name += '-' + station.toUpperCase();
+        if (station && internal_address) {
+            internal_address += '-' + station.toUpperCase();
         }
 
         // CLIENT
-        if (client && name) {
-            name += '-' + client.toUpperCase();
+        if (client && internal_address) {
+            internal_address += '-' + client.toUpperCase();
         }
 
         // UPDATE INPUT
-        $('#id_name').val(name);
+        $('#id_internal_address').val(internal_address);
     }
 
     // LISTEN TO CHANGES
     $('#id_floor, #id_position, #id_station, #id_client')
-        .on('change', generateName);
+        .on('change', generateinternal_address);
 
     // GENERATE ON PAGE LOAD
-    generateName();
+    generateinternal_address();
 
 });

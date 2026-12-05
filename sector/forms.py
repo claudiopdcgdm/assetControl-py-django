@@ -7,7 +7,8 @@ class SectorForm(forms.ModelForm):
         model = Sector
 
         fields = [
-            'name',
+            'sector_name',
+            'internal_address',
             'floor',
             'post_work',
             'station',
@@ -17,12 +18,19 @@ class SectorForm(forms.ModelForm):
         ]
 
         widgets = {
-            'name': forms.TextInput(attrs={
+            'sector_name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Nome setor',
+                'id': 'id_sector_name'
+            }),
+            
+            'internal_address': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Endereço',
                 'readonly': True,
-                'id': 'id_name'
+                'id': 'id_internal_address'
             }),
+            
             
             'floor': forms.Select(attrs={
                 'class': 'form-control',
@@ -53,6 +61,12 @@ class SectorForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'Descrição',
             }),
+
+
+            # 'wharehouse': forms.SelectMultiple(attrs={
+            #     'class': 'form-control',
+            #     'placeholder': 'Selecione',
+            # }),
                         
             'isActive': forms.CheckboxInput(attrs={
                 'class': 'form-check-input'
