@@ -42,21 +42,53 @@ transition: background-color 0.2s ease;
                             <div class="form-group">
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                    <i class=" fas text-white fa-solid fa-barcode"></i>
+                                        {% comment %} ANDAR {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Piso/Andar</i>
+                                                    </div>
                                                 </div>
+                                                {{ form.floor }}
                                             </div>
-                                            {{ form.name }}
+                                            {% for error in form.floor.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
                                         </div>
-                                        {% for error in form.name.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
-                                    </div>
+                                        {% comment %} POSTO (DUTY) {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1 ml-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Posto</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.duty }}
+                                            </div>
+                                            {% for error in form.duty.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
 
-                                     <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        {% comment %} POSITION {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1 ml-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Estação</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.position }}
+                                            </div>
+                                            {% for error in form.position.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="input-group mb-2 d-flex align-items-start w-100">
+                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
@@ -80,6 +112,23 @@ transition: background-color 0.2s ease;
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
+                                
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Nome</i>
+                                                </div>
+                                            </div>
+                                            {{ form.name }}
+                                        </div>
+                                        {% for error in form.name.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
 
                              
                                 <hr>
@@ -107,7 +156,9 @@ transition: background-color 0.2s ease;
                                 <thead class="bg-primary text-white">
                                     <tr>
                                         <th>Nome</th>
-                                        <!-- <th>Posição</th> -->
+                                        <th>Piso/Andar</th>
+                                        <th>Posto</th>
+                                        <th>Estacao</th>
                                         <th>Cliente</th>
                                         <th>Ativo</th>
                                         <th>Ações</th>
@@ -120,7 +171,9 @@ transition: background-color 0.2s ease;
                                         data-url="{% url 'sector_update' sector.id %}">
 
                                         <td>{{ sector.name}}</td>
-                                        <!-- <td>{{ sector.positon}}</td> -->
+                                        <td>{{ sector.floor}}</td>
+                                        <td>{{ sector.duty}}</td>
+                                        <td>{{ sector.position}}</td>
                                         <td>{{ sector.client}}</td>
                                         {%if sector.isActive%}
                                             <td>Sim</td>

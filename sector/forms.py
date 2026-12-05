@@ -8,7 +8,9 @@ class SectorForm(forms.ModelForm):
 
         fields = [
             'name',
-            'positon',
+            'floor',
+            'duty',
+            'position',
             'client',
             'isActive'
         ]
@@ -16,13 +18,26 @@ class SectorForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Piso-Posto-Posicao(A/B/C..)'
+                'placeholder': 'name',
+                'readonly': True,
+                'value':'12345'
+            }),
+            
+            'floor': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': "Andar/Piso",
             }),
 
-            # 'positon': forms.TextInput(attrs={
-            #     'class': 'form-control',
-            #     'placeholder': 'Posto de trabalho'
-            # }),
+            'duty': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': "Andar/Piso",
+            }),
+
+
+            'position': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': "Posto de trabalho",
+            }),
 
             'client': forms.Select(attrs={
                 'class': 'form-control',
