@@ -12,6 +12,7 @@ class SectorForm(forms.ModelForm):
             'post_work',
             'station',
             'client',
+            'description',
             'isActive'
         ]
 
@@ -47,7 +48,12 @@ class SectorForm(forms.ModelForm):
                 'placeholder': 'Selecione',
                 'id': 'id_client'
             }),
-            
+
+            'description': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Descrição',
+            }),
+                        
             'isActive': forms.CheckboxInput(attrs={
                 'class': 'form-check-input'
             })

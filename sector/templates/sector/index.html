@@ -117,6 +117,21 @@
                                         {% endfor %}
                                     </div>
                                 </div>
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Descrição</i>
+                                                </div>
+                                            </div>
+                                            {{ form.description }}
+                                        </div>
+                                        {% for error in form.description.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
 
 
                              
@@ -149,6 +164,7 @@
                                         <th>Posto</th>
                                         <th>Estacao</th>
                                         <th>Cliente</th>
+                                        <th>Descrição</th>
                                         <th>Ativo</th>
                                         <th>Ações</th>
                                     </tr>
@@ -164,6 +180,7 @@
                                         <td>{{ sector.post_work}}</td>
                                         <td>{{ sector.station}}</td>
                                         <td>{{ sector.client}}</td>
+                                        <td>{{ sector.description}}</td>
                                         {%if sector.isActive%}
                                             <td class="bg-success">Sim</td>
                                         {%else%}

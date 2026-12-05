@@ -171,7 +171,11 @@ class Sector(models.Model):
         null=False,
         blank=False
     )
-
+    description = models.CharField(
+        max_length=50,
+        null=True,
+        blank=True,
+    )
     #  # posto de trabalho (P1,P2,...)
     post_work = models.CharField(
         max_length=3,
