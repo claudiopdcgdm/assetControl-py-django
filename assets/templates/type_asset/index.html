@@ -83,7 +83,7 @@
                                 <tbody>
                                     {% for type in assetTypes %}
                                     <tr class="clickable-row"
-                                        data-href="{% url 'update_type_asset' type.id %}">
+                                        data-url="{% url 'update_type_asset' type.id %}">
 
                                         <td>{{ type.descriptionType}}</td>
                                         <td>
@@ -92,7 +92,6 @@
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(event)"
                                                 data-url="{%url 'details_type_asset' type.id %}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
@@ -117,6 +116,7 @@
 </div>
 
 {% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}
 

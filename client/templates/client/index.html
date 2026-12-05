@@ -4,19 +4,8 @@
 {% load static %}
 
 {% block title %}
-    Create Asset
+    Create Clients
 {% endblock %}
-
-<style>
-    .clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-</style>
 
 {% block content %}
 
@@ -106,13 +95,13 @@
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
                                         <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                            <i class="fas fa-save fa-fw"></i>
                                         </button>
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
                                         <a href="{% url 'client_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                            <i class="fas fa-times fa-fw"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -136,7 +125,7 @@
                                 <tbody>
                                     {% for client in clients %}
                                     <tr class="clickable-row"
-                                        data-href="{% url 'client_update' client.id %}">
+                                        data-url="{% url 'client_update' client.id %}">
                                         <td>{{ client.internal_code}}</td>
                                         <td>{{ client.name}}</td>
                                         <td>{{ client.status}}</td>
@@ -146,7 +135,6 @@
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(event)"
                                                 data-url="{%url 'client_detail' client.id%}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
@@ -172,6 +160,8 @@
 </div>
 
 {% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
+
 <script>
     $(document).ready(function () {
 
