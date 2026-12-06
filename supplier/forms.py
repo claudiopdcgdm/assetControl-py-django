@@ -18,7 +18,9 @@ class SupplierForm(forms.ModelForm):
         widgets = {
             'internalCode': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'cnpj'
+                'placeholder': 'cnpj',
+                'placeholder': '00.000.000/0000-00',
+                'data-mask': '00.000.000/0000-00'
             }),
             
             'businessName': forms.TextInput(attrs={
