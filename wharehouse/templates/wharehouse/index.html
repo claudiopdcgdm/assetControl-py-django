@@ -10,6 +10,8 @@
 {% block content %}
 
 <div class="container">
+
+    {% include "partials/_messages.html"%}
     <div class="page-header">
         <h2>Empresas</h2>
         <p>Gerenciamento e cadastro de empresas</p>
@@ -90,7 +92,7 @@
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
-                                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                                   <i class="text-white">Setores/Deptos</i>
                                                 </div>
                                             </div>
                                             {{ form.sector }}
@@ -101,6 +103,8 @@
                                         
                                     </div>
                                 </div>
+                                <small>*Segure <kbd>ctrl</kbd> para selecionar varios</small><br>
+                                <small>*Pressiona <kbd>ctrl + a</kbd> para selecionar todos</small>
                                 
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">

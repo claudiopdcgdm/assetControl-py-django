@@ -1,5 +1,7 @@
 from django.shortcuts import render,redirect, get_object_or_404
 from django.http import HttpResponseForbidden, HttpResponse
+from django.contrib import messages
+from django.db.models import ProtectedError
 
 # Create your views here.
 from django.shortcuts import render,get_object_or_404,redirect
@@ -14,6 +16,7 @@ def index(request):
         form = WhareHouseForm(request.POST)
 
         if form.is_valid():
+            messages.success(request,'CRIADO com sucesso!!')
             form.save()
             return redirect('wharehouse_index')
     else:
@@ -49,6 +52,7 @@ def update(request, id):
 
         if form.is_valid():
             form.save()
+            messages.success(request,'ATUALIZADO com sucesso!!')
             return redirect('wharehouse_index')
     else:
         form = WhareHouseForm(instance=wharehouse)
@@ -76,6 +80,10 @@ def details(request, id):
 def delete(request, id):
     if request.method == 'POST':
         wharehouse = get_object_or_404(WhareHouse, id=id)
-        wharehouse.delete()
-
+        try:
+            wharehouse.delete()
+            messages.success(request,'exclusão efetuada com sucesso!!')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta EMPRESA, pois existem ATIVOS vinculados.')
         return redirect('wharehouse_index')
+    return redirect('wharehouse_index')

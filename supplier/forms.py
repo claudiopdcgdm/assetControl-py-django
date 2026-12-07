@@ -35,16 +35,19 @@ class SupplierForm(forms.ModelForm):
             
             'phone': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': '(DDD) 9 9999-9999'
+                'placeholder': '(099)9 9999-9999',
+                'data-mask': '(099)9 9999-9999'
             }),
 
             'email': forms.EmailInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'email@email.com.br'
+                'placeholder': 'email@email.com.br',
+                              
             }),
 
             'SupportUrl': forms.TelInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'http://empresa.com.br/suporte'
+                'placeholder': 'http://empresa.com.br/suporte',
+           
             }),
         }

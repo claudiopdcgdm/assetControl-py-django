@@ -21,7 +21,7 @@ class WhareHouse(models.Model):
     
     address = models.ForeignKey(
         Address,
-        on_delete=models.SET_NULL,
+        on_delete=models.PROTECT,
         related_name='assets',
         null=True,
         blank=True

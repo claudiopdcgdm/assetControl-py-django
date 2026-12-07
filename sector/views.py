@@ -3,6 +3,7 @@ from django.http import HttpResponseForbidden
 from .models import Sector
 from .forms import SectorForm
 from django.contrib import messages
+from django.db.models import ProtectedError
 
 def index(request):
     template_name = 'sector/index.html'
@@ -36,6 +37,7 @@ def update(request, id):
 
         if form.is_valid():
             form.save()
+            messages.success(request,f"{sector.internal_address} atualiado com sucesso")
             return redirect('sector_index')
     else:
         form = SectorForm(instance=sector)
@@ -63,6 +65,12 @@ def detail(request,id):
 def delete(request,id):
     if request.method == 'POST':
         sector = get_object_or_404(Sector, id=id)
-        sector.delete()
-
+        try:
+            sector.delete()
+            messages.success(request,'exclusão efetuada com sucesso!!')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir este endereço, pois existem ATIVOS vinculados a ele.')
         return redirect('sector_index')
+    return redirect('sector_index')
+
+        

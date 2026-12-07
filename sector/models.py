@@ -204,7 +204,7 @@ class Sector(models.Model):
     create_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
-        return f"{self.internal_address} - {self.description}"
+        return f"{self.sector_name} - {self.internal_address}"
 
     class Meta:
         db_table = 'tb_sector'

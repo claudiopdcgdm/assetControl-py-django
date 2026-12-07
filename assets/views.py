@@ -1,7 +1,9 @@
 from django.shortcuts import render,redirect, get_object_or_404
+from django.contrib import messages
 from django.http import HttpResponseForbidden
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
+from django.db.models import ProtectedError
 
 # ASSETS
 def index_asset(request):
@@ -20,6 +22,7 @@ def create_asset(request):
 
         if form.is_valid():
             form.save()
+            messages.success(request,'Ativo incluido com sucesso')
             return redirect('index_assets')
 
     else:
@@ -49,11 +52,16 @@ def details_asset(request, id):
 def delete_asset(request, id):
     if request.method == 'POST':
         asset = get_object_or_404(Assets, id=id)
-        asset.delete()
-
-        return redirect('index_assets')
-
-
+        try:
+            if asset.status == 'operacao':
+                messages.warning(request,'Não é possível excluir este ativo, pois ele está em operação.')
+                return redirect('index_assets')
+            
+            messages.success(request, 'Ativo excluído com sucesso!')
+            return redirect('index_assets')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta A ATIVO, pois existem ITENS vinculadas.')
+        return redirect('address_index')
 
 # TYPE_ASSETS
 def create_type_asset(request):
@@ -64,6 +72,7 @@ def create_type_asset(request):
         form = AssetTypeForm(request.POST)
 
         if form.is_valid():
+            messages.success(request,'Tipo incluido com sucesso')
             form.save()
             return redirect('create_type_asset')
     else:
@@ -86,6 +95,7 @@ def update_type_asset(request, id):
         form = AssetTypeForm(request.POST, instance=assetType)
 
         if form.is_valid():
+            messages.success(request,'Ativo Atualizado com sucesso')
             form.save()
             return redirect('create_type_asset')
     else:
@@ -112,6 +122,11 @@ def details_type_asset(request, id):
 def delete_type_asset(request, id):
     if request.method == 'POST':
         assetType = get_object_or_404(AssetType, id=id)
-        assetType.delete()
-
+        try:
+            assetType.delete()
+            messages.success(request, 'Ativo excluído com sucesso!')
+            return redirect('create_type_asset')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta TIPO, pois existem ATIVOS vinculadas.')
         return redirect('create_type_asset')
+    return redirect('create_type_asset')
