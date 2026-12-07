@@ -7,21 +7,11 @@
     wharehouse
 {% endblock %}
 
-<style>
-    .clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-
-</style>
-
 {% block content %}
 
 <div class="container">
+
+    {% include "partials/_messages.html"%}
     <div class="page-header">
         <h2>Empresas</h2>
         <p>Gerenciamento e cadastro de empresas</p>
@@ -86,30 +76,49 @@
                                             {% endfor %}
 
                                             <!-- ADD NOVO ENDEREÇO -->
-                                            <a href="#"
+                                            <a href="{% url 'address_index'%}"
                                             class="btn btn-success btn-xs ml-1"
-                                            data-toggle="modal"
-                                            data-target="#createModal"
-                                            data-url="{% url 'address_create'%}">
+                                            target="blank"
+                                            >
                                                 <i class="fas fa-plus text-white"></i>
                                             </a>
                                         </div>
                                         
                                     </div>
                                 </div>
+                                {% comment %} setores {% endcomment %}
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                   <i class="text-white">Setores/Deptos</i>
+                                                </div>
+                                            </div>
+                                            {{ form.sector }}
+                                            {% for error in form.sector.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                <small>*Segure <kbd>ctrl</kbd> para selecionar varios</small><br>
+                                <small>*Pressiona <kbd>ctrl + a</kbd> para selecionar todos</small>
+                                
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
 
                                         <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                            <i class="fas fa-save fa-fw"></i>
                                         </button>
                                     
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
                                         <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                            <i class="fas fa-times fa-fw"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -130,22 +139,23 @@
                                 </thead>
                                 <tbody>
                                     {% for wharehouse in wharehouses %}
-                                    <tr class="clickable-row"
-                                        data-href="{% url 'wharehouse_update' wharehouse.id %}">
-
+                                      <tr 
+                                        class="clickable-row"
+                                        data-url="{% url 'wharehouse_update' wharehouse.id %}"
+                                        >
                                         <td>{{ wharehouse.internalCode }}</td>
                                         <td>{{ wharehouse.businessName }}</td>
                                         <td>{{ wharehouse.address }}</td>
 
                                         <td class="text-center">
-
+                                           
                                             <!-- Excluir -->
                                             <a href="#"
-                                            class="btn btn-xs"
-                                            data-toggle="modal"
-                                            data-target="#deleteModal"
-                                            data-url="{% url 'wharehouse_details' wharehouse.id %}">
-                                                <i class="fas fa-trash text-danger"></i>
+                                                class="btn btn-xs"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                    <i class="fas fa-trash text-danger"></i>
                                             </a>
 
                                         </td>
@@ -168,9 +178,10 @@
         </div>
     </div>
 </div>
+
+
 {% include 'partials/_modalDelete.html'%}
-{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
-
 {% endblock %}
+

@@ -4,21 +4,13 @@
 {% load static %}
 
 {% block title %}
-    Create Asset
+    Create Supliers
 {% endblock %}
-<style>
-    .clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
 
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-</style>
 {% block content %}
 
 <div class="container">
+    {% include "partials/_messages.html"%}
     <div class="page-header">
         <h2>Fornecedores</h2>
         <p>Gerenciamento e cadastro de fornecedores</p>
@@ -168,7 +160,7 @@
                                 <tbody>
                                     {% for supplier in suppliers %}
                                     <tr class="clickable-row"
-                                        data-href="{% url 'supplier_update' supplier.id %}">
+                                        data-url="{% url 'supplier_update' supplier.id %}">
                                         <td>{{ supplier.internalCode}}</td>
                                         <td>{{ supplier.businessName}}</td>
                                         <td>{{ supplier.contactName}}</td>
@@ -182,7 +174,6 @@
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(this)"
                                                 data-url="{%url 'supplier_detail' supplier.id%}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
@@ -206,8 +197,6 @@
         </div>
     </div>
 </div>
-
 {% include 'partials/_modalDelete.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
-
 {% endblock %}

@@ -4,23 +4,13 @@
 {% load static %}
 
 {% block title %}
-    Create Asset
+    Create Sectors
 {% endblock %}
-<style>
-.clickable-row {
-cursor: pointer;
-transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-</style>
-
 
 {% block content %}
 
 <div class="container">
+    {% include "partials/_messages.html"%}
     <div class="page-header">
         <h2>Setores</h2>
         <p>Gerenciamento e cadastro de setores/departamentos</p>
@@ -42,21 +32,69 @@ transition: background-color 0.2s ease;
                             <div class="form-group">
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                    <i class=" fas text-white fa-solid fa-barcode"></i>
-                                                </div>
-                                            </div>
-                                            {{ form.name }}
-                                        </div>
-                                        {% for error in form.name.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
-                                    </div>
 
-                                     <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        {% comment %} ANDAR {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Nome</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.sector_name }}
+                                            </div>
+                                            {% for error in form.sector_name.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+
+                                        {% comment %} ANDAR {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Piso/Andar</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.floor }}
+                                            </div>
+                                            {% for error in form.floor.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                        {% comment %} POSTO (DUTY) {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1 ml-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Posto</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.post_work }}
+                                            </div>
+                                            {% for error in form.post_work.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+
+                                        {% comment %} POSITION {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1 ml-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Estação</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.station }}
+                                            </div>
+                                            {% for error in form.station.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="input-group mb-2 d-flex align-items-start w-100">
+                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
@@ -80,19 +118,54 @@ transition: background-color 0.2s ease;
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
+                                
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Endereço</i>
+                                                </div>
+                                            </div>
+                                            {{ form.internal_address }}
+                                        </div>
+                                        {% for error in form.internal_address.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Descrição</i>
+                                                </div>
+                                            </div>
+                                            {{ form.description }}
+                                        </div>
+                                        {% for error in form.description.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                                
+                                
+
 
                              
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
                                         <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                            <i class="fas fa-save fa-fw"></i>
                                         </button>
                                     </div>
 
                                     <div class="col-sm-2 mb-3">
                                         <a href="{% url 'sector_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                            <i class="fas fa-times fa-fw"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -100,14 +173,20 @@ transition: background-color 0.2s ease;
                           
                             <hr>
                         </form>
-                          <!--TABLE -->
+
+                        <!--TABLE -->
                         <div class="table-responsive">
                             <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
                                 <thead class="bg-primary text-white">
                                     <tr>
+                                        
                                         <th>Nome</th>
-                                        <!-- <th>Posição</th> -->
+                                        <th>Endereço</th>
+                                        <th>Piso/Andar</th>
+                                        <th>Posto</th>
+                                        <th>Estacao</th>
                                         <th>Cliente</th>
+                                        <th>Descrição</th>
                                         <th>Ativo</th>
                                         <th>Ações</th>
                                     </tr>
@@ -116,28 +195,28 @@ transition: background-color 0.2s ease;
                                 <tbody>
                                     {% for sector in sectors %}
                                     <tr class="clickable-row"
-                                        data-href="{% url 'sector_update' sector.id %}">
+                                        data-url="{% url 'sector_update' sector.id %}">
 
-                                        <td>{{ sector.name}}</td>
-                                        <!-- <td>{{ sector.positon}}</td> -->
+                                        
+                                        <td>{{ sector.sector_name}}</td>
+                                        <td>{{ sector.internal_address}}</td>
+                                        <td>{{ sector.floor}}</td>
+                                        <td>{{ sector.post_work}}</td>
+                                        <td>{{ sector.station}}</td>
                                         <td>{{ sector.client}}</td>
+                                        <td>{{ sector.description}}</td>
                                         {%if sector.isActive%}
-                                            <td>Sim</td>
+                                            <td class="bg-success">Sim</td>
                                         {%else%}
-                                            <td>Não</td>
+                                            <td class="bg-danger text-white">Não</td>
                                         {%endif%}
                                         <td>
-                                            <!-- Editar
-                                            <a href="{% url 'sector_update' sector.id %}" class="btn btn-primary btn-xs" title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a> -->
 
                                            <!-- Excluir -->
                                            <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
                                                 data-target="#deleteModal"
-                                                onclick="loadModal(this)"
                                                 data-url="{%url 'sector_detail' sector.id%}"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
@@ -164,20 +243,7 @@ transition: background-color 0.2s ease;
 </div>
 
 <!-- MODAL DELETE -->
- {% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalDelete.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
-
-
-<!-- show modalDelete
-<script>
-    function loadModal(event) {
-        var button = $(event.relatedTarget);
-        var url = button.data('url');
-
-        $('#modalContent').load(url);
-    }
-  
-    $('#deleteModal').on('show.bs.modal', loadModal);
-</script> -->
 
 {% endblock %}

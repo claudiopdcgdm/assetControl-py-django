@@ -15,7 +15,9 @@ class ClientForm(forms.ModelForm):
         widgets = {
             'internal_code': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'cnpj'
+                'placeholder': 'cnpj',
+                'placeholder': '00.000.000/0000-00',
+                'data-mask': '00.000.000/0000-00'
             }),
             
             'name': forms.TextInput(attrs={

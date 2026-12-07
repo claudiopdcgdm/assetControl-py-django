@@ -1,26 +1,29 @@
-from django.shortcuts import render,redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
 from django.http import HttpResponseForbidden
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
+from django.db.models import ProtectedError
 
 # ASSETS
-def index_asset(request):
-    template_name = 'asset/index_asset.html'
+def index(request):
+    template_name = 'asset/index.html'
     assets = Assets.objects.all().order_by('-create_at')
     context = {
         'assets': assets,
     }
     return render(request, template_name, context)
 
-def create_asset(request):
-    template_name = 'asset/create_asset.html'
+def create(request):
+    template_name = 'asset/create.html'
 
     if request.method == 'POST':
         form = AssetForm(request.POST)
 
         if form.is_valid():
             form.save()
-            return redirect('index_assets')
+            messages.success(request,'Ativo incluido com sucesso')
+            return redirect('index')
 
     else:
         form = AssetForm()
@@ -31,29 +34,60 @@ def create_asset(request):
 
     return render(request, template_name, context)
 
-def update_asset(request, id):
-    template_name = 'asset/update_asset.html'
+def update(request, id):
+    template_name = 'asset/update.html'
+
+    asset = get_object_or_404(Assets, id=id)
+
+    if request.method == 'POST':
+        form = AssetForm(request.POST, instance=asset)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                f'Ativo {asset} atualizado com sucesso!'
+            )
+
+            return redirect('index')
+
+    else:
+        form = AssetForm(instance=asset)
+
     context = {
-        'id':id
+        'form': form,
+        'id': id,
+        'asset': asset
     }
+
     return render(request, template_name, context)
 
-def details_asset(request, id):
-    template_name = 'asset/details_asset.html'
+def detail(request, id):
+    template_name = 'asset/detail.html'
+
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return HttpResponseForbidden('Acesso não permitido.')
+    
     asset = get_object_or_404(Assets,id=id)
     context = {
         'asset': asset,
     }
     return render(request, template_name, context)
 
-def delete_asset(request, id):
+def delete(request, id):
     if request.method == 'POST':
         asset = get_object_or_404(Assets, id=id)
-        asset.delete()
-
-        return redirect('index_assets')
-
-
+        try:
+            if asset.status != 'desativado':
+                messages.warning(request,'Não é possível excluir este ativo, pois ele está em uso.')
+                return redirect('index')
+            asset.delete()
+            messages.success(request, 'Ativo excluído com sucesso!')
+            return redirect('index')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta A ATIVO, pois existem ITENS vinculadas.')
+        return redirect('index')
 
 # TYPE_ASSETS
 def create_type_asset(request):
@@ -64,6 +98,7 @@ def create_type_asset(request):
         form = AssetTypeForm(request.POST)
 
         if form.is_valid():
+            messages.success(request,'Tipo incluido com sucesso')
             form.save()
             return redirect('create_type_asset')
     else:
@@ -86,6 +121,7 @@ def update_type_asset(request, id):
         form = AssetTypeForm(request.POST, instance=assetType)
 
         if form.is_valid():
+            messages.success(request,'Ativo Atualizado com sucesso')
             form.save()
             return redirect('create_type_asset')
     else:
@@ -112,6 +148,11 @@ def details_type_asset(request, id):
 def delete_type_asset(request, id):
     if request.method == 'POST':
         assetType = get_object_or_404(AssetType, id=id)
-        assetType.delete()
-
+        try:
+            assetType.delete()
+            messages.success(request, 'Ativo excluído com sucesso!')
+            return redirect('create_type_asset')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta TIPO, pois existem ATIVOS vinculadas.')
         return redirect('create_type_asset')
+    return redirect('create_type_asset')

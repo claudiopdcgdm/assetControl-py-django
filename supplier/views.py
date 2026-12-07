@@ -1,5 +1,7 @@
 from django.shortcuts import render,redirect, get_object_or_404
 from .models import Supplier
+from django.contrib import messages
+from django.db.models import ProtectedError
 from .forms import SupplierForm
 from django.http import HttpResponseForbidden
 
@@ -12,6 +14,7 @@ def index(request):
 
         if form.is_valid():
             form.save()
+            messages.success(request,'CRIADO com sucesso!!')
             return redirect('supplier_index')
     else:
         form = SupplierForm()
@@ -34,6 +37,7 @@ def update(request, id):
 
         if form.is_valid():
             form.save()
+            messages.success(request,'ATUALIZADO com sucesso!!')
             return redirect('supplier_index')
     else:
         form = SupplierForm(instance=supplier)
@@ -62,6 +66,11 @@ def detail(request,id):
 def delete(request,id):
     if request.method == 'POST':
         supplier = get_object_or_404(Supplier, id=id)
-        supplier.delete()
-
-        return redirect('supplier_index')
+        try:
+            supplier.delete()
+            messages.success(request,'Fornecedor excluido com sucesso')
+            return redirect('supplier_index')
+        except ProtectedError:
+            messages.warning(request,'Não é possível excluir esta FORNECEDOR, pois existem ITENS vinculados.')
+            return redirect('supplier_index')
+    return redirect('supplier_index')

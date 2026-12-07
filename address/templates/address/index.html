@@ -6,22 +6,10 @@
     Address
 {% endblock %}
 
-<style>
-
-.clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.clickable-row:hover {
-    background-color: #e8f0fe !important;
-}
-
-</style>
-
 {% block content %}
 
 <div class="container">
+    {% include "partials/_messages.html"%}
     <div class="page-header">
         <h2>Endereços</h2>
         <p>Gerenciamento e cadastro de endereços</p>
@@ -149,8 +137,10 @@
                                 </thead>
                                 <tbody>
                                     {% for address in addresses %}
-                                    <tr class="clickable-row"
-                                        data-href="{% url 'address_update' address.id %}">
+                                    <tr 
+                                        class="clickable-row"
+                                        data-url="{% url 'address_update' address.id %}"
+                                        >
 
                                         <td>{{ address.cep}}</td>
                                         <td>{{ address.street}}</td>
@@ -160,21 +150,13 @@
 
                                         <td class="text-center">
 
-                                            <!-- Editar
-                                            <a href="{% url 'address_update' address.id %}"
-                                            class="btn btn-primary btn-xs"
-                                            title="Editar">
-                                                <i class="fas fa-edit"></i> Editar
-                                            </a> -->
-
                                             <!-- Excluir -->
                                             <a href="#"
-                                            class="btn btn-danger btn-xs"
+                                            class="btn btn-xs"
                                             data-toggle="modal"
-                                            data-target="#createModal"
-                                            onclick="loadModal(this)"
+                                            data-target="#deleteModal"
                                             data-url="{% url 'address_detail' address.id %}">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="fas fa-trash text-danger"></i>
                                             </a>
 
                                         </td>
@@ -201,9 +183,9 @@
 </div>
 
 <!-- MODAL DELETE -->
-<script src="{%static 'js/custom-scripts.js'%}"></script>
 {% include 'partials/_modalDelete.html'%}
- {% include 'partials/_modalCreate.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
+ 
 
 
 {% endblock %}

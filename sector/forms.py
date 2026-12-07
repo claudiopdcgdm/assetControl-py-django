@@ -7,28 +7,67 @@ class SectorForm(forms.ModelForm):
         model = Sector
 
         fields = [
-            'name',
-            'positon',
+            'sector_name',
+            'internal_address',
+            'floor',
+            'post_work',
+            'station',
             'client',
+            'description',
             'isActive'
         ]
 
         widgets = {
-            'name': forms.TextInput(attrs={
+            'sector_name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Piso-Posto-Posicao(A/B/C..)'
+                'placeholder': 'Nome setor',
+                'id': 'id_sector_name'
+            }),
+            
+            'internal_address': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Endereço',
+                'readonly': True,
+                'id': 'id_internal_address'
+            }),
+            
+            
+            'floor': forms.Select(attrs={
+                'class': 'form-control',
+                'id': 'id_floor',
+                
+            }),
+            
+            'post_work': forms.Select(attrs={
+                'class': 'form-control',
+                'id': 'id_post_work'
+                
             }),
 
-            # 'positon': forms.TextInput(attrs={
-            #     'class': 'form-control',
-            #     'placeholder': 'Posto de trabalho'
-            # }),
+            'station': forms.Select(attrs={
+                'class': 'form-control',
+                'id': 'id_station'
+                
+            }),
+
 
             'client': forms.Select(attrs={
                 'class': 'form-control',
-                'placeholder': 'Selecione'
+                'placeholder': 'Selecione',
+                'id': 'id_client'
             }),
-            
+
+            'description': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Descrição',
+            }),
+
+
+            # 'wharehouse': forms.SelectMultiple(attrs={
+            #     'class': 'form-control',
+            #     'placeholder': 'Selecione',
+            # }),
+                        
             'isActive': forms.CheckboxInput(attrs={
                 'class': 'form-check-input'
             })

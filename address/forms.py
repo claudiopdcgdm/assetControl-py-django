@@ -17,7 +17,8 @@ class AddressForm(forms.ModelForm):
         widgets = {
             'cep': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'CEP'
+                'placeholder': '99999-999',
+                'data-mask': '99999-999',
             }),
 
             'street': forms.TextInput(attrs={
