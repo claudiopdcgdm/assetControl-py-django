@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden,JsonResponse
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
 from django.db.models import ProtectedError
@@ -13,6 +13,7 @@ def index(request):
         'assets': assets,
     }
     return render(request, template_name, context)
+
 
 def create(request):
     template_name = 'asset/create.html'
@@ -90,6 +91,33 @@ def delete(request, id):
         return redirect('index')
 
 # TYPE_ASSETS
+def addType(request):
+    if request.method == 'POST':
+        form = AssetTypeForm(request.POST)
+
+        if form.is_valid():
+            assetType = form.save()
+
+            return JsonResponse({
+                'success': True,
+                'id': assetType.id,
+                'text': str(assetType)
+            })
+
+        return render(
+            request,
+            'type_asset/create.html',
+            {'form': form},
+        )
+
+    form = AssetTypeForm()
+
+    return render(
+        request,
+        'type_asset/create.html',
+        {'form': form},
+    )
+
 def create_type_asset(request):
     template_name = 'type_asset/index.html'
     assetTypes = AssetType.objects.all()
