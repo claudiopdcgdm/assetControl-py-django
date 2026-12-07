@@ -31,8 +31,6 @@
 
                             <div class="form-group">
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
-                                    
-
                                         {% comment %} ANDAR {% endcomment %}
                                         <div class="d-flex flex-column flex-grow-1">
                                             <div class="input-group w-100">
@@ -98,14 +96,28 @@
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
-                                                    <i class="fas text-white fa-solid fa-user-tie"></i>
+                                                    <i class="text-white">Cliente</i>
                                                 </div>
                                             </div>
                                             {{ form.client }}
+
+                                            <!-- BOTÃO ADICIONA NOVO CLIENTE -->
+                                            <a 
+                                                href="#"
+                                                data-toggle="modal"
+                                                data-target="#createModal"
+                                                class="btn btn-success btn-xs ml-1"
+                                                data-url="{% url 'client_create'%}"
+                                            >
+                                                <i class="fas fa-plus text-white"></i>
+                                            </a>
                                         </div>
+                                        
                                         {% for error in form.client.errors %}
                                             <small class="text-danger">{{ error }}</small>
                                         {% endfor %}
+
+                                        
                                     </div>
 
                                     <div class="form-check d-flex align-items-center ml-5">
@@ -149,12 +161,6 @@
                                         {% endfor %}
                                     </div>
                                 </div>
-
-                                
-                                
-
-
-                             
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
@@ -244,6 +250,48 @@
 
 <!-- MODAL DELETE -->
 {% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
+
+<script>
+    $(document).on('submit', '#formGeneric', function(e) {
+
+    e.preventDefault();
+
+    var form = $(this);
+
+    $.ajax({
+        type: 'POST',
+        url: form.attr('action'),
+        data: form.serialize(),
+
+        success: function(response) {
+
+            if (response.success) {
+
+                // ADICIONA O NOVO ENDEREÇO NO SELECT
+                var newOption = new Option(
+                    response.text,
+                    response.id,
+                    true,
+                    true
+                );
+
+                $('#id_client').append(newOption).trigger('change');
+
+                // FECHA O MODAL
+                $('#createModal').modal('hide');
+
+            } else {
+
+                // EXIBE ERROS DE VALIDAÇÃO
+                $('#createModal .modal-body').html(response);
+
+            }
+        }
+    });
+
+});
+</script>
 
 {% endblock %}

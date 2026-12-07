@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.db.models import ProtectedError
 from .models import Client
 from .forms import ClientForm
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden,JsonResponse
 
 def index(request):
     template_name = 'client/index.html'
@@ -25,6 +25,34 @@ def index(request):
     }
 
     return render(request, template_name, context)
+
+def create(request):
+
+    if request.method == 'POST':
+        form = ClientForm(request.POST)
+
+        if form.is_valid():
+            client = form.save()
+
+            return JsonResponse({
+                'success': True,
+                'id': client.id,
+                'text': str(client)
+            })
+
+        return render(
+            request,
+            'client/create.html',
+            {'form': form},
+        )
+
+    form = ClientForm()
+
+    return render(
+        request,
+        'client/create.html',
+        {'form': form},
+    )
 
 def update(request, id):
     template_name = 'client/index.html'

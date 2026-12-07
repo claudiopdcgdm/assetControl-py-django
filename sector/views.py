@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden,JsonResponse
 from .models import Sector
 from .forms import SectorForm
 from django.contrib import messages
@@ -25,6 +25,33 @@ def index(request):
     }
 
     return render(request, template_name, context)
+
+def create(request):
+    if request.method == 'POST':
+        form = SectorForm(request.POST)
+
+        if form.is_valid():
+            sector = form.save()
+
+            return JsonResponse({
+                'success': True,
+                'id': sector.id,
+                'text': str(sector)
+            })
+
+        return render(
+            request,
+            'sector/create.html',
+            {'form': form},
+        )
+
+    form = SectorForm()
+
+    return render(
+        request,
+        'sector/create.html',
+        {'form': form},
+    )
 
 def update(request, id):
     template_name = 'sector/index.html'
