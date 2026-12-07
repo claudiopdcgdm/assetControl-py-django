@@ -50,7 +50,7 @@
             <i class="fas fa-times fa-fw"></i> Cancelar
         </button>
 
-        <form method="POST" action="{%url 'delete_asset' asset.id%}">
+        <form method="POST" action="{%url 'delete' asset.id%}">
             {% csrf_token %}
             <button type="submit" class="btn btn-primary">
                 <i class="fas fa-check"></i> Confirmar

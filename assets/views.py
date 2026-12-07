@@ -6,16 +6,16 @@ from .forms import AssetForm, AssetTypeForm
 from django.db.models import ProtectedError
 
 # ASSETS
-def index_asset(request):
-    template_name = 'asset/index_asset.html'
+def index(request):
+    template_name = 'asset/index.html'
     assets = Assets.objects.all().order_by('-create_at')
     context = {
         'assets': assets,
     }
     return render(request, template_name, context)
 
-def create_asset(request):
-    template_name = 'asset/create_asset.html'
+def create(request):
+    template_name = 'asset/create.html'
 
     if request.method == 'POST':
         form = AssetForm(request.POST)
@@ -23,7 +23,7 @@ def create_asset(request):
         if form.is_valid():
             form.save()
             messages.success(request,'Ativo incluido com sucesso')
-            return redirect('index_assets')
+            return redirect('index')
 
     else:
         form = AssetForm()
@@ -34,34 +34,38 @@ def create_asset(request):
 
     return render(request, template_name, context)
 
-def update_asset(request, id):
-    template_name = 'asset/update_asset.html'
+def update(request, id):
+    template_name = 'asset/update.html'
     context = {
         'id':id
     }
     return render(request, template_name, context)
 
-def details_asset(request, id):
-    template_name = 'asset/details_asset.html'
+def detail(request, id):
+    template_name = 'asset/detail.html'
+
+    if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        return HttpResponseForbidden('Acesso não permitido.')
+    
     asset = get_object_or_404(Assets,id=id)
     context = {
         'asset': asset,
     }
     return render(request, template_name, context)
 
-def delete_asset(request, id):
+def delete(request, id):
     if request.method == 'POST':
         asset = get_object_or_404(Assets, id=id)
         try:
             if asset.status == 'operacao':
                 messages.warning(request,'Não é possível excluir este ativo, pois ele está em operação.')
-                return redirect('index_assets')
-            
+                return redirect('index')
+            asset.delete()
             messages.success(request, 'Ativo excluído com sucesso!')
-            return redirect('index_assets')
+            return redirect('index')
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta A ATIVO, pois existem ITENS vinculadas.')
-        return redirect('address_index')
+        return redirect('index')
 
 # TYPE_ASSETS
 def create_type_asset(request):

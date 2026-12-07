@@ -29,19 +29,16 @@
 {% endblock %}
 {% block content %}
 
-{% include "partials/_messages.html"%}
+
 <!-- Begin Page Content -->
 <div class="container-fluid">
+    {% include "partials/_messages.html"%}
 
-    <!-- Page Heading -->
-    <!-- <h1 class="h3 mb-2 text-gray-800">Assets</h1>
-    <p class="mb-4">This page you can create, edit and delete assets registered</p> -->
-
-    <!-- DataTales Example -->
+    <!-- DataTales -->
     <div class="card shadow mb-4">
         <div class="card-header py-3 d-flex justify-content-between align-items-center">
             <h6 class="m-0 font-weight-bold text-primary">Filtros</h6>
-            <a href="{% url 'create_assets' %}" class="btn btn-primary btn-sm">
+            <a href="{% url 'create' %}" class="btn btn-primary btn-sm">
                 <i class="fas fa-plus"></i> Novo registro
             </a>
         </div>
@@ -85,7 +82,10 @@
                     </tfoot>
                     <tbody>
                         {% for asset in assets %}
-                        <tr>
+                        <tr
+                            class="clickable-row"
+                            data-url="{% url 'update' asset.id %}"
+                        >
                             <td>{{ asset.wharehouse}}</td>
                             <td>{{ asset.internal_code}}</td>
                             <td>{{ asset.serial_number}}</td>
@@ -99,23 +99,16 @@
                             <td>{{ asset.sector}}</td>
                             <td>{{ asset.create_at|date:"d/m/Y H:i" }}</td>
                             <td>
-                                    <!-- Editar -->
-                                <a href="{%url 'update_assets' asset.id%}" class="btn btn-primary btn-xs" title="Editar">
-                                    <i class="fas fa-edit"></i>
-                                </a>
-
-                                
-                                 <!-- Excluir -->
+                                <!-- Excluir -->
                                 <a href="#"
-                                    class="btn btn-danger btn-xs"
+                                    class="btn btn-xs"
                                     data-toggle="modal"
                                     data-target="#deleteModal"
-                                    onclick="loadModal(this)"
-                                    data-url="{%url 'details_assets' asset.id%}"
+                                    data-url="{%url 'detail' asset.id%}"
                                     >
-                                        <i class="fas fa-trash"></i> Deletar
+                                        <i class="fas fa-trash text-danger"></i>
                                 </a>
-                            </td>
+                                
                         </tr>
                         {% empty %}
                             <tr>
@@ -132,41 +125,8 @@
 </div>
 <!-- /.container-fluid -->
 
-<!--modalDelete-->
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header bg-danger">
-                <h5 class="modal-title text-white" id="exampleModalLabel">Confirma exclusão?</h5>
-                
-                <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            
-                
-            </div>
-            
-              <div class="modal-body" id="modalContent">
-                Carregando...
-            </div>
-            
-        </div>
-    </div>
-</div>
-
-
-<!--show modalDelete -->
-<script>
-    function loadModal(event) {
-        var button = $(event.relatedTarget);
-        var url = button.data('url');
-
-        $('#modalContent').load(url);
-    }
-  
-    $('#deleteModal').on('show.bs.modal', loadModal);
-</script>
-
-           
+<!-- MODAL DELETE -->
+{% include 'partials/_modalDelete.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
+          
 {% endblock %}
