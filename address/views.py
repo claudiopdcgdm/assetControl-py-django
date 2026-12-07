@@ -26,25 +26,25 @@ def index(request):
 
     return render(request, template_name, context)
 
+
 def create(request):
+
     if request.method == 'POST':
-  
         form = AddressForm(request.POST)
 
         if form.is_valid():
-
             address = form.save()
 
             return JsonResponse({
-                'id': address.pk,
-                'description': str(address)
+                'success': True,
+                'id': address.id,
+                'text': str(address)
             })
 
         return render(
             request,
             'address/create.html',
             {'form': form},
-            status=400
         )
 
     form = AddressForm()
@@ -52,8 +52,34 @@ def create(request):
     return render(
         request,
         'address/create.html',
-        {'form': form}
-    )
+        {'form': form},
+)
+# def create(request):
+#     print('ME CHAMOU FORA DO EMTODO POST')
+#     if request.method == 'POST':
+#         print('estou dentro DO METODO POST')
+#         form = AddressForm(request.POST)
+
+#         if form.is_valid():
+
+#             form.save()
+#             messages.success(request, "Endereço adicionado com sucesso!!")
+
+#             return redirect('wharehouse_index')
+
+#         return render(
+#             request,
+#             'address/create.html',
+#             {'form': form},
+#         )
+
+#     form = AddressForm()
+
+#     return render(
+#         request,
+#         'address/create.html',
+#         {'form': form}
+#     )
 
 def update(request, id):
     template_name = 'address/index.html'

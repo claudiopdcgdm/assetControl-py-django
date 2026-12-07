@@ -80,7 +80,7 @@ def delete(request, id):
         asset = get_object_or_404(Assets, id=id)
         try:
             if asset.status != 'desativado':
-                messages.warning(request,'Não é possível excluir este ativo, pois ele está em uso.')
+                messages.warning(request,'Não é possível excluir este ativo, pois ele está em ATIVO no sistema.')
                 return redirect('index')
             asset.delete()
             messages.success(request, 'Ativo excluído com sucesso!')

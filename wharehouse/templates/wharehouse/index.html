@@ -75,10 +75,23 @@
                                                 <small class="text-danger">{{ error }}</small>
                                             {% endfor %}
 
+                                             {% comment %} <!-- Excluir -->
+                                            <a href="#"
+                                                class="btn btn-xs"
+                                                data-toggle="modal"
+                                                data-target="#deleteModal"
+                                                data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                    <i class="fas fa-trash text-danger"></i>
+                                            </a> {% endcomment %}
+
                                             <!-- ADD NOVO ENDEREÇO -->
-                                            <a href="{% url 'address_index'%}"
-                                            class="btn btn-success btn-xs ml-1"
-                                            target="blank"
+                                            <a 
+                                                href="#"
+                                                data-toggle="modal"
+                                                data-target="#createModal"
+                                                class="btn btn-success btn-xs ml-1"
+                                                
+                                                data-url="{% url 'address_create'%}"
                                             >
                                                 <i class="fas fa-plus text-white"></i>
                                             </a>
@@ -86,6 +99,7 @@
                                         
                                     </div>
                                 </div>
+
                                 {% comment %} setores {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
@@ -181,7 +195,48 @@
 
 
 {% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
+<script>
+    $(document).on('submit', '#formAddress', function(e) {
+
+    e.preventDefault();
+
+    var form = $(this);
+
+    $.ajax({
+        type: 'POST',
+        url: form.attr('action'),
+        data: form.serialize(),
+
+        success: function(response) {
+
+            if (response.success) {
+
+                // ADICIONA O NOVO ENDEREÇO NO SELECT
+                var newOption = new Option(
+                    response.text,
+                    response.id,
+                    true,
+                    true
+                );
+
+                $('#id_address').append(newOption).trigger('change');
+
+                // FECHA O MODAL
+                $('#createModal').modal('hide');
+
+            } else {
+
+                // EXIBE ERROS DE VALIDAÇÃO
+                $('#createModal .modal-body').html(response);
+
+            }
+        }
+    });
+
+});
+</script>
 {% endblock %}
 
