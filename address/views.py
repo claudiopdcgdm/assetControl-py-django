@@ -90,7 +90,6 @@ def detail(request,id):
         'address':address
     }
     return render(request, template_name, context)
-
     
 def delete(request,id):
     if request.method == 'POST':

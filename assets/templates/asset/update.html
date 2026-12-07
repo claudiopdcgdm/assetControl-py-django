@@ -1,8 +1,209 @@
-<h1>
-    Details Assets
-    ID -> {{asset.id }} <br>
-    Codigo interno -> {{asset.internal_code}}<br>
-    Numero de serie -> {{asset.serial_number }}<br>
-    Modelo -> {{asset.assets_model}}<br>
-    Descricao -> {{asset.description }}<br>
-</h1>
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Update Asset
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <div class="text-center">
+        <h1 class="h4 text-gray-900 mb-4">
+            Atualizar dados do equipamento
+        </h1>
+    </div>
+
+    <div class="card o-hidden border-0 shadow-lg">
+        <div class="card-body p-0">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-5">
+
+                        <form method="POST" class="user">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="form-group row">
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Código interno</label>
+                                    {{ form.internal_code }}
+                                    {% for error in form.internal_code.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Número de série</label>
+                                    {{ form.serial_number }}
+                                    {% for error in form.serial_number.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Patrimônio</label>
+                                    {{ form.asset_tag }}
+                                    {% for error in form.asset_tag.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>MAC</label>
+                                    {{ form.mac_address }}
+                                    {% for error in form.mac_address.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Network</label>
+                                    {{ form.network_config }}
+                                    {% for error in form.network_config.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>IP</label>
+                                    {{ form.ip }}
+                                    {% for error in form.ip.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Comodato</label>
+                                    {{ form.gratuitous_loan }}
+                                    {% for error in form.gratuitous_loan.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Garantia</label>
+                                    {{ form.guarantee_days }}
+                                    {% for error in form.guarantee_days.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <label>Fabricante</label>
+                                    {{ form.manufacturer }}
+                                    {% for error in form.manufacturer.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Modelo</label>
+                                    {{ form.asset_model }}
+                                    {% for error in form.asset_model.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-sm-12 mb-3">
+                                    <label>Descrição</label>
+                                    {{ form.description }}
+                                    {% for error in form.description.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Tipo</label>
+                                    {{ form.asset_type }}
+                                    {% for error in form.asset_type.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+
+                                    <a href="{% url 'create_type_asset' %}"
+                                       target="_blank"
+                                       class="btn btn-success btn-xs ml-1">
+                                        <i class="fas fa-plus text-white"></i>
+                                    </a>
+                                </div>
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Status</label>
+                                    {{ form.status }}
+                                    {% for error in form.status.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Empresa/Filial</label>
+                                    {{ form.wharehouse }}
+                                    {% for error in form.wharehouse.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="col-sm-3 mb-3">
+                                    <label>Setor</label>
+                                    {{ form.sector }}
+                                    {% for error in form.sector.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fornecedores</label>
+                                {{ form.supplier }}
+                                {% for error in form.supplier.errors %}
+                                    <small class="text-danger">{{ error }}</small>
+                                {% endfor %}
+                            </div>
+
+                            <small>*Segure <kbd>ctrl</kbd> para selecionar vários fornecedores.</small>
+
+                            <hr>
+
+                            <div class="form-group row">
+
+                                <div class="col-sm-6 mb-3">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-save fa-fw"></i> Atualizar
+                                    </button>
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
+                                    <a href="{% url 'index' %}"
+                                       class="btn btn-danger btn-block">
+                                        <i class="fas fa-times fa-fw"></i> Cancelar
+                                    </a>
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import HttpResponseForbidden
 from .models import Assets,AssetType
@@ -36,9 +36,31 @@ def create(request):
 
 def update(request, id):
     template_name = 'asset/update.html'
+
+    asset = get_object_or_404(Assets, id=id)
+
+    if request.method == 'POST':
+        form = AssetForm(request.POST, instance=asset)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                f'Ativo {asset} atualizado com sucesso!'
+            )
+
+            return redirect('index')
+
+    else:
+        form = AssetForm(instance=asset)
+
     context = {
-        'id':id
+        'form': form,
+        'id': id,
+        'asset': asset
     }
+
     return render(request, template_name, context)
 
 def detail(request, id):
@@ -57,8 +79,8 @@ def delete(request, id):
     if request.method == 'POST':
         asset = get_object_or_404(Assets, id=id)
         try:
-            if asset.status == 'operacao':
-                messages.warning(request,'Não é possível excluir este ativo, pois ele está em operação.')
+            if asset.status != 'desativado':
+                messages.warning(request,'Não é possível excluir este ativo, pois ele está em uso.')
                 return redirect('index')
             asset.delete()
             messages.success(request, 'Ativo excluído com sucesso!')
