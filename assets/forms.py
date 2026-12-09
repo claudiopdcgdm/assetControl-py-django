@@ -44,7 +44,8 @@ class AssetForm(forms.ModelForm):
 
         widgets = {
             'wharehouse': forms.Select(attrs={
-                'class': 'form-control'
+                'class': 'form-control',
+                'data-field': 'generic-select'
             }),
 
             'internal_code': forms.TextInput(attrs={
@@ -98,7 +99,8 @@ class AssetForm(forms.ModelForm):
             }),
 
             'asset_type': forms.Select(attrs={
-                'class': 'form-control'
+                'class': 'form-control',
+                'data-field': 'generic-select'
             }),
 
             'description': forms.Textarea(attrs={

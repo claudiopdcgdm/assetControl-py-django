@@ -28,7 +28,8 @@ class WhareHouseForm(forms.ModelForm):
 
             'address': forms.Select(attrs={
                 'class': 'form-control',
-                'placeholder': 'Selecione'
+                'placeholder': 'Selecione',
+                'data-field': 'generic-select'
             }),
 
             'sector': forms.SelectMultiple(attrs={

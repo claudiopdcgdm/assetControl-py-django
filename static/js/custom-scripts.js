@@ -96,4 +96,46 @@ $('#createModal').on('show.bs.modal', function (event) {
 
 });
 
+// CREATE ITEM IN MODALS (BUTTON +)
+$(document).on('submit', '#formGeneric', function(e) {
+
+e.preventDefault();
+
+var form = $(this);
+
+$.ajax({
+    type: 'POST',
+    url: form.attr('action'),
+    data: form.serialize(),
+
+    success: function(response) {
+
+        if (response.success) {
+
+            // ADICIONA O NOVO ENDEREÇO NO SELECT
+            var newOption = new Option(
+                response.text,
+                response.id,
+                true,
+                true
+            );
+
+            
+            $('[data-field="generic-select"]')
+                .append(newOption)
+                .trigger('change');
+
+            // FECHA O MODAL
+            $('#createModal').modal('hide');
+
+        } else {
+
+            // EXIBE ERROS DE VALIDAÇÃO
+            $('#createModal .modal-body').html(response);
+
+        }
+    }
+});
+
+});
 

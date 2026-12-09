@@ -253,7 +253,7 @@
 {% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
-<script>
+{% comment %} <script>
     $(document).on('submit', '#formGeneric', function(e) {
 
     e.preventDefault();
@@ -292,6 +292,6 @@
     });
 
 });
-</script>
+</script> {% endcomment %}
 
 {% endblock %}
