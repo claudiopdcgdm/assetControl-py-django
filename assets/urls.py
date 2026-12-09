@@ -2,12 +2,14 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    # ASSET
     path('', views.index, name='index'),
     path('create/', views.create, name='create'),
     path('update/<int:id>/', views.update, name='update'),
     path('detail/<int:id>/', views.detail, name='detail'),
     path('delete/<int:id>/', views.delete, name='delete'),
 
+    # ASSETS TYPE
     path('assetType/add/', views.addType, name='add_type'),
     path('assetType/create/', views.create_type_asset, name='create_type_asset'),
     path('assetType/update/<int:id>/', views.update_type_asset, name='update_type_asset'),

@@ -198,7 +198,6 @@ class Sector(models.Model):
         blank=False,
         default='-1'
     )
-
     
     isActive = models.BooleanField(default=True)
     create_at = models.DateTimeField(auto_now_add=True)
