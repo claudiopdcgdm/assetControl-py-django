@@ -99,6 +99,17 @@ $('#createModal').on('show.bs.modal', function (event) {
 
 });
 
+// SHOW MODAL CREATE
+$('#createModal2').on('show.bs.modal', function (event) {
+    var button = $(event.relatedTarget);
+    var url = button.data('url');
+
+    console.log('URL:', url);
+
+    $('#modalContentCreate2').load(url);
+
+});
+
 // CREATE ITEM IN MODALS (BUTTON +)
 $(document).on('submit', '#formGeneric', function(e) {
 
