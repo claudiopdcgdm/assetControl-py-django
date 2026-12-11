@@ -92,8 +92,9 @@
                                            <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
-                                                data-target="#deleteModal"
+                                                data-target="#genericModal"
                                                 data-url="{%url 'details_type_asset' type.id %}"
+                                                data-modal-title="Excluir Tipo de Ativo. Confirma Ação?"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>
@@ -116,7 +117,7 @@
     </div>
 </div>
 
-{% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalGeneric.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 
 {% endblock %}

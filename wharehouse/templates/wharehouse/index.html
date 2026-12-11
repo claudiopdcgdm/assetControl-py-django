@@ -157,8 +157,10 @@
                                             <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
-                                                data-target="#deleteModal"
-                                                data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                data-target="#genericModal"
+                                                data-url="{% url 'wharehouse_details' wharehouse.id %}"
+                                                data-modal-title="Excluir Empresa. Confirma Ação?" 
+                                                >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>
 
@@ -184,7 +186,7 @@
 </div>
 
 
-{% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalGeneric.html'%}
 {% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
 

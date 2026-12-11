@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %}
+    Address
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    {% include "partials/_messages.html"%}
+    <div class="page-header">
+        <h2>Usuarios</h2>
+        <p>Gerenciamento e cadastro de usuários</p>
+    </div>
+     
+    <div class="card o-hidden border-0 shadow-lg">
+        <div class="card-body p-0">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="p-5">
+                        <form method="POST" class="user">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="form-group">
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-user text-white" ></i>
+                                                </div>
+                                            </div>
+                                            {{ form.username }}
+                                        </div>
+                                        {% for error in form.username.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-id-badge text-white"></i>
+                                                </div>
+                                            </div>
+                                            {{ form.first_name }}
+                                        </div>
+                                        {% for error in form.first_name.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-id-badge text-white"></i>
+                                                </div>
+                                            </div>
+                                            {{ form.last_name }}
+                                        </div>
+                                        {% for error in form.last_name.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+                               
+                                {% comment %} <div class="input-group mb-2 d-flex align-items-start w-100">    
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox">
+                                            {{ form.is_active }}
+                                            <label class="custom-control-label" for="{{ form.is_active.id_for_label }}">
+                                                Ativo
+                                            </label>
+                                        </div>
+
+                                        {% for error in form.is_active.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div> {% endcomment %}
+
+                                <div class="input-group mb-2 d-flex align-items-start w-100"> 
+                                    <div class="d-flex flex-column flex-grow-1  ">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-lock text-white"></i>
+                                                </div>
+                                            </div>
+                                            {{ form.password1 }}
+                                        </div>
+                                        {% for error in form.password1.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="fas fa-solid fa-lock text-white"></i>
+                                                </div>
+                                            </div>
+                                            {{ form.password2 }}
+                                        </div>
+                                        {% for error in form.password2.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                 <div class="input-group mb-2 d-flex align-items-start w-100">    
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox">
+                                            {{ form.is_staff }}
+                                            <label class="custom-control-label" for="{{ form.is_staff.id_for_label }}">
+                                                Acesso administrativo (Staff)
+                                            </label>
+                                        </div>
+
+                                        {% for error in form.is_staff.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                
+                                <hr>
+                                <div class="form-group row justify-content-end text-center">
+                                    <div class="col-sm-2 mb-3">
+                                        <button type="submit" class="btn btn-primary btn-block">
+                                            <i class="fas fa-save fa-fw"></i>Salvar
+                                        </button>
+                                    </div>
+
+                                    <div class="col-sm-2 mb-3">
+                                        <a href="{% url 'account_index' %}" class="btn btn-danger btn-block">
+                                            <i class="fas fa-times fa-fw"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr>
+                         <!-- TABLE -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-sm" id="dataTable" width="100%" cellspacing="0">
+                                <thead class="bg-primary text-white">
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Nome</th>
+                                        <th>administrador</th>
+                                        <th>Data Criacao</th>
+                                        <th>Ativar/Desativar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for user in users %}
+                                    <tr 
+                                        class="clickable-row"
+                                        data-url="{% url 'account_update' user.id %}"
+                                    >
+
+                                        {% comment %}USUARIO{% endcomment %}
+                                        <td>{{ user.username}}</td>
+                                        
+                                        {% comment %} NOME COMPLETO{% endcomment %}
+                                        <td>{{ user.first_name}} {{user.last_name}}</td>
+
+                                        
+                                        {% comment %} STAFF (permite acessar adm do django) {% endcomment %}
+                                        {%if user.is_staff%}
+                                            <td>
+                                                <i class="fas fa-solid fa-toggle-on text-success"></i>
+                                            </td>
+                                        {%else%}
+                                            <td>
+                                                <i class="fas fa-solid fa-toggle-off"></i>
+                                            </td>
+                                        {%endif%}
+                                        
+                                        {% comment %} DATA CADASTRO {% endcomment %}
+                                        <td>{{ user.date_joined|date:"d/m/Y H:i" }}</td>
+                                        
+                                        <!-- ATIVAR / DESATIVAR-->
+                                        <td class="text-center">
+                                            <a 
+                                                href="#"
+                                                 class="btn btn-xs {% if user.is_superuser %}disabled{% endif %}"
+                                                data-toggle="modal"
+                                                data-target="#genericModal"
+                                                data-url="{% url 'account_detail' user.id %}"
+                                                data-modal-title="Ativar/Desativar Usuario. Confirma Ação?"
+                                            >   
+                                                {%if user.is_active%}
+                                                    <i class="fas fa-solid fa-toggle-on text-success"></i> On
+                                                {%else%}
+                                                    <i class="fas fa-solid fa-toggle-off"></i> Off
+                                                {%endif%}
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="4" class="text-center">
+                                            Nenhum usuario cadastrada.
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <!--endtable-->
+                       
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DELETE -->
+{% include 'partials/_modalGeneric.html'%}
+<script src="{%static 'js/custom-scripts.js'%}"></script>
+ 
+
+
+{% endblock %}

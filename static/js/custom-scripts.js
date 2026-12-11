@@ -75,13 +75,16 @@ $(document).ready(function () {
 // --------------------------------------------------
 
 // SHOW MODAL DELETE
-$('#deleteModal').on('show.bs.modal', function (event) {
+$('#genericModal').on('show.bs.modal', function (event) {
     var button = $(event.relatedTarget);
     var url = button.data('url');
+    var modalTitle = button.data('modal-title')
 
     console.log('URL:', url);
+    console.log('Modal Title:', modalTitle);
 
-    $('#modalContentDelete').load(url);
+    $('#genericModal .modal-title').text(modalTitle);
+    $('#modalContentGeneric').load(url);
 
 });
 
