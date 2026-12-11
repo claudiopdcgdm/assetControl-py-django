@@ -37,7 +37,7 @@ class Address(models.Model):
     update_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
-        return f'{self.street} - {self.city}, {self.federation.upper()} - {self.country.upper()}'
+        return f'Rua: {self.street} - Cidade: {self.city}, {self.federation.upper()} - {self.country.upper()}, CEP: {self.cep}'
 
     class Meta:
         db_table = 'tb_address'

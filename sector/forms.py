@@ -54,7 +54,9 @@ class SectorForm(forms.ModelForm):
             'client': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': 'Selecione',
-                'id': 'id_client'
+                # 'id': 'id_client',
+                'data-field': 'generic-select'
+
             }),
 
             'description': forms.TextInput(attrs={

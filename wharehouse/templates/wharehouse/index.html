@@ -76,16 +76,20 @@
                                             {% endfor %}
 
                                             <!-- ADD NOVO ENDEREÇO -->
-                                            <a href="{% url 'address_index'%}"
-                                            class="btn btn-success btn-xs ml-1"
-                                            target="blank"
+                                            <a 
+                                                href="#"
+                                                data-toggle="modal"
+                                                data-target="#createModal"
+                                                class="btn btn-success btn-xs ml-1"
+                                                
+                                                data-url="{% url 'address_create'%}"
                                             >
                                                 <i class="fas fa-plus text-white"></i>
                                             </a>
                                         </div>
-                                        
                                     </div>
                                 </div>
+
                                 {% comment %} setores {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
@@ -153,8 +157,10 @@
                                             <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
-                                                data-target="#deleteModal"
-                                                data-url="{% url 'wharehouse_details' wharehouse.id %}">
+                                                data-target="#genericModal"
+                                                data-url="{% url 'wharehouse_details' wharehouse.id %}"
+                                                data-modal-title="Excluir Empresa. Confirma Ação?" 
+                                                >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>
 
@@ -180,8 +186,53 @@
 </div>
 
 
-{% include 'partials/_modalDelete.html'%}
+{% include 'partials/_modalGeneric.html'%}
+{% include 'partials/_modalCreate.html'%}
 <script src="{%static 'js/custom-scripts.js'%}"></script>
+
+{% comment %} <script>
+    $(document).on('submit', '#formGeneric', function(e) {
+
+    e.preventDefault();
+
+    var form = $(this);
+
+    $.ajax({
+        type: 'POST',
+        url: form.attr('action'),
+        data: form.serialize(),
+
+        success: function(response) {
+
+            if (response.success) {
+
+                // ADICIONA O NOVO ENDEREÇO NO SELECT
+                var newOption = new Option(
+                    response.text,
+                    response.id,
+                    true,
+                    true
+                );
+
+                
+                $('[data-field="generic-select"]')
+                    .append(newOption)
+                    .trigger('change');
+
+                // FECHA O MODAL
+                $('#createModal').modal('hide');
+
+            } else {
+
+                // EXIBE ERROS DE VALIDAÇÃO
+                $('#createModal .modal-body').html(response);
+
+            }
+        }
+    });
+
+});
+</script> {% endcomment %}
 
 {% endblock %}
 

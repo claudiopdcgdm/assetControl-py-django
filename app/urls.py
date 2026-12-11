@@ -3,6 +3,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('', include('dashboard.urls')),
+    path('accounts/', include('accounts.urls')),
     path('assets/', include('assets.urls')),
     path('sample/', include('sample.urls')),
     path('client/', include('client.urls')),

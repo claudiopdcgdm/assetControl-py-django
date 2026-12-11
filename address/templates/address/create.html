@@ -1,4 +1,4 @@
- <form method="POST" class="user" id="addressForm">
+ <form method="POST" class="user" id="formGeneric" action="{%url 'address_create'%}">
     {% csrf_token %}
 
     {% if form.non_field_errors %}
@@ -86,15 +86,15 @@
         <div class="form-group row justify-content-end text-center">
             <div class="col-sm-2 mb-3">
                 <button type="submit" class="btn btn-primary btn-block">
-                    <i class="fas fa-save fa-fw"></i>Salvar
+                    <i class="fas fa-save fa-fw"></i>Salvar view
                 </button>
             </div>
 
 
             <div class="col-sm-2 mb-3">
-                <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
-                    <i class="fas fa-times fa-fw"></i>Cancel
-                </a>
+                <button type="button" class="btn btn-danger btn-block" data-dismiss="modal">
+                    <i class="fas fa-times fa-fw"></i> Cancelar
+                </button>
             </div>
         </div>
     </div>
