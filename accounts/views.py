@@ -1,14 +1,46 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
-from django.http import HttpResponseForbidden,JsonResponse
+from django.http import HttpResponseForbidden,HttpResponse
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import user_passes_test
 from .forms import UserForm, UserUpdateForm
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.utils.http import url_has_allowed_host_and_scheme
+from .forms import LoginForm
 
 User = get_user_model()
 
-# Create your views here.
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('index_dashboard')
+
+    if request.method == 'POST':
+        form = LoginForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+
+            next_url = request.POST.get('next')
+
+            if next_url and url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+                return redirect(next_url)
+
+            return redirect('index_dashboard')
+
+    else:
+        form = LoginForm(request)
+
+    context = {
+        'form': form,
+        'next': request.GET.get('next', '')
+    }
+
+    return render(request, 'accounts/login.html', context)
+
+
 def index(request):
     template_name = 'accounts/index.html'
     users = User.objects.all()
