@@ -1,8 +1,8 @@
 from django.db import models
 from client.models import Client
+from wharehouse.models import WhareHouse
 
 
-# colaborador
 class Sector(models.Model):
 
     STATION_CHOICES = [
@@ -139,6 +139,14 @@ class Sector(models.Model):
         ('100', '100'),
     ]
 
+    wharehouse = models.ForeignKey(
+        WhareHouse,
+        on_delete=models.PROTECT,
+        related_name='sectors',
+        null=False,
+        blank=False
+    )
+
     sector_name = models.CharField(
         max_length=20,
         null=True,
@@ -152,13 +160,6 @@ class Sector(models.Model):
         blank=False,
         unique=True
     )
-
-    # wharehouse = models.ManyToManyField(
-    #     WhareHouse,
-    #     related_name='sectors',
-    #     blank=True,
-    # )
-    
 
     floor = models.CharField(
         max_length=5,
@@ -176,7 +177,6 @@ class Sector(models.Model):
         blank=False,
         default='a'
     )
-    
 
     client = models.ForeignKey(
         Client,
@@ -185,6 +185,7 @@ class Sector(models.Model):
         null=False,
         blank=False
     )
+
     description = models.CharField(
         max_length=50,
         null=True,

@@ -37,7 +37,7 @@ class AssetForm(forms.ModelForm):
             'description',
             'status',
             'network_config',
-            'sector',
+            # 'sector',
             'supplier',
             
         ]
@@ -75,7 +75,6 @@ class AssetForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'ip'
             }),
-            
 
             'gratuitous_loan': forms.Select(attrs={
                 'class': 'form-control',

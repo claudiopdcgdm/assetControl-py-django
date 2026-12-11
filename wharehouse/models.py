@@ -1,6 +1,5 @@
 from django.db import models
 from address.models import Address
-from sector.models import Sector
 
 class WhareHouse(models.Model):
 

@@ -6,6 +6,28 @@
 {% block title %}
     Create Sectors
 {% endblock %}
+{% block extra_content %}
+
+<style>
+    #dataTable {
+    font-size: 11px;
+    white-space: nowrap;
+    }
+
+    #dataTable th,
+    #dataTable td {
+        padding: 4px 6px;
+        vertical-align: middle;
+    }
+
+    #dataTable thead th {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+    
+</style>
+
+{% endblock %}
 
 {% block content %}
 
@@ -14,6 +36,9 @@
     <div class="page-header">
         <h2>Setores</h2>
         <p>Gerenciamento e cadastro de setores/departamentos</p>
+        <p class="text-danger">IMPLEMENTAÇÕES</p>
+        <p class="text-danger">1 - inserir ação de duplicar registro (deverá carregar o registro no form e inserir um novo)</p>
+        
     </div>
     <div class="card o-hidden border-0 shadow-lg">
         <div class="card-body p-0">
@@ -31,7 +56,23 @@
 
                             <div class="form-group">
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
-                                        {% comment %} ANDAR {% endcomment %}
+                                     {% comment %} EMPRESA {% endcomment %}
+                                        <div class="d-flex flex-column flex-grow-1">
+                                            <div class="input-group w-100">
+                                                <div class="input-group-prepend">
+                                                    <div class="input-group-text bg-primary">
+                                                        <i class="text-white">Estabelecimento</i>
+                                                    </div>
+                                                </div>
+                                                {{ form.wharehouse }}
+                                            </div>
+                                            {% for error in form.wharehouse.errors %}
+                                                <small class="text-danger">{{ error }}</small>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                    <div class="input-group mb-2 d-flex align-items-start w-100">
+                                        {% comment %} NOME {% endcomment %}
                                         <div class="d-flex flex-column flex-grow-1">
                                             <div class="input-group w-100">
                                                 <div class="input-group-prepend">
@@ -47,7 +88,7 @@
                                         </div>
 
                                         {% comment %} ANDAR {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1">
+                                        <div class="d-flex flex-column flex-grow-1 ml-1">
                                             <div class="input-group w-100">
                                                 <div class="input-group-prepend">
                                                     <div class="input-group-text bg-primary">
@@ -74,7 +115,7 @@
                                                 <small class="text-danger">{{ error }}</small>
                                             {% endfor %}
                                         </div>
-
+                                    
                                         {% comment %} POSITION {% endcomment %}
                                         <div class="d-flex flex-column flex-grow-1 ml-1">
                                             <div class="input-group w-100">
@@ -131,21 +172,7 @@
                                     {% endfor %}
                                 </div>
                                 
-                                <div class="input-group mb-2 d-flex align-items-start w-100">
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                    <i class="text-white">Endereço</i>
-                                                </div>
-                                            </div>
-                                            {{ form.internal_address }}
-                                        </div>
-                                        {% for error in form.internal_address.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
-                                    </div>
-                                </div>
+                                
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
@@ -157,6 +184,21 @@
                                             {{ form.description }}
                                         </div>
                                         {% for error in form.description.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Endereço</i>
+                                                </div>
+                                            </div>
+                                            {{ form.internal_address }}
+                                        </div>
+                                        {% for error in form.internal_address.errors %}
                                             <small class="text-danger">{{ error }}</small>
                                         {% endfor %}
                                     </div>
@@ -185,7 +227,8 @@
                             <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
                                 <thead class="bg-primary text-white">
                                     <tr>
-                                        
+                                        <th>ID</th>
+                                        <th>Empresa</th>
                                         <th>Nome</th>
                                         <th>Endereço</th>
                                         <th>Piso/Andar</th>
@@ -201,9 +244,10 @@
                                 <tbody>
                                     {% for sector in sectors %}
                                     <tr class="clickable-row"
-                                        data-url="{% url 'sector_update' sector.id %}">
-
-                                        
+                                        data-url="{% url 'sector_update' sector.id %}"
+                                    >
+                                        <td>{{ sector.id}}</td>    
+                                        <td>{{ sector.wharehouse}}</td>    
                                         <td>{{ sector.sector_name}}</td>
                                         <td>{{ sector.internal_address}}</td>
                                         <td>{{ sector.floor}}</td>
@@ -212,12 +256,23 @@
                                         <td>{{ sector.client}}</td>
                                         <td>{{ sector.description}}</td>
                                         {%if sector.isActive%}
-                                            <td class="bg-success">Sim</td>
+                                            <td>
+                                                <i class="fas fa-solid fa-toggle-on text-success"></i>
+                                            </td>
                                         {%else%}
-                                            <td class="bg-danger text-white">Não</td>
+                                            <td>
+                                                <i class="fas fa-solid fa-toggle-off"></i>
+                                            </td>
                                         {%endif%}
                                         <td>
 
+                                           <!-- Duplicar -->
+<a href="{% url 'sector_duplicate' sector.id %}"
+   title="Duplicar registro">
+    <i class="fas fa-copy text-primary"></i>
+</a>
+
+                                            
                                            <!-- Excluir -->
                                            <a href="#"
                                                 class="btn btn-xs"
@@ -228,6 +283,8 @@
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>
+
+
                                         </td>
                                     </tr>
                                     {% empty %}

@@ -100,4 +100,25 @@ def delete(request,id):
         return redirect('sector_index')
     return redirect('sector_index')
 
+def sector_duplicate(request, id):
+    template_name = 'sector/index.html'
+    sector = get_object_or_404(Sector, id=id)
+    sectors = Sector.objects.all()
+
+    if request.method == 'POST':
+        form = SectorForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            # return redirect('sector_index')
+    else:
+        form = SectorForm(instance=sector)
+
+    context = {
+        'form': form,
+        'sectors': sectors,
+    }
+
+    return render(request, template_name, context)
         

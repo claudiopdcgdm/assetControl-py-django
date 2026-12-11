@@ -135,10 +135,11 @@ class Assets(models.Model):
         null=True
     )
 
+
     wharehouse = models.ForeignKey(
         WhareHouse,
         on_delete=models.PROTECT,
-        related_name='wharehouses',
+        related_name='assets',
         null=True
     )
 
