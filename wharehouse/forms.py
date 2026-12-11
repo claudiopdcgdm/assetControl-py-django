@@ -11,7 +11,7 @@ class WhareHouseForm(forms.ModelForm):
             'internalCode',
             'businessName',
             'address',
-            'sector',
+            # 'sector',
         ]
 
         widgets = {
@@ -32,9 +32,9 @@ class WhareHouseForm(forms.ModelForm):
                 'data-field': 'generic-select'
             }),
 
-            'sector': forms.SelectMultiple(attrs={
-                'class': 'form-control',
-                'placeholder': 'Selecione'
-            }),
+            # 'sector': forms.SelectMultiple(attrs={
+            #     'class': 'form-control',
+            #     'placeholder': 'Selecione'
+            # }),
             
         }

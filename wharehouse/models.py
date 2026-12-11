@@ -12,12 +12,11 @@ class WhareHouse(models.Model):
         unique=True
     )
     businessName = models.CharField(
-        max_length=20,
+        max_length=50,
         null=False,
         blank=False,
         unique=True
     )
-    
     
     address = models.ForeignKey(
         Address,
@@ -27,11 +26,11 @@ class WhareHouse(models.Model):
         blank=True
     )
     
-    sector = models.ManyToManyField(
-        Sector,
-        related_name='wharehouses',
-        blank=True,
-    )
+    # sector = models.ManyToManyField(
+    #     Sector,
+    #     related_name='wharehouses',
+    #     blank=True,
+    # )
 
     create_at = models.DateTimeField(auto_now_add=True)
     update_at = models.DateTimeField(auto_now=True)
