@@ -4,9 +4,9 @@
 <ul class="navbar-nav bg-gradient-primary mr-1 sidebar sidebar-dark accordion toggled" id="accordionSidebar">
         
     <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-        <div class="sidebar-brand-icon rotate-n-15">
-            <i class="fas fa-laugh-wink"></i>
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{% url 'index_dashboard'%}">
+        <div class="sidebar-brand-icon">
+            <i class="fab fa-artstation"></i>
         </div>
         <div class="sidebar-brand-text mx-3">Assets <sup>Ctrl</sup></div>
     </a>
@@ -24,20 +24,45 @@
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo"
             aria-expanded="true" aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-cog"></i>
+            {% comment %} <i class="fas fa-fw fa-cog"></i> {% endcomment %}
+            <i class="fas fa-solid fa-address-card text-white"></i>
             <span>Cadastro</span>
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <!-- <h6 class="collapse-header">Custom Components:</h6> -->
-                <a class="collapse-item" href="{% url 'wharehouse_index' %}">Empresa/Filial</a>
-                <a class="collapse-item" href="{% url 'account_index' %}">Usuarios</a>
-                <a class="collapse-item" href="{% url 'address_index' %}">Endereços</a>
-                <a class="collapse-item" href="{% url 'sector_index' %}">Setores</a>
-                <a class="collapse-item" href="{% url 'index' %}">Ativos</a>
-                <a class="collapse-item" href="{% url 'create_type_asset' %}">Tipo Ativos</a>
-                <a class="collapse-item" href="{% url 'client_index' %}">Clientes</a>
-                <a class="collapse-item" href="{% url 'supplier_index' %}">Fornecedores</a>
+                <a class="collapse-item" href="{% url 'wharehouse_index' %}">
+                    <i class="fas fa-solid fa-industry"></i>
+                    Empresa/Filial
+                </a>
+                <a class="collapse-item" href="{% url 'account_index' %}">
+                    <i class="fas fa-solid fa-users"></i>
+                    Usuarios
+                </a>
+                <a class="collapse-item" href="{% url 'address_index' %}">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Endereços
+                </a>
+                <a class="collapse-item" href="{% url 'sector_index' %}">
+                    <i class="fas fa-solid fa-cubes"></i>
+                    Setores
+                </a>
+                <a class="collapse-item" href="{% url 'index' %}">
+                    <i class="fas fa-boxes"></i>
+                    Ativos
+                </a>
+                <a class="collapse-item" href="{% url 'create_type_asset' %}">
+                    <i class="fas fa-th-large"></i>
+                    Tipo Ativos
+                </a>
+                <a class="collapse-item" href="{% url 'client_index' %}">
+                    <i class="fas fa-users"></i>
+                    Clientes
+                </a>
+                <a class="collapse-item" href="{% url 'supplier_index' %}">
+                    <i class="fas fa-truck"></i>
+                    Fornecedores
+                </a>
             </div>
         </div>
     </li>
