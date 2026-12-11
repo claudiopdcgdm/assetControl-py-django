@@ -40,6 +40,9 @@ def login_view(request):
 
     return render(request, 'accounts/login.html', context)
 
+def logout_view(request):
+    logout(request)
+    return redirect('account_login')
 
 def index(request):
     template_name = 'accounts/index.html'
@@ -75,7 +78,7 @@ def update(request, id):
     
     user = get_object_or_404(User, id=id)
     if user.is_superuser:
-        messages.warning(request, 'Não é permitido editar um superusuário.')
+        messages.warning(request, 'Não é permitido editar um administrador do sistema.')
         return redirect('account_index')
     
     users = User.objects.all()

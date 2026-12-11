@@ -1,7 +1,7 @@
 {%load static%}
 {% include 'partials/_head.html'%}
 
-<body id="page-top" >
+<body id="page-top" class="sidebar-toggled">
    <!-- MENU LATERAL -->
       <div id="wrapper">
         {% include 'partials/_sidebar.html' %} 
@@ -11,7 +11,7 @@
                 {% block extra_content %} {%endblock%}
                 {% block content %} {% endblock %}
             </div>
-            {% include 'partials/_footer.html' %}
+            
           </div>
       </div>
 
@@ -19,13 +19,15 @@
       <a class="scroll-to-top rounded" href="#page-top">
           <i class="fas fa-angle-up"></i>
       </a>
+    
+    {% include 'partials/_footer.html' %}
+    {% include 'partials/_modalGeneric.html'%}
+    {% include 'partials/_modalCreate.html'%}
+    {% include 'partials/_modalLogout.html'%}
+    {% include 'partials/_scripts.html' %}    
    
 </body>
 
-<!-- MODAL DELETE -->
-{% include 'partials/_modalGeneric.html'%}
-{% include 'partials/_modalCreate.html'%}
-<script src="{%static 'js/custom-scripts.js'%}"></script>
 
 </html>
 
