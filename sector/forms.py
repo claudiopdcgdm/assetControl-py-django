@@ -2,7 +2,13 @@ from django import forms
 from .models import Sector
 
 class SectorForm(forms.ModelForm):
-
+    
+    check = forms.BooleanField(
+        required=False,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'form-check-input'
+        })
+    )
     class Meta:
         model = Sector
 
@@ -19,6 +25,7 @@ class SectorForm(forms.ModelForm):
         ]
 
         widgets = {
+
             'wharehouse': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': 'Selecione',

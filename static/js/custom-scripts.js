@@ -118,38 +118,40 @@ e.preventDefault();
 var form = $(this);
 
 $.ajax({
-    type: 'POST',
-    url: form.attr('action'),
-    data: form.serialize(),
+        type: 'POST',
+        url: form.attr('action'),
+        data: form.serialize(),
 
-    success: function(response) {
+        success: function(response) {
 
-        if (response.success) {
+            if (response.success) {
 
-            // ADICIONA O NOVO ENDEREÇO NO SELECT
-            var newOption = new Option(
-                response.text,
-                response.id,
-                true,
-                true
-            );
+                // ADICIONA O NOVO ENDEREÇO NO SELECT
+                var newOption = new Option(
+                    response.text,
+                    response.id,
+                    true,
+                    true
+                );
 
-            
-            $('[data-field="generic-select"]')
-                .append(newOption)
-                .trigger('change');
+                
+                $('[data-field="generic-select"]')
+                    .append(newOption)
+                    .trigger('change');
 
-            // FECHA O MODAL
-            $('#createModal').modal('hide');
+                // FECHA O MODAL
+                $('#createModal').modal('hide');
 
-        } else {
+            } else {
 
-            // EXIBE ERROS DE VALIDAÇÃO
-            $('#createModal .modal-body').html(response);
+                // EXIBE ERROS DE VALIDAÇÃO
+                $('#createModal .modal-body').html(response);
 
+            }
         }
-    }
-});
+    });
 
 });
+
+
 

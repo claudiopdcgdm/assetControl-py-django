@@ -227,7 +227,34 @@
                             <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
                                 <thead class="bg-primary text-white">
                                     <tr>
-                                        <th>ID</th>
+                                        {% comment %} <th>Selecionar</th> {% endcomment %}
+                                        <th>
+    <div class="dropdown">
+        <button class="btn btn-sm btn-light dropdown-toggle"
+                type="button"
+                data-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false">
+            Selecionar
+        </button>
+
+        <div class="dropdown-menu">
+            <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
+                Todos
+            </a>
+
+            <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
+                Excluir Marcados
+            </a>
+
+            <div class="dropdown-divider"></div>
+
+            <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
+                Desmarcar Todos
+            </a>
+        </div>
+    </div>
+</th>
                                         <th>Empresa</th>
                                         <th>Nome</th>
                                         <th>Endereço</th>
@@ -246,7 +273,10 @@
                                     <tr class="clickable-row"
                                         data-url="{% url 'sector_update' sector.id %}"
                                     >
-                                        <td>{{ sector.id}}</td>    
+                                        <td class="text-center">
+                                            {{ form.check }}
+                                            <input type="hidden" name="sector_id" value="{{ sector.id }}">
+                                        </td>    
                                         <td>{{ sector.wharehouse}}</td>    
                                         <td>{{ sector.sector_name}}</td>
                                         <td>{{ sector.internal_address}}</td>
@@ -267,10 +297,10 @@
                                         <td>
 
                                            <!-- Duplicar -->
-<a href="{% url 'sector_duplicate' sector.id %}"
-   title="Duplicar registro">
-    <i class="fas fa-copy text-primary"></i>
-</a>
+                                            <a href="{% url 'sector_duplicate' sector.id %}"
+                                            title="Duplicar registro">
+                                                <i class="fas fa-copy text-primary"></i>
+                                            </a>
 
                                             
                                            <!-- Excluir -->
@@ -308,45 +338,67 @@
 
 
 
-{% comment %} <script>
-    $(document).on('submit', '#formGeneric', function(e) {
+<script>
+function selecionarTodos(event) {
+    event.preventDefault();
 
-    e.preventDefault();
-
-    var form = $(this);
-
-    $.ajax({
-        type: 'POST',
-        url: form.attr('action'),
-        data: form.serialize(),
-
-        success: function(response) {
-
-            if (response.success) {
-
-                // ADICIONA O NOVO ENDEREÇO NO SELECT
-                var newOption = new Option(
-                    response.text,
-                    response.id,
-                    true,
-                    true
-                );
-
-                $('#id_client').append(newOption).trigger('change');
-
-                // FECHA O MODAL
-                $('#createModal').modal('hide');
-
-            } else {
-
-                // EXIBE ERROS DE VALIDAÇÃO
-                $('#createModal .modal-body').html(response);
-
-            }
-        }
+    document.querySelectorAll('input[name="check"]').forEach(check => {
+        check.checked = true;
     });
+}
 
-});
-</script> {% endcomment %}
+function desmarcarTodos(event) {
+    event.preventDefault();
+
+    document.querySelectorAll('input[name="check"]').forEach(check => {
+        check.checked = false;
+    });
+}
+
+function excluirSelecionados(event) {
+    event.preventDefault();
+
+    const selecionados = document.querySelectorAll(
+        'input[name="check"]:checked'
+    );
+
+    if (selecionados.length === 0) {
+        alert('Selecione pelo menos um registro!');
+        return;
+    }
+
+    if (confirm(`Deseja excluir ${selecionados.length} registro(s)?`)) {
+        const form = document.createElement('form');
+
+        form.method = 'POST';
+        form.action = "{% url 'sector_delete_lote' %}";
+
+        const csrf = document.querySelector('[name="csrfmiddlewaretoken"]');
+
+        const token = document.createElement('input');
+        token.type = 'hidden';
+        token.name = 'csrfmiddlewaretoken';
+        token.value = csrf.value;
+
+        form.appendChild(token);
+
+        selecionados.forEach(check => {
+            const id = check.closest('td').querySelector(
+                'input[name="sector_id"]'
+            ).value;
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'ids[]';
+            input.value = id;
+
+            form.appendChild(input);
+        });
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+</script> 
 
 {% endblock %}
