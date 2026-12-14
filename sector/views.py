@@ -15,7 +15,10 @@ def index(request):
         form = SectorForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            sector = form.save()
+            equipments = form.cleaned_data['equipments']
+
+            equipments.update(sector=sector)
             messages.success(request, 'Cadastro realizado com sucesso!')
             # return redirect('sector_index')
     else:
@@ -79,7 +82,9 @@ def update(request, id):
 
     return render(request, template_name, context)
 
-def detail(request,id):
+# flag_view=false(deleção), flag_view=true (visual para detalhes, esconde os botões)
+def detail(request,id,flag_view=True):
+    flag_view = request.GET.get('flag_view', 'False') == 'True'
     template_name = 'sector/details.html'
     
     if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -87,7 +92,8 @@ def detail(request,id):
     
     sector = get_object_or_404(Sector, id=id)
     context = {
-        'sector':sector
+        'sector':sector,
+        'flag_view': flag_view
     }
     return render(request, template_name, context)
     

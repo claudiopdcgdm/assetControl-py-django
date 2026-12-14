@@ -37,7 +37,8 @@
         <h2>Setores</h2>
         <p>Gerenciamento e cadastro de setores/departamentos</p>
         <p class="text-danger">IMPLEMENTAÇÕES</p>
-        <p class="text-danger">1 - inserir ação de duplicar registro (deverá carregar o registro no form e inserir um novo)</p>
+        <p class="text-success">1 - inserir ação de duplicar registro (deverá carregar o registro no form e inserir um novo) -ok</p>
+        <p class="text-danger">2 - implementar vinculo setor/ativo de forma mais facil.</p>
         
     </div>
     <div class="card o-hidden border-0 shadow-lg">
@@ -147,6 +148,7 @@
                                                 href="#"
                                                 data-toggle="modal"
                                                 data-target="#createModal"
+                                                data-field-target="id_client"
                                                 class="btn btn-success btn-xs ml-1"
                                                 data-url="{% url 'client_create'%}"
                                             >
@@ -203,6 +205,25 @@
                                         {% endfor %}
                                     </div>
                                 </div>
+
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Ativos</i>
+                                                </div>
+                                            </div>
+                                            {{ form.equipments }}
+                                        </div>
+                                        {% for error in form.equipments.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+
+
+
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
@@ -229,32 +250,32 @@
                                     <tr>
                                         {% comment %} <th>Selecionar</th> {% endcomment %}
                                         <th>
-    <div class="dropdown">
-        <button class="btn btn-sm btn-light dropdown-toggle"
-                type="button"
-                data-toggle="dropdown"
-                aria-haspopup="true"
-                aria-expanded="false">
-            Selecionar
-        </button>
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-light dropdown-toggle"
+                                                        type="button"
+                                                        data-toggle="dropdown"
+                                                        aria-haspopup="true"
+                                                        aria-expanded="false">
+                                                    Selecionar
+                                                </button>
 
-        <div class="dropdown-menu">
-            <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
-                Todos
-            </a>
+                                                <div class="dropdown-menu">
+                                                    <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
+                                                        Todos
+                                                    </a>
 
-            <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
-                Excluir Marcados
-            </a>
+                                                    <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
+                                                        Excluir Marcados
+                                                    </a>
 
-            <div class="dropdown-divider"></div>
+                                                    <div class="dropdown-divider"></div>
 
-            <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
-                Desmarcar Todos
-            </a>
-        </div>
-    </div>
-</th>
+                                                    <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
+                                                        Desmarcar Todos
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </th>
                                         <th>Empresa</th>
                                         <th>Nome</th>
                                         <th>Endereço</th>
@@ -310,6 +331,7 @@
                                                 data-target="#genericModal"
                                                 data-url="{%url 'sector_detail' sector.id%}"
                                                 data-modal-title="Excluir Setor. Confirma Ação?"
+                                                data-modal-class="bg-danger"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>

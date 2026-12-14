@@ -30,7 +30,6 @@ def index(request):
     return render(request, template_name, context)
 
 def create(request):
-
     if request.method == 'POST':
         form = WhareHouseForm(request.POST)
 
@@ -56,7 +55,6 @@ def create(request):
         'wharehouse/create.html',
         {'form': form},
     )
-
 
 def update(request, id):
     template_name = 'wharehouse/index.html'

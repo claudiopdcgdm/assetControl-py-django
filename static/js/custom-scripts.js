@@ -46,17 +46,17 @@ $(document).ready(function () {
 
         // FLOOR
         if (floor) {
-            internal_address += (internal_address ? '-' : '') + 'A' + floor;
+            internal_address += (internal_address ? '/' : '') + 'A' + '-' + floor;
         }
 
         // POSITION
         if (post_work) {
-            internal_address += (internal_address ? '-' : '') + 'P' + post_work;
+            internal_address += (internal_address ? '/' : '') + 'P' + '-' + post_work;
         }
 
         // STATION
         if (station) {
-            internal_address += (internal_address ? '-' : '') + station.toUpperCase();
+            internal_address += (internal_address ? '/' : '') + station.toUpperCase();
         }
 
         // UPDATE INPUT
@@ -79,11 +79,21 @@ $('#genericModal').on('show.bs.modal', function (event) {
     var button = $(event.relatedTarget);
     var url = button.data('url');
     var modalTitle = button.data('modal-title')
+    var modalClass = button.data('modal-class');
 
     console.log('URL:', url);
     console.log('Modal Title:', modalTitle);
+    console.log('Modal Class:', modalClass);
 
+    // titulo modal
     $('#genericModal .modal-title').text(modalTitle);
+
+    // Classe dinâmica do header
+    $('#genericModal .modal-header')
+        .removeClass('bg-primary bg-danger bg-success bg-warning')
+        .addClass(modalClass || 'bg-primary');
+
+    // conteudo
     $('#modalContentGeneric').load(url);
 
 });
@@ -100,17 +110,28 @@ $('#createModal').on('show.bs.modal', function (event) {
 });
 
 // SHOW MODAL CREATE
-$('#createModal2').on('show.bs.modal', function (event) {
-    var button = $(event.relatedTarget);
-    var url = button.data('url');
+// $('#createModal2').on('show.bs.modal', function (event) {
+//     var button = $(event.relatedTarget);
+//     var url = button.data('url');
 
-    console.log('URL:', url);
+//     console.log('URL:', url);
 
-    $('#modalContentCreate2').load(url);
+//     $('#modalContentCreate2').load(url);
+
+// });
+
+
+// CREATE ITEM IN MODALS (BUTTON +)
+
+let targetSelect = null;
+
+// Identifica o select que receberá a nova opção
+$(document).on('click', '[data-field-target]', function () {
+
+    targetSelect = $(this).data('field-target');
 
 });
 
-// CREATE ITEM IN MODALS (BUTTON +)
 $(document).on('submit', '#formGeneric', function(e) {
 
 e.preventDefault();
@@ -135,9 +156,13 @@ $.ajax({
                 );
 
                 
-                $('[data-field="generic-select"]')
-                    .append(newOption)
-                    .trigger('change');
+                // $('[data-field="generic-select"]')
+                //     .append(newOption)
+                //     .trigger('change');
+                $('#' + targetSelect)
+                .append(newOption)
+                .trigger('change');
+
 
                 // FECHA O MODAL
                 $('#createModal').modal('hide');

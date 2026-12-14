@@ -1,5 +1,6 @@
 from django import forms
 from .models import Sector
+from assets.models import Assets
 
 class SectorForm(forms.ModelForm):
     
@@ -7,6 +8,14 @@ class SectorForm(forms.ModelForm):
         required=False,
         widget=forms.CheckboxInput(attrs={
             'class': 'form-check-input'
+        })
+    )
+
+    equipments = forms.ModelMultipleChoiceField(
+        queryset=Assets.objects.filter(sector__isnull=True),
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            'class': 'form-control'
         })
     )
     class Meta:
@@ -64,7 +73,8 @@ class SectorForm(forms.ModelForm):
             'client': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': 'Selecione',
-                'data-field': 'generic-select'
+                'data-field': 'generic-select',
+                'data-target': 'id_client'
             }),
 
             'description': forms.TextInput(attrs={
