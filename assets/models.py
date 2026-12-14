@@ -143,12 +143,12 @@ class Assets(models.Model):
         null=True
     )
 
-    sector = models.ForeignKey(
-        Sector,
-        on_delete=models.PROTECT,
-        related_name='sectors',
-        null=True
-    )
+    # sector = models.ForeignKey(
+    #     Sector,
+    #     on_delete=models.PROTECT,
+    #     related_name='sectors',
+    #     null=True
+    # )
 
     create_at = models.DateTimeField(
         auto_now_add=True

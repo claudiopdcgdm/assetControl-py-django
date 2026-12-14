@@ -111,9 +111,9 @@ class AssetForm(forms.ModelForm):
                 'class': 'form-control'
             }),
 
-            'sector': forms.Select(attrs={
-                'class': 'form-control'
-            }),
+            # 'sector': forms.Select(attrs={
+            #     'class': 'form-control'
+            # }),
 
             'supplier': forms.SelectMultiple(attrs={
                 'class': 'form-control'

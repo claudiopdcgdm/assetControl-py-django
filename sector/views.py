@@ -106,6 +106,8 @@ def delete(request,id):
 def delete_lote(request):
 
     ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
 
     if not ids:
         messages.warning(request, 'Nenhum registro selecionado.')
