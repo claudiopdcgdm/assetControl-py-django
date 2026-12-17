@@ -3,6 +3,7 @@ from .models import WhareHouse
 
 
 class WhareHouseForm(forms.ModelForm):
+    
 
     class Meta:
         model = WhareHouse

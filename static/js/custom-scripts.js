@@ -122,7 +122,6 @@ $('#createModal').on('show.bs.modal', function (event) {
 
 
 // CREATE ITEM IN MODALS (BUTTON +)
-
 let targetSelect = null;
 
 // Identifica o select que receberá a nova opção
@@ -154,6 +153,9 @@ $.ajax({
                     true,
                     true
                 );
+                console.log('teste de sucesso')
+                console.log(response)
+
 
                 
                 // $('[data-field="generic-select"]')
@@ -171,6 +173,7 @@ $.ajax({
 
                 // EXIBE ERROS DE VALIDAÇÃO
                 $('#createModal .modal-body').html(response);
+                console.log('teste de ERRO')
 
             }
         }

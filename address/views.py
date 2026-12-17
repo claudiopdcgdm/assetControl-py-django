@@ -25,6 +25,7 @@ def index(request):
 
     return render(request, template_name, context)
 
+
 def create(request):
 
     if request.method == 'POST':
