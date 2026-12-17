@@ -261,18 +261,17 @@
 
                                                 <div class="dropdown-menu">
                                                     <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
-                                                        Todos
+                                                         <i class="fas fa-check-square" aria-hidden="true"></i> Todos
                                                     </a>
-
-                                                    <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
-                                                        Excluir Marcados
-                                                    </a>
-
-                                                    <div class="dropdown-divider"></div>
-
                                                     <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
-                                                        Desmarcar Todos
+                                                        <i class="fas fa-solid fa-square"></i> Desmarcar Todos
                                                     </a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
+                                                        <i class="fas fa-solid fa-trash"></i> Excluir Marcados
+                                                    </a>
+
+                                                    
                                                 </div>
                                             </div>
                                         </th>
@@ -294,7 +293,7 @@
                                     <tr class="clickable-row"
                                         data-url="{% url 'sector_update' sector.id %}"
                                     >
-                                        <td class="text-center">
+                                        <td class="text-center align-middle ">
                                             {{ form.check }}
                                             <input type="hidden" name="sector_id" value="{{ sector.id }}">
                                         </td>    
@@ -324,7 +323,7 @@
                                             </a>
 
                                             
-                                           <!-- Excluir -->
+                                           {% comment %} <!-- Excluir -->
                                            <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
@@ -334,7 +333,7 @@
                                                 data-modal-class="bg-danger"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
-                                            </a>
+                                            </a> {% endcomment %}
 
 
                                         </td>

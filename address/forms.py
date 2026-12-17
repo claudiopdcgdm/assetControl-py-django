@@ -20,7 +20,7 @@ class AddressForm(forms.ModelForm):
     )
     
     city = forms.CharField(
-        required=False,
+        required=True,
         widget=forms.Select(attrs={
             'class': 'form-control',
             'id': 'id_city'

@@ -123,14 +123,12 @@ $('#createModal').on('show.bs.modal', function (event) {
 
 // CREATE ITEM IN MODALS (BUTTON +)
 let targetSelect = null;
-
 // Identifica o select que receberá a nova opção
 $(document).on('click', '[data-field-target]', function () {
 
     targetSelect = $(this).data('field-target');
 
 });
-
 $(document).on('submit', '#formGeneric', function(e) {
 
 e.preventDefault();
