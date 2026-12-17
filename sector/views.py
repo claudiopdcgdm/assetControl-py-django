@@ -1,9 +1,11 @@
 from django.shortcuts import render,redirect, get_object_or_404
+from django.views.decorators.http import require_POST
 from django.http import HttpResponseForbidden,JsonResponse
 from .models import Sector
 from .forms import SectorForm
 from django.contrib import messages
 from django.db.models import ProtectedError
+
 
 def index(request):
     template_name = 'sector/index.html'
@@ -13,7 +15,10 @@ def index(request):
         form = SectorForm(request.POST)
 
         if form.is_valid():
-            form.save()
+            sector = form.save()
+            equipments = form.cleaned_data['equipments']
+
+            equipments.update(sector=sector)
             messages.success(request, 'Cadastro realizado com sucesso!')
             # return redirect('sector_index')
     else:
@@ -77,7 +82,9 @@ def update(request, id):
 
     return render(request, template_name, context)
 
-def detail(request,id):
+# flag_view=false(deleção), flag_view=true (visual para detalhes, esconde os botões)
+def detail(request,id,flag_view=True):
+    flag_view = request.GET.get('flag_view', 'False') == 'True'
     template_name = 'sector/details.html'
     
     if not request.headers.get('x-requested-with') == 'XMLHttpRequest':
@@ -85,7 +92,8 @@ def detail(request,id):
     
     sector = get_object_or_404(Sector, id=id)
     context = {
-        'sector':sector
+        'sector':sector,
+        'flag_view': flag_view
     }
     return render(request, template_name, context)
     
@@ -100,4 +108,76 @@ def delete(request,id):
         return redirect('sector_index')
     return redirect('sector_index')
 
-        
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('sector_index')
+
+    try:
+        setores = Sector.objects.filter(id__in=ids)
+        quantidade = setores.count()
+
+        setores.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem setores vinculados a outros registros.'
+        )
+
+    return redirect('sector_index')
+
+def sector_duplicate(request, id):
+    template_name = 'sector/index.html'
+    sector = get_object_or_404(Sector, id=id)
+    sectors = Sector.objects.all()
+
+    if request.method == 'POST':
+        form = SectorForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            # return redirect('sector_index')
+    else:
+        form = SectorForm(instance=sector)
+
+    context = {
+        'form': form,
+        'sectors': sectors,
+    }
+
+    return render(request, template_name, context)
+
+def sector_delete_checked(request, id):
+    template_name = 'sector/index.html'
+    sector = get_object_or_404(Sector, id=id)
+    sectors = Sector.objects.all()
+
+    if request.method == 'POST':
+        form = SectorForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Cadastro realizado com sucesso!')
+            # return redirect('sector_index')
+    else:
+        form = SectorForm(instance=sector)
+
+    context = {
+        'form': form,
+        'sectors': sectors,
+    }
+
+    return render(request, template_name, context)

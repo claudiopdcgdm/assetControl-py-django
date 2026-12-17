@@ -3,6 +3,7 @@ from .models import WhareHouse
 
 
 class WhareHouseForm(forms.ModelForm):
+    
 
     class Meta:
         model = WhareHouse
@@ -11,7 +12,7 @@ class WhareHouseForm(forms.ModelForm):
             'internalCode',
             'businessName',
             'address',
-            'sector',
+            # 'sector',
         ]
 
         widgets = {
@@ -32,9 +33,9 @@ class WhareHouseForm(forms.ModelForm):
                 'data-field': 'generic-select'
             }),
 
-            'sector': forms.SelectMultiple(attrs={
-                'class': 'form-control',
-                'placeholder': 'Selecione'
-            }),
+            # 'sector': forms.SelectMultiple(attrs={
+            #     'class': 'form-control',
+            #     'placeholder': 'Selecione'
+            # }),
             
         }

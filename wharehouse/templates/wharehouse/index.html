@@ -80,6 +80,7 @@
                                                 href="#"
                                                 data-toggle="modal"
                                                 data-target="#createModal"
+                                                data-field-target="id_address"
                                                 class="btn btn-success btn-xs ml-1"
                                                 
                                                 data-url="{% url 'address_create'%}"
@@ -91,7 +92,7 @@
                                 </div>
 
                                 {% comment %} setores {% endcomment %}
-                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                {% comment %} <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
@@ -109,7 +110,7 @@
                                 </div>
                                 <small>*Segure <kbd>ctrl</kbd> para selecionar varios</small><br>
                                 <small>*Pressiona <kbd>ctrl + a</kbd> para selecionar todos</small>
-                                
+                                 {% endcomment %}
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
@@ -160,6 +161,7 @@
                                                 data-target="#genericModal"
                                                 data-url="{% url 'wharehouse_details' wharehouse.id %}"
                                                 data-modal-title="Excluir Empresa. Confirma Ação?" 
+                                                data-modal-class="bg-danger"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
                                             </a>
@@ -186,9 +188,9 @@
 </div>
 
 
-{% include 'partials/_modalGeneric.html'%}
+{% comment %} {% include 'partials/_modalGeneric.html'%}
 {% include 'partials/_modalCreate.html'%}
-<script src="{%static 'js/custom-scripts.js'%}"></script>
+<script src="{%static 'js/custom-scripts.js'%}"></script> {% endcomment %}
 
 {% comment %} <script>
     $(document).on('submit', '#formGeneric', function(e) {

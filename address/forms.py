@@ -3,6 +3,30 @@ from .models import Address
 
 class AddressForm(forms.ModelForm):
 
+    country = forms.CharField(
+        required=True,
+        widget=forms.Select(attrs={
+            'class': 'form-control',
+            'id': 'id_country'
+        })
+    )
+    
+    federation = forms.CharField(
+        required=True,
+        widget=forms.Select(attrs={
+            'class': 'form-control',
+            'id': 'id_federation'
+        })
+    )
+    
+    city = forms.CharField(
+        required=True,
+        widget=forms.Select(attrs={
+            'class': 'form-control',
+            'id': 'id_city'
+        })
+    )
+    
     class Meta:
         model = Address
 
@@ -26,19 +50,17 @@ class AddressForm(forms.ModelForm):
                 'placeholder': 'Rua'
             }),
 
-            'city': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Cidade'
-            }),
+            # 'country': forms.Select(attrs={
+            #     'class': 'form-control',
+            # }),
+            
+            # 'city': forms.Select(attrs={
+            #     'class': 'form-control',
+            # }),
 
-            'federation': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'Unidade Federativa'
-            }),
+            # 'federation': forms.Select(attrs={
+            #     'class': 'form-control',
+            # }),
 
-            'country': forms.TextInput(attrs={
-                'class': 'form-control',
-                'placeholder': 'País'
-            }),
-
+            
         }

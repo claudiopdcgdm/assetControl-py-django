@@ -1,12 +1,28 @@
 from django import forms
 from .models import Sector
+from assets.models import Assets
 
 class SectorForm(forms.ModelForm):
+    
+    check = forms.BooleanField(
+        required=False,
+        widget=forms.CheckboxInput(attrs={
+            'class': 'form-check-input'
+        })
+    )
 
+    equipments = forms.ModelMultipleChoiceField(
+        queryset=Assets.objects.filter(sector__isnull=True),
+        required=False,
+        widget=forms.SelectMultiple(attrs={
+            'class': 'form-control'
+        })
+    )
     class Meta:
         model = Sector
 
         fields = [
+            'wharehouse',
             'sector_name',
             'internal_address',
             'floor',
@@ -18,6 +34,13 @@ class SectorForm(forms.ModelForm):
         ]
 
         widgets = {
+
+            'wharehouse': forms.Select(attrs={
+                'class': 'form-control',
+                'placeholder': 'Selecione',
+                
+            }),
+            
             'sector_name': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Nome setor',
@@ -31,7 +54,6 @@ class SectorForm(forms.ModelForm):
                 'id': 'id_internal_address'
             }),
             
-            
             'floor': forms.Select(attrs={
                 'class': 'form-control',
                 'id': 'id_floor',
@@ -41,34 +63,24 @@ class SectorForm(forms.ModelForm):
             'post_work': forms.Select(attrs={
                 'class': 'form-control',
                 'id': 'id_post_work'
-                
             }),
 
             'station': forms.Select(attrs={
                 'class': 'form-control',
                 'id': 'id_station'
-                
             }),
-
 
             'client': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': 'Selecione',
-                # 'id': 'id_client',
-                'data-field': 'generic-select'
-
+                'data-field': 'generic-select',
+                'data-target': 'id_client'
             }),
 
             'description': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Descrição',
             }),
-
-
-            # 'wharehouse': forms.SelectMultiple(attrs={
-            #     'class': 'form-control',
-            #     'placeholder': 'Selecione',
-            # }),
                         
             'isActive': forms.CheckboxInput(attrs={
                 'class': 'form-check-input'

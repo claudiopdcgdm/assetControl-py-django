@@ -2,6 +2,7 @@ from django.db import models
 
 
 class Address(models.Model):
+
     cep = models.CharField(
         max_length=50,
         null=False,
@@ -16,19 +17,19 @@ class Address(models.Model):
     )
 
     city = models.CharField(
-        max_length=20,
+        max_length=50,
         null=False,
         blank=False
     )
 
     federation = models.CharField(
-        max_length=20,
+        max_length=50,
         null=False,
         blank=False
     )
 
     country = models.CharField(
-        max_length=20,
+        max_length=50,
         null=False,
         blank=False
     )

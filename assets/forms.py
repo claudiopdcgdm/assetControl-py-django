@@ -37,7 +37,7 @@ class AssetForm(forms.ModelForm):
             'description',
             'status',
             'network_config',
-            'sector',
+            # 'sector',
             'supplier',
             
         ]
@@ -45,6 +45,8 @@ class AssetForm(forms.ModelForm):
         widgets = {
             'wharehouse': forms.Select(attrs={
                 'class': 'form-control',
+                'data-field': 'generic-select',
+                'data-target': 'id_wharehouse'
             }),
 
             'internal_code': forms.TextInput(attrs={
@@ -75,7 +77,6 @@ class AssetForm(forms.ModelForm):
                 'class': 'form-control',
                 'placeholder': 'ip'
             }),
-            
 
             'gratuitous_loan': forms.Select(attrs={
                 'class': 'form-control',
@@ -99,7 +100,9 @@ class AssetForm(forms.ModelForm):
 
             'asset_type': forms.Select(attrs={
                 'class': 'form-control',
-                'data-field': 'generic-select'
+                'data-field': 'generic-select',
+                'data-target': 'id_asset_type'
+                
             }),
 
             'description': forms.Textarea(attrs={
@@ -112,9 +115,9 @@ class AssetForm(forms.ModelForm):
                 'class': 'form-control'
             }),
 
-            'sector': forms.Select(attrs={
-                'class': 'form-control'
-            }),
+            # 'sector': forms.Select(attrs={
+            #     'class': 'form-control'
+            # }),
 
             'supplier': forms.SelectMultiple(attrs={
                 'class': 'form-control'

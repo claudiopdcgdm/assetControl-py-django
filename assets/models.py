@@ -135,18 +135,20 @@ class Assets(models.Model):
         null=True
     )
 
+
     wharehouse = models.ForeignKey(
         WhareHouse,
         on_delete=models.PROTECT,
-        related_name='wharehouses',
+        related_name='assets',
         null=True
     )
 
     sector = models.ForeignKey(
         Sector,
         on_delete=models.PROTECT,
-        related_name='sectors',
-        null=True
+        related_name='assets',
+        null=True,
+        blank=True
     )
 
     create_at = models.DateTimeField(
@@ -158,7 +160,7 @@ class Assets(models.Model):
     )
 
     def __str__(self):
-        return f"{self.internal_code} - {self.serial_number}"
+        return f"{self.asset_type}/{self.asset_tag}"
 
     class Meta:
         db_table = 'tb_assets'

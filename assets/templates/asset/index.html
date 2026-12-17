@@ -58,7 +58,7 @@
                             <th>Tipo</th>
                             <th>Descricao</th>
                             <th>Status</th>
-                            <th>Setor</th>
+                            <th>Setor/Andar/Posto/Estação</th>
                             <th>Cadastro</th>
                             <th>Ações</th>
                         </tr>
@@ -75,7 +75,7 @@
                             <th>Tipo</th>
                             <th>Descricao</th>
                             <th>Status</th>
-                            <th>Setor</th>
+                            <th>Setor/Andar/Posto/Estação</th>
                             <th>Cadastro</th>
                             <th>Ações</th>
                         </tr>
@@ -96,7 +96,22 @@
                             <td>{{ asset.asset_type}}</td>
                             <td>{{ asset.description}}</td>
                             <td>{{ asset.status}}</td>
-                            <td>{{ asset.sector}}</td>
+                            <td >
+                                 
+                                <!-- DETALHES -->
+                                <a 
+                                    class="btn btn-xs text-primary"
+                                    data-toggle="modal"
+                                    data-target="#genericModal"
+                                    data-url="{% url 'sector_detail' asset.sector.id%}?flag_view=True"
+                                    data-modal-title="Localização do Ativo."
+                                    data-modal-class="bg-primary"
+                                    >
+                                    <i class="fas fa-eye text-primary" title="Visualizar"></i>
+                                        {{asset.sector.sector_name}} - {{ asset.sector.internal_address }}
+                                        
+                                </a>
+                            </td>
                             <td>{{ asset.create_at|date:"d/m/Y H:i" }}</td>
                             <td>
                                 <!-- Excluir -->
@@ -106,7 +121,9 @@
                                     data-target="#genericModal"
                                     data-url="{%url 'detail' asset.id%}"
                                     data-modal-title="Excluir Ativo. Confirma Ação?"
+                                    data-modal-class="bg-danger"
                                     >
+                                    
                                         <i class="fas fa-trash text-danger"></i>
                                 </a>
                                 
@@ -124,10 +141,5 @@
         </div>
     </div>
 </div>
-<!-- /.container-fluid -->
-
-<!-- MODAL DELETE -->
-{% include 'partials/_modalGeneric.html'%}
-<script src="{%static 'js/custom-scripts.js'%}"></script>
-          
+        
 {% endblock %}

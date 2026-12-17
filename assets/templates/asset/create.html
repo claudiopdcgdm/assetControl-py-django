@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="p-5">
-                        <form method="POST" class="user">
+                        <form method="POST" class="user" action="{%url 'create' %}">
                             {% csrf_token %}
 
                             {% if form.non_field_errors %}
@@ -141,6 +141,7 @@
                                         data-toggle="modal"
                                         data-target="#createModal"
                                         class="btn btn-success"
+                                        data-field-target="id_asset_type"
                                         data-url="{% url 'add_type' %}">
                                         <i class="fas fa-plus text-white"></i>
                                     </a>
@@ -163,27 +164,21 @@
                                         <small class="text-danger">{{ error }}</small>
                                     {% endfor %}
                                 </div>
-                                {% comment %} <div class="mb-3 d-flex align-items-end">
+                                
+                                {% comment %} BOTÃO ADICIONAR {% endcomment %}
+                                <div class="mb-3 d-flex align-items-end">
                                     <a
                                         href="#"
                                         data-toggle="modal"
                                         data-target="#createModal"
                                         class="btn btn-success"
+                                        data-field-target="id_wharehouse"
                                         data-url="{% url 'wharehouse_create' %}">
                                         <i class="fas fa-plus text-white"></i>
                                     </a>
-                                </div> {% endcomment %}
-                                
-                                
-                                {% comment %} SETOR {% endcomment %}
-                                <div class="col-sm-3 mb-3">
-                                        <label>Setor</label>
-                                        {{ form.sector }}
-                                            {% for error in form.sector.errors %}
-                                        <small class="text-danger">{{ error }}</small>
-                                    {% endfor %}
                                 </div>
                             </div>
+
 
                             <div class="form-group">
                                 <label>Fornecedores</label>
@@ -206,6 +201,12 @@
                                 </div>
 
                                 <div class="col-sm-6 mb-3">
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-save fa-fw"></i> Salvar e Continuar
+                                    </button>
+                                </div>
+
+                                <div class="col-sm-6 mb-3">
                                     <a href="{% url 'index' %}"
                                        class="btn btn-danger btn-block">
                                         <i class="fas fa-times fa-fw"></i> Cancelar
@@ -220,8 +221,4 @@
         </div>
     </div>
 </div>
-
-{% include 'partials/_modalCreate.html'%}
-<script src="{%static 'js/custom-scripts.js'%}"></script>
-
 {% endblock %}

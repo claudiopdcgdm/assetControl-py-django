@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'sector',
     'client',
     'address',
+    'service',
 ]
 
 MIDDLEWARE = [
@@ -55,6 +56,10 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    
+    # MIDDLEWARE DE LOGIN
+    'accounts.middleware.LoginRequiredMiddleware',
+    
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -143,3 +148,4 @@ MAILERS = {
 }
 
 AUTH_PASSWORD_VALIDATORS = []
+# LOGIN_URL = 'account_login'
