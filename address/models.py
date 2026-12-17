@@ -2,6 +2,7 @@ from django.db import models
 
 
 class Address(models.Model):
+
     cep = models.CharField(
         max_length=50,
         null=False,

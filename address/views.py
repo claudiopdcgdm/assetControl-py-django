@@ -1,5 +1,5 @@
 from django.shortcuts import render,redirect, get_object_or_404
-from django.http import HttpResponseForbidden,JsonResponse
+from django.http import HttpResponseForbidden,JsonResponse,HttpResponse
 from django.contrib import messages
 from .models import Address
 from .forms import AddressForm
@@ -11,7 +11,6 @@ def index(request):
     
     if request.method == 'POST':
         form = AddressForm(request.POST)
-
         if form.is_valid():
             messages.success(request,'CRIADO com sucesso!!')
             form.save()
@@ -69,6 +68,7 @@ def update(request, id):
             return redirect('address_index')
     else:
         form = AddressForm(instance=address)
+        
 
     context = {
         'form': form,

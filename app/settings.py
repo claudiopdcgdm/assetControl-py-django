@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'sector',
     'client',
     'address',
+    'service',
 ]
 
 MIDDLEWARE = [
