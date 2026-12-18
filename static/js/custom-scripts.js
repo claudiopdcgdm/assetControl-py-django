@@ -1,4 +1,6 @@
 
+
+
 //MASK CNPJ
  $(document).ready(function () {
      $('[data-mask]').each(function () {

@@ -274,7 +274,8 @@
                                                         <i class="fas fa-solid fa-square"></i> Desmarcar Todos
                                                     </a>
                                                     <div class="dropdown-divider"></div>
-                                                    <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
+                                                    <a class="dropdown-item text-danger" href="#" data-url="{% url 'sector_delete_lote' %}" 
+                                                    onclick="excluirSelecionados(event,this)">
                                                         <i class="fas fa-solid fa-trash"></i> Excluir Marcados
                                                     </a>
                                                 </div>
@@ -361,70 +362,4 @@
         </div>
     </div>
 </div>
-
-
-
-<script>
-function selecionarTodos(event) {
-    event.preventDefault();
-
-    document.querySelectorAll('input[name="check"]').forEach(check => {
-        check.checked = true;
-    });
-}
-
-function desmarcarTodos(event) {
-    event.preventDefault();
-
-    document.querySelectorAll('input[name="check"]').forEach(check => {
-        check.checked = false;
-    });
-}
-
-function excluirSelecionados(event) {
-    event.preventDefault();
-
-    const selecionados = document.querySelectorAll(
-        'input[name="check"]:checked'
-    );
-
-    if (selecionados.length === 0) {
-        alert('Selecione pelo menos um registro!');
-        return;
-    }
-
-    if (confirm(`Deseja excluir ${selecionados.length} registro(s)?`)) {
-        const form = document.createElement('form');
-
-        form.method = 'POST';
-        form.action = "{% url 'sector_delete_lote' %}";
-
-        const csrf = document.querySelector('[name="csrfmiddlewaretoken"]');
-
-        const token = document.createElement('input');
-        token.type = 'hidden';
-        token.name = 'csrfmiddlewaretoken';
-        token.value = csrf.value;
-
-        form.appendChild(token);
-
-        selecionados.forEach(check => {
-            const id = check.closest('td').querySelector(
-                'input[name="sector_id"]'
-            ).value;
-
-            const input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = 'ids[]';
-            input.value = id;
-
-            form.appendChild(input);
-        });
-
-        document.body.appendChild(form);
-        form.submit();
-    }
-}
-</script> 
-
 {% endblock %}
