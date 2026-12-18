@@ -149,7 +149,10 @@ def sector_duplicate(request, id):
         if form.is_valid():
             form.save()
             messages.success(request, 'Cadastro realizado com sucesso!')
-            # return redirect('sector_index')
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"Erro! [{sector.internal_address}]: {error}")
     else:
         form = SectorForm(instance=sector)
 
