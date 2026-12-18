@@ -9,6 +9,14 @@
 {% block extra_content %}
 
 <style>
+    .btn-xs-custom {
+        font-size: 11px;
+        padding: 2px 6px;
+        line-height: 1.2;
+        border-radius: 3px;
+    }
+    
+
     #dataTable {
     font-size: 11px;
     white-space: nowrap;
@@ -248,20 +256,19 @@
                             <table class="table table-bordered table-sm " id="dataTable" width="100%" cellspacing="0">
                                 <thead class="bg-primary text-white">
                                     <tr>
-                                        {% comment %} <th>Selecionar</th> {% endcomment %}
                                         <th>
                                             <div class="dropdown">
-                                                <button class="btn btn-sm btn-light dropdown-toggle"
+                                                <button class="btn btn-xs-custom btn-light dropdown-toggle"
                                                         type="button"
                                                         data-toggle="dropdown"
                                                         aria-haspopup="true"
                                                         aria-expanded="false">
-                                                    Selecionar
+                                                    Ações
                                                 </button>
 
                                                 <div class="dropdown-menu">
                                                     <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
-                                                         <i class="fas fa-check-square" aria-hidden="true"></i> Todos
+                                                         <i class="fas fa-check-square" aria-hidden="true"></i> Marcar Todos
                                                     </a>
                                                     <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
                                                         <i class="fas fa-solid fa-square"></i> Desmarcar Todos
@@ -270,8 +277,6 @@
                                                     <a class="dropdown-item text-danger" href="#" onclick="excluirSelecionados(event)">
                                                         <i class="fas fa-solid fa-trash"></i> Excluir Marcados
                                                     </a>
-
-                                                    
                                                 </div>
                                             </div>
                                         </th>
@@ -284,7 +289,7 @@
                                         <th>Cliente</th>
                                         <th>Descrição</th>
                                         <th>Ativo</th>
-                                        <th>Ações</th>
+                                        <th>Opções</th>
                                     </tr>
                                 </thead>
                                
@@ -293,7 +298,7 @@
                                     <tr class="clickable-row"
                                         data-url="{% url 'sector_update' sector.id %}"
                                     >
-                                        <td class="text-center align-middle ">
+                                        <td class="text-center ">
                                             {{ form.check }}
                                             <input type="hidden" name="sector_id" value="{{ sector.id }}">
                                         </td>    

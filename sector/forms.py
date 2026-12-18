@@ -6,9 +6,6 @@ class SectorForm(forms.ModelForm):
     
     check = forms.BooleanField(
         required=False,
-        widget=forms.CheckboxInput(attrs={
-            'class': 'form-check-input'
-        })
     )
 
     equipments = forms.ModelMultipleChoiceField(
