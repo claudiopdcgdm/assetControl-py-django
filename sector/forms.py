@@ -12,7 +12,9 @@ class SectorForm(forms.ModelForm):
         queryset=Assets.objects.filter(sector__isnull=True),
         required=False,
         widget=forms.SelectMultiple(attrs={
-            'class': 'form-control'
+            'class': 'form-control',
+            'id': 'id_equipments',
+            'data-placeholder': 'Pesquise e selecione os ativos...'
         })
     )
     class Meta:

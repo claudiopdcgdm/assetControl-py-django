@@ -32,6 +32,7 @@ def index(request):
     return render(request, template_name, context)
 
 def create(request):
+    template_name = 'sector/create.html'
     if request.method == 'POST':
         form = SectorForm(request.POST)
 
@@ -46,7 +47,7 @@ def create(request):
 
         return render(
             request,
-            'sector/create.html',
+            template_name,
             {'form': form},
         )
 
@@ -54,7 +55,7 @@ def create(request):
 
     return render(
         request,
-        'sector/create.html',
+        template_name,
         {'form': form},
     )
 

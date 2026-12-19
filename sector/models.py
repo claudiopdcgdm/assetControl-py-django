@@ -287,7 +287,6 @@ class Sector(models.Model):
         null=False,
         blank=False
     )
-
     description = models.CharField(
         max_length=50,
         null=True,

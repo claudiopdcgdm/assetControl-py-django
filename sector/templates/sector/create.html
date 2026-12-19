@@ -1,101 +1,244 @@
- <form method="POST" class="user" id="formGeneric" action="{%url 'sector_create'%}">
-    {% csrf_token %}
+<form method="POST" class="user" id="formGeneric" action="{%url 'sector_create'%}">
+{% csrf_token %}
 
-    {% if form.non_field_errors %}
-        <div class="alert alert-danger">
-            {{ form.non_field_errors }}
+{% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        {{ form.non_field_errors }}
+    </div>
+{% endif %}
+
+<div class="form-group">
+    <div class="input-group mb-2 d-flex align-items-start w-100">
+            {% comment %} EMPRESA {% endcomment %}
+            <div class="d-flex flex-column flex-grow-1">
+                <div class="input-group w-100">
+                    <div class="input-group-prepend">
+                        <div class="input-group-text bg-primary">
+                            <i class="text-white">Estabelecimento</i>
+                        </div>
+                    </div>
+                    {{ form.wharehouse }}
+                </div>
+                {% for error in form.wharehouse.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
         </div>
-    {% endif %}
+        <div class="input-group mb-2 d-flex align-items-start w-100">
+            {% comment %} NOME {% endcomment %}
+            <div class="d-flex flex-column flex-grow-1">
+                <div class="input-group w-100">
+                    <div class="input-group-prepend">
+                        <div class="input-group-text bg-primary">
+                            <i class="text-white">Nome</i>
+                        </div>
+                    </div>
+                    {{ form.sector_name }}
+                </div>
+                {% for error in form.sector_name.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
 
-    <div class="form-group">
+            {% comment %} ANDAR {% endcomment %}
+            <div class="d-flex flex-column flex-grow-1 ml-1">
+                <div class="input-group w-100">
+                    <div class="input-group-prepend">
+                        <div class="input-group-text bg-primary">
+                            <i class="text-white">Piso/Andar</i>
+                        </div>
+                    </div>
+                    {{ form.floor }}
+                </div>
+                {% for error in form.floor.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% comment %} POSTO (DUTY) {% endcomment %}
+            <div class="d-flex flex-column flex-grow-1 ml-1">
+                <div class="input-group w-100">
+                    <div class="input-group-prepend">
+                        <div class="input-group-text bg-primary">
+                            <i class="text-white">Posto</i>
+                        </div>
+                    </div>
+                    {{ form.post_work }}
+                </div>
+                {% for error in form.post_work.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+        
+            {% comment %} POSITION {% endcomment %}
+            <div class="d-flex flex-column flex-grow-1 ml-1">
+                <div class="input-group w-100">
+                    <div class="input-group-prepend">
+                        <div class="input-group-text bg-primary">
+                            <i class="text-white">Estação</i>
+                        </div>
+                    </div>
+                    {{ form.station }}
+                </div>
+                {% for error in form.station.errors %}
+                    <small class="text-danger">{{ error }}</small>
+                {% endfor %}
+            </div>
+        </div>
+        
         <div class="input-group mb-2 d-flex align-items-start w-100">
             <div class="d-flex flex-column flex-grow-1">
-                <div class="input-group w-100">
-                    <div class="input-group-prepend">
-                        <div class="input-group-text bg-primary">
-                            <i class="fas fa-regular fa-map text-white"></i>
-                        </div>
+            <div class="input-group w-100">
+                <div class="input-group-prepend">
+                    <div class="input-group-text bg-primary">
+                        <i class="text-white">Cliente</i>
                     </div>
-                    {{ form.cep }}
                 </div>
-                {% for error in form.cep.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
-            </div>
+                {{ form.client }}
 
-            <div class="d-flex flex-column flex-grow-1">
-                <div class="input-group w-100">
-                    <div class="input-group-prepend">
-                        <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-road"></i>
-                        </div>
-                    </div>
-                    {{ form.street }}
-                </div>
-                {% for error in form.street.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
-            </div>
-
-            <div class="d-flex flex-column flex-grow-1">
-                <div class="input-group w-100">
-                    <div class="input-group-prepend">
-                        <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-city"></i>
-                        </div>
-                    </div>
-                    {{ form.city }}
-                </div>
-                {% for error in form.city.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
-            </div>
-        </div>
-
-        <div class="input-group mb-2 d-flex align-items-start w-100">
-                <div class="d-flex flex-column flex-grow-1">
-                <div class="input-group w-100">
-                    <div class="input-group-prepend">
-                        <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-landmark"></i>
-                        </div>
-                    </div>
-                    {{ form.federation }}
-                </div>
-                {% for error in form.federation.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
-            </div>       
-            
-            <div class="d-flex flex-column flex-grow-1">
-                <div class="input-group w-100">
-                    <div class="input-group-prepend">
-                        <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-globe"></i>
-                        </div>
-                    </div>
-                    {{ form.country }}
-                </div>
-                {% for error in form.country.errors %}
-                    <small class="text-danger">{{ error }}</small>
-                {% endfor %}
+                <!-- BOTÃO ADICIONA NOVO CLIENTE -->
+                <a 
+                    href="#"
+                    data-toggle="modal"
+                    data-target="#createModal"
+                    data-field-target="id_client"
+                    class="btn btn-success btn-xs ml-1"
+                    data-url="{% url 'client_create'%}"
+                >
+                    <i class="fas fa-plus text-white"></i>
+                </a>
             </div>
             
+            {% for error in form.client.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+
+            
         </div>
-        <hr>
-        <div class="form-group row justify-content-end text-center">
-            <div class="col-sm-2 mb-3">
-                <button type="submit" class="btn btn-primary btn-block">
-                    <i class="fas fa-save fa-fw"></i>Salvar view
-                </button>
-            </div>
 
-
-            <div class="col-sm-2 mb-3">
-                <button type="button" class="btn btn-danger btn-block" data-dismiss="modal">
-                    <i class="fas fa-times fa-fw"></i> Cancelar
-                </button>
+        <div class="form-check d-flex align-items-center ml-5">
+            {{ form.isActive }}
+            <label class="form-check-label ml-2 mb-0" for="{{ form.isActive.id_for_label }}">
+                Ativo
+            </label>
+        </div>
+        {% for error in form.isActive.errors %}
+            <small class="text-danger">{{ error }}</small>
+        {% endfor %}
+    </div>
+    
+    
+    <div class="input-group mb-2 d-flex align-items-start w-100">
+        <div class="d-flex flex-column flex-grow-1">
+            <div class="input-group w-100">
+                <div class="input-group-prepend">
+                    <div class="input-group-text bg-primary">
+                        <i class="text-white">Descrição</i>
+                    </div>
+                </div>
+                {{ form.description }}
             </div>
+            {% for error in form.description.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
         </div>
     </div>
+    <div class="input-group mb-2 d-flex align-items-start w-100">
+        <div class="d-flex flex-column flex-grow-1">
+            <div class="input-group w-100">
+                <div class="input-group-prepend">
+                    <div class="input-group-text bg-primary">
+                        <i class="text-white">Endereço</i>
+                    </div>
+                </div>
+                {{ form.internal_address }}
+            </div>
+            {% for error in form.internal_address.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="input-group mb-2 d-flex align-items-start w-100">
+        <div class="d-flex flex-column flex-grow-1">
+            <div class="input-group w-100">
+                <div class="input-group-prepend">
+                    <div class="input-group-text bg-primary">
+                        <i class="text-white">Ativos</i>
+                    </div>
+                </div>
+                {{ form.equipments }}
+            </div>
+            {% for error in form.equipments.errors %}
+                <small class="text-danger">{{ error }}</small>
+            {% endfor %}
+        </div>
+    </div>
+    <hr>
+    <div class="form-group row justify-content-end text-center">
+        <div class="col-sm-2 mb-3">
+            <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-save fa-fw"></i>
+            </button>
+        </div>
+
+        <div class="col-sm-2 mb-3">
+            <a href="{% url 'sector_index' %}" class="btn btn-danger btn-block">
+                <i class="fas fa-times fa-fw"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<hr>
 </form>
+<script>
+// GENERATE internal_address AUTOMATICALLY (SECTOR)
+$(document).ready(function () {
+
+    function generateinternal_address() {
+
+        var floor = $('#id_floor').val();
+        var post_work = $('#id_post_work').val();
+        var station = $('#id_station').val();
+        var sector_name = $('#id_sector_name').val();
+
+        var internal_address = '';
+
+        // SECTOR NAME: 3 FIRST LETTERS + DIGIT
+        if (sector_name) {
+            var sector_code = sector_name
+                .trim()
+                .substring(0, 3)
+                .toUpperCase();
+
+            internal_address += sector_code;
+        }
+
+        // FLOOR
+        if (floor) {
+            internal_address += (internal_address ? '/' : '') + 'A' + '-' + floor;
+        }
+
+        // POSITION
+        if (post_work) {
+            internal_address += (internal_address ? '/' : '') + 'P' + '-' + post_work;
+        }
+
+        // STATION
+        if (station) {
+            internal_address += (internal_address ? '/' : '') + station.toUpperCase();
+        }
+
+        // UPDATE INPUT
+        $('#id_internal_address').val(internal_address);
+    }
+
+    // LISTEN TO CHANGES
+    $('#id_floor, #id_post_work, #id_station, #id_sector_name')
+        .on('change keyup', generateinternal_address);
+
+    // GENERATE ON PAGE LOAD
+    generateinternal_address();
+
+});
+</script>
