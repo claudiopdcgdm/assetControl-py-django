@@ -160,7 +160,7 @@ class Assets(models.Model):
     )
 
     def __str__(self):
-        return f"{self.asset_type}/{self.asset_tag}"
+        return f"Ativo: {self.asset_type}/Patrimonio:{self.asset_tag}"
 
     class Meta:
         db_table = 'tb_assets'

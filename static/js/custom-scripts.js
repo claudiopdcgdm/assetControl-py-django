@@ -1,4 +1,6 @@
 
+
+
 //MASK CNPJ
  $(document).ready(function () {
      $('[data-mask]').each(function () {
@@ -7,7 +9,7 @@
  });
 
 
-// CLICKABLE ROW
+// CLICKABLE ROW (UPDATE REGISTER)
 $(document).on('click', '.clickable-row', function (event) {
 
     // Ignora cliques em links e botões dentro da linha
@@ -102,23 +104,36 @@ $('#genericModal').on('show.bs.modal', function (event) {
 $('#createModal').on('show.bs.modal', function (event) {
     var button = $(event.relatedTarget);
     var url = button.data('url');
+    var modalTitle = button.data('modal-title')
+    
+    // titulo modal
+    $('#createModal .modal-title').text(modalTitle);
 
     console.log('URL:', url);
+    console.log('TITLE:', modalTitle);
 
     $('#modalContentCreate').load(url);
 
 });
 
-// SHOW MODAL CREATE
-// $('#createModal2').on('show.bs.modal', function (event) {
-//     var button = $(event.relatedTarget);
-//     var url = button.data('url');
+// LOAD SELEC2
+$(document).ready(function () {
 
-//     console.log('URL:', url);
+    $('.select2').select2({
+        theme: 'bootstrap4',
+        width: '100%',
+        placeholder: 'Pesquisar',
+        closeOnSelect: false,
+        allowClear: true,
+        language: {
+            noResults: function () {
+                return 'Nenhum encontrado';
+            }
+        }
+    });
 
-//     $('#modalContentCreate2').load(url);
+});
 
-// });
 
 
 // CREATE ITEM IN MODALS (BUTTON +)
@@ -172,6 +187,7 @@ $.ajax({
                 // EXIBE ERROS DE VALIDAÇÃO
                 $('#createModal .modal-body').html(response);
                 console.log('teste de ERRO')
+                console.log(response)
 
             }
         }

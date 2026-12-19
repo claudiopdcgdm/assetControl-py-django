@@ -1,23 +1,25 @@
 from django import forms
 from .models import Sector
 from assets.models import Assets
+from django.db.models import Q
 
 class SectorForm(forms.ModelForm):
     
     check = forms.BooleanField(
         required=False,
-        widget=forms.CheckboxInput(attrs={
-            'class': 'form-check-input'
-        })
     )
 
     equipments = forms.ModelMultipleChoiceField(
-        queryset=Assets.objects.filter(sector__isnull=True),
+        queryset=Assets.objects.none(),
         required=False,
         widget=forms.SelectMultiple(attrs={
-            'class': 'form-control'
+            'class': 'form-control select2',
+            'id': 'id_equipments',
+            'data-placeholder': 'Selecione os ativos...'
         })
     )
+
+
     class Meta:
         model = Sector
 
@@ -86,3 +88,27 @@ class SectorForm(forms.ModelForm):
                 'class': 'form-check-input'
             })
         }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.pk:
+
+            self.fields['equipments'].queryset = (
+                Assets.objects.filter(
+                    Q(sector__isnull=True) |
+                    Q(sector_id=self.instance.pk)
+                ).distinct().order_by('internal_code')
+            )
+
+            self.fields['equipments'].initial = Assets.objects.filter(
+                sector_id=self.instance.pk
+            )
+
+        else:
+
+            self.fields['equipments'].queryset = (
+                Assets.objects.filter(
+                    sector__isnull=True
+                ).order_by('internal_code')
+            )

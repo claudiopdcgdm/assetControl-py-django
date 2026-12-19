@@ -14,7 +14,6 @@ def index(request):
     }
     return render(request, template_name, context)
 
-
 def create(request):
     template_name = 'asset/create.html'
 
@@ -91,7 +90,28 @@ def delete(request, id):
         return redirect('index')
 
 # TYPE_ASSETS
-def addType(request):
+def indexTypeAssets(request):
+    template_name = 'type_asset/index.html'
+    assetTypes = AssetType.objects.all()
+    
+    if request.method == 'POST':
+        form = AssetTypeForm(request.POST)
+
+        if form.is_valid():
+            messages.success(request,'Tipo incluido com sucesso')
+            form.save()
+            return redirect('index_type_asset')
+    else:
+        form = AssetTypeForm()
+
+    context = {
+        'form': form,
+        'assetTypes':assetTypes
+    }
+
+    return render(request, template_name, context)
+
+def create_type_asset(request):
     if request.method == 'POST':
         form = AssetTypeForm(request.POST)
 
@@ -118,27 +138,6 @@ def addType(request):
         {'form': form},
     )
 
-def create_type_asset(request):
-    template_name = 'type_asset/index.html'
-    assetTypes = AssetType.objects.all()
-
-    if request.method == 'POST':
-        form = AssetTypeForm(request.POST)
-
-        if form.is_valid():
-            messages.success(request,'Tipo incluido com sucesso')
-            form.save()
-            return redirect('create_type_asset')
-    else:
-        form = AssetTypeForm()
-
-    context = {
-        'form': form,
-        'assetTypes':assetTypes
-    }
-
-    return render(request, template_name, context)
-
 def update_type_asset(request, id):
     template_name = 'type_asset/index.html'
 
@@ -151,7 +150,7 @@ def update_type_asset(request, id):
         if form.is_valid():
             messages.success(request,'Ativo Atualizado com sucesso')
             form.save()
-            return redirect('create_type_asset')
+            return redirect('index_type_asset')
     else:
         form = AssetTypeForm(instance=assetType)
 
@@ -179,8 +178,8 @@ def delete_type_asset(request, id):
         try:
             assetType.delete()
             messages.success(request, 'Ativo excluído com sucesso!')
-            return redirect('create_type_asset')
+            return redirect('index_type_asset')
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta TIPO, pois existem ATIVOS vinculadas.')
-        return redirect('create_type_asset')
-    return redirect('create_type_asset')
+        return redirect('index_type_asset')
+    return redirect('index_type_asset')

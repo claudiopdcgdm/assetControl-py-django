@@ -241,6 +241,7 @@ class Sector(models.Model):
         ('99', '99'),
         ('100', '100'),
     ]
+    
     wharehouse = models.ForeignKey(
         WhareHouse,
         on_delete=models.PROTECT,
@@ -287,7 +288,6 @@ class Sector(models.Model):
         null=False,
         blank=False
     )
-
     description = models.CharField(
         max_length=50,
         null=True,

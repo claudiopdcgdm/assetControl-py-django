@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 from django.http import HttpResponseForbidden,JsonResponse
 from .models import Sector
+from assets.models import Assets
 from .forms import SectorForm
 from django.contrib import messages
 from django.db.models import ProtectedError
@@ -32,6 +33,7 @@ def index(request):
     return render(request, template_name, context)
 
 def create(request):
+    template_name = 'sector/create.html'
     if request.method == 'POST':
         form = SectorForm(request.POST)
 
@@ -46,7 +48,7 @@ def create(request):
 
         return render(
             request,
-            'sector/create.html',
+            template_name,
             {'form': form},
         )
 
@@ -54,13 +56,13 @@ def create(request):
 
     return render(
         request,
-        'sector/create.html',
+        template_name,
         {'form': form},
     )
 
 def update(request, id):
     template_name = 'sector/index.html'
-    
+
     sector = get_object_or_404(Sector, id=id)
     sectors = Sector.objects.all()
 
@@ -68,19 +70,61 @@ def update(request, id):
         form = SectorForm(request.POST, instance=sector)
 
         if form.is_valid():
-            form.save()
-            messages.success(request,f"{sector.internal_address} atualiado com sucesso")
+
+            sector = form.save()
+
+            equipments = form.cleaned_data['equipments']
+
+            # Remove os ativos desmarcados
+            Assets.objects.filter(
+                sector=sector
+            ).exclude(
+                id__in=equipments.values_list('id', flat=True)
+            ).update(sector=None)
+
+            # Vincula os ativos selecionados
+            equipments.update(sector=sector)
+
+            messages.success(
+                request,
+                f"{sector.internal_address} atualizado com sucesso!"
+            )
+
             return redirect('sector_index')
+
     else:
         form = SectorForm(instance=sector)
 
     context = {
         'form': form,
         'sectors': sectors,
-        'sector': sectors
+        'sector': sector
     }
 
     return render(request, template_name, context)
+# def update(request, id):
+#     template_name = 'sector/index.html'
+    
+#     sector = get_object_or_404(Sector, id=id)
+#     sectors = Sector.objects.all()
+
+#     if request.method == 'POST':
+#         form = SectorForm(request.POST, instance=sector)
+
+#         if form.is_valid():
+#             form.save()
+#             messages.success(request,f"{sector.internal_address} atualiado com sucesso")
+#             return redirect('sector_index')
+#     else:
+#         form = SectorForm(instance=sector)
+
+#     context = {
+#         'form': form,
+#         'sectors': sectors,
+#         'sector': sectors
+#     }
+
+#     return render(request, template_name, context)
 
 # flag_view=false(deleção), flag_view=true (visual para detalhes, esconde os botões)
 def detail(request,id,flag_view=True):
@@ -149,7 +193,10 @@ def sector_duplicate(request, id):
         if form.is_valid():
             form.save()
             messages.success(request, 'Cadastro realizado com sucesso!')
-            # return redirect('sector_index')
+        else:
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"Erro! [{sector.internal_address}]: {error}")
     else:
         form = SectorForm(instance=sector)
 
