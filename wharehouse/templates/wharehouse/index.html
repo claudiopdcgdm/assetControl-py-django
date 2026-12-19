@@ -6,6 +6,37 @@
 {% block title %}
     wharehouse
 {% endblock %}
+{% block extra_content %}
+
+<style>
+    .btn-xs-custom {
+        font-size: 11px;
+        padding: 2px 6px;
+        line-height: 1.2;
+        border-radius: 3px;
+    }
+    
+
+    #dataTable {
+    font-size: 11px;
+    white-space: nowrap;
+    }
+
+    #dataTable th,
+    #dataTable td {
+        padding: 4px 6px;
+        vertical-align: middle;
+    }
+
+    #dataTable thead th {
+        font-size: 11px;
+        padding: 5px 6px;
+    }
+    
+</style>
+
+{% endblock %}
+
 
 {% block content %}
 
@@ -136,10 +167,35 @@
                             <table class="table table-bordered table-sm" id="dataTable" width="100%" cellspacing="0">
                                 <thead class="bg-primary text-white">
                                     <tr>
+                                        <th>
+                                            <div class="dropdown">
+                                                <button class="btn btn-xs-custom btn-light dropdown-toggle"
+                                                        type="button"
+                                                        data-toggle="dropdown"
+                                                        aria-haspopup="true"
+                                                        aria-expanded="false">
+                                                    Ações
+                                                </button>
+
+                                                <div class="dropdown-menu">
+                                                    <a class="dropdown-item" href="#" onclick="selecionarTodos(event)">
+                                                         <i class="fas fa-check-square" aria-hidden="true"></i> Marcar Todos
+                                                    </a>
+                                                    <a class="dropdown-item" href="#" onclick="desmarcarTodos(event)">
+                                                        <i class="fas fa-solid fa-square"></i> Desmarcar Todos
+                                                    </a>
+                                                    <div class="dropdown-divider"></div>
+                                                    <a class="dropdown-item text-danger" href="#" data-url="{% url 'wharehouse_delete_lote' %}" 
+                                                    onclick="excluirSelecionados(event,this)">
+                                                        <i class="fas fa-solid fa-trash"></i> Excluir Marcados
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </th>
                                         <th>CNPJ</th>
                                         <th>Nome</th>
                                         <th>Localização</th>
-                                        <th>Ações</th>
+                                        <th>Opções</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -148,13 +204,17 @@
                                         class="clickable-row"
                                         data-url="{% url 'wharehouse_update' wharehouse.id %}"
                                         >
+                                        <td class="text-center ">
+                                            {{ form.check }}
+                                            <input type="hidden" name="wharehouse_id" value="{{ wharehouse.id }}" class="record-id">
+                                        </td> 
                                         <td>{{ wharehouse.internalCode }}</td>
                                         <td>{{ wharehouse.businessName }}</td>
                                         <td>{{ wharehouse.address }}</td>
 
                                         <td class="text-center">
                                            
-                                            <!-- Excluir -->
+                                            {% comment %} <!-- Excluir -->
                                             <a href="#"
                                                 class="btn btn-xs"
                                                 data-toggle="modal"
@@ -164,7 +224,7 @@
                                                 data-modal-class="bg-danger"
                                                 >
                                                     <i class="fas fa-trash text-danger"></i>
-                                            </a>
+                                            </a> {% endcomment %}
 
                                         </td>
                                     </tr>

@@ -2,7 +2,9 @@ from django import forms
 from .models import Assets,AssetType
 
 class AssetTypeForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+            required=False,
+    )
     class Meta:
         model = AssetType
 

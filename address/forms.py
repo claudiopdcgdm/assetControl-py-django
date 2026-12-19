@@ -26,6 +26,9 @@ class AddressForm(forms.ModelForm):
             'id': 'id_city'
         })
     )
+    check = forms.BooleanField(
+        required=False,
+    )
     
     class Meta:
         model = Address

@@ -4,6 +4,7 @@ from django.contrib import messages
 from .models import Address
 from .forms import AddressForm
 from django.db.models import ProtectedError
+from django.views.decorators.http import require_POST
 
 def index(request):
     template_name = 'address/index.html'
@@ -100,4 +101,34 @@ def delete(request,id):
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta ENDEREÇO, pois existem EMPRESAS vinculadas.')
         return redirect('address_index')
+    return redirect('address_index')
+
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('address_index')
+
+    try:
+        address = Address.objects.filter(id__in=ids)
+        quantidade = address.count()
+
+        address.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem ENDEREÇOS vinculados a outros registros.'
+        )
+
     return redirect('address_index')

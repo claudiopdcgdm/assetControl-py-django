@@ -1,7 +1,9 @@
 from django import forms
 from .models import Supplier
 class SupplierForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+        required=False,
+    )
     class Meta:
         model = Supplier
 

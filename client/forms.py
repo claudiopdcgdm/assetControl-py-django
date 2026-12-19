@@ -2,7 +2,9 @@ from django import forms
 from .models import Client
 
 class ClientForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+        required=False,
+    )
     class Meta:
         model = Client
 

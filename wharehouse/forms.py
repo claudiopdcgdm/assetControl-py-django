@@ -3,7 +3,9 @@ from .models import WhareHouse
 
 
 class WhareHouseForm(forms.ModelForm):
-    
+    check = forms.BooleanField(
+        required=False,
+    )
 
     class Meta:
         model = WhareHouse
