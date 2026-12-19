@@ -1,6 +1,7 @@
 from django import forms
 from .models import Sector
 from assets.models import Assets
+from django.db.models import Q
 
 class SectorForm(forms.ModelForm):
     
@@ -9,14 +10,16 @@ class SectorForm(forms.ModelForm):
     )
 
     equipments = forms.ModelMultipleChoiceField(
-        queryset=Assets.objects.filter(sector__isnull=True),
+        queryset=Assets.objects.none(),
         required=False,
         widget=forms.SelectMultiple(attrs={
-            'class': 'form-control',
+            'class': 'form-control select2',
             'id': 'id_equipments',
-            'data-placeholder': 'Pesquise e selecione os ativos...'
+            'data-placeholder': 'Pesquise e selecione os equipamentos...'
         })
     )
+
+
     class Meta:
         model = Sector
 
@@ -85,3 +88,10 @@ class SectorForm(forms.ModelForm):
                 'class': 'form-check-input'
             })
         }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['equipments'].queryset = (
+            Assets.objects.filter(sector__isnull=True).order_by('internal_code')
+        )

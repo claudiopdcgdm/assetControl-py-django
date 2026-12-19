@@ -14,7 +14,6 @@ def index(request):
     }
     return render(request, template_name, context)
 
-
 def create(request):
     template_name = 'asset/create.html'
 
