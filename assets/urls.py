@@ -8,6 +8,7 @@ urlpatterns = [
     path('update/<int:id>/', views.update, name='update'),
     path('detail/<int:id>/', views.detail, name='detail'),
     path('delete/<int:id>/', views.delete, name='delete'),
+    path('deleteLote/', views.delete_lote, name="asset_delete_lote"),
 
     # ASSETS TYPE
     path('assetType/', views.indexTypeAssets, name='index_type_asset'),

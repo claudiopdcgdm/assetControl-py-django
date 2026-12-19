@@ -18,7 +18,9 @@ class AssetTypeForm(forms.ModelForm):
         }
 
 class AssetForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+        required=False,
+    )
     class Meta:
         model = Assets
 

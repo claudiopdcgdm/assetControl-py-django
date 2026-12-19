@@ -1,6 +1,3 @@
-
-
-
 //MASK CNPJ
  $(document).ready(function () {
      $('[data-mask]').each(function () {
@@ -95,6 +92,7 @@ $('#genericModal').on('show.bs.modal', function (event) {
         .removeClass('bg-primary bg-danger bg-success bg-warning')
         .addClass(modalClass || 'bg-primary');
 
+    
     // conteudo
     $('#modalContentGeneric').load(url);
 

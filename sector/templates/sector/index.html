@@ -42,12 +42,8 @@
 <div class="container">
     {% include "partials/_messages.html"%}
     <div class="page-header">
-        <h2>Setores</h2>
+        <h2>Setores/Departamentos</h2>
         <p>Gerenciamento e cadastro de setores/departamentos</p>
-        <p class="text-danger">IMPLEMENTAÇÕES</p>
-        <p class="text-success">1 - inserir ação de duplicar registro (deverá carregar o registro no form e inserir um novo) -ok</p>
-        <p class="text-danger">2 - implementar vinculo setor/ativo de forma mais facil.</p>
-        
     </div>
     <div class="card o-hidden border-0 shadow-lg">
         <div class="card-body p-0">
@@ -294,6 +290,7 @@
                                     </tr>
                                 </thead>
                                
+                                
                                 <tbody>
                                     {% for sector in sectors %}
                                     <tr class="clickable-row"
@@ -301,7 +298,7 @@
                                     >
                                         <td class="text-center ">
                                             {{ form.check }}
-                                            <input type="hidden" name="sector_id" value="{{ sector.id }}">
+                                            <input type="hidden" name="sector_id" value="{{ sector.id }}" class="record-id">
                                         </td>    
                                         <td>{{ sector.wharehouse}}</td>    
                                         <td>{{ sector.sector_name}}</td>

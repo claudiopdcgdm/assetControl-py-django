@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 from django.http import HttpResponseForbidden,JsonResponse
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
@@ -9,8 +10,10 @@ from django.db.models import ProtectedError
 def index(request):
     template_name = 'asset/index.html'
     assets = Assets.objects.all().order_by('-create_at')
+    form = AssetForm()
     context = {
         'assets': assets,
+        'form': form,
     }
     return render(request, template_name, context)
 
@@ -88,6 +91,36 @@ def delete(request, id):
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta A ATIVO, pois existem ITENS vinculadas.')
         return redirect('index')
+
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('index')
+
+    try:
+        assets = Assets.objects.filter(id__in=ids)
+        quantidade = assets.count()
+
+        assets.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem setores vinculados a outros registros.'
+        )
+
+    return redirect('index')
 
 # TYPE_ASSETS
 def indexTypeAssets(request):

@@ -43,10 +43,7 @@ function excluirSelecionados(event, dataUrl) {
         form.appendChild(token);
 
         selecionados.forEach(check => {
-            const id = check.closest('td').querySelector(
-                'input[name="sector_id"]'
-            ).value;
-
+            const id = check.closest('tr').querySelector('.record-id').value;
             const input = document.createElement('input');
             input.type = 'hidden';
             input.name = 'ids[]';
