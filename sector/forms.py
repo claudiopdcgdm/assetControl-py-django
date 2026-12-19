@@ -15,7 +15,7 @@ class SectorForm(forms.ModelForm):
         widget=forms.SelectMultiple(attrs={
             'class': 'form-control select2',
             'id': 'id_equipments',
-            'data-placeholder': 'Pesquise e selecione os equipamentos...'
+            'data-placeholder': 'Selecione os ativos...'
         })
     )
 
@@ -92,6 +92,23 @@ class SectorForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['equipments'].queryset = (
-            Assets.objects.filter(sector__isnull=True).order_by('internal_code')
-        )
+        if self.instance.pk:
+
+            self.fields['equipments'].queryset = (
+                Assets.objects.filter(
+                    Q(sector__isnull=True) |
+                    Q(sector_id=self.instance.pk)
+                ).distinct().order_by('internal_code')
+            )
+
+            self.fields['equipments'].initial = Assets.objects.filter(
+                sector_id=self.instance.pk
+            )
+
+        else:
+
+            self.fields['equipments'].queryset = (
+                Assets.objects.filter(
+                    sector__isnull=True
+                ).order_by('internal_code')
+            )

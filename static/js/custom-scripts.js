@@ -117,22 +117,22 @@ $('#createModal').on('show.bs.modal', function (event) {
 });
 
 // LOAD SELEC2
-// $(document).ready(function () {
+$(document).ready(function () {
 
-//     $('.select2').select2({
-//         theme: 'bootstrap4',
-//         width: '100%',
-//         placeholder: 'Pesquise um ativo...',
-//         closeOnSelect: false,
-//         allowClear: true,
-//         language: {
-//             noResults: function () {
-//                 return 'Nenhum ativo encontrado';
-//             }
-//         }
-//     });
+    $('.select2').select2({
+        theme: 'bootstrap4',
+        width: '100%',
+        placeholder: 'Pesquisar',
+        closeOnSelect: false,
+        allowClear: true,
+        language: {
+            noResults: function () {
+                return 'Nenhum encontrado';
+            }
+        }
+    });
 
-// });
+});
 
 
 
