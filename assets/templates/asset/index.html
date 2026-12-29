@@ -140,20 +140,7 @@
                                         {%endif%}
                                 </td>
                                 <td>{{ asset.create_at|date:"d/m/Y H:i" }}</td>
-                                <td>
-                                    {% comment %} <!-- Excluir -->
-                                    <a href="#"
-                                        class="btn btn-xs"
-                                        data-toggle="modal"
-                                        data-target="#genericModal"
-                                        data-url="{%url 'detail' asset.id%}"
-                                        data-modal-title="Excluir Ativo. Confirma Ação?"
-                                        data-modal-class="bg-danger"
-                                        >
-                                        
-                                            <i class="fas fa-trash text-danger"></i>
-                                    </a> {% endcomment %}
-                                    
+                                <td></td>
                             </tr>
                             {% empty %}
                                 <tr>

@@ -1,11 +1,3 @@
-//MASK CNPJ
- $(document).ready(function () {
-     $('[data-mask]').each(function () {
-         $(this).mask($(this).attr('data-mask'));
-     });
- });
-
-
 // CLICKABLE ROW (UPDATE REGISTER)
 $(document).on('click', '.clickable-row', function (event) {
 
@@ -21,55 +13,6 @@ $(document).on('click', '.clickable-row', function (event) {
     }
 });
 
-// GENERATE internal_address AUTOMATICALLY (SECTOR)
-$(document).ready(function () {
-
-    function generateinternal_address() {
-
-        var floor = $('#id_floor').val();
-        var post_work = $('#id_post_work').val();
-        var station = $('#id_station').val();
-        var sector_name = $('#id_sector_name').val();
-
-        var internal_address = '';
-
-        // SECTOR NAME: 3 FIRST LETTERS + DIGIT
-        if (sector_name) {
-            var sector_code = sector_name
-                .trim()
-                .substring(0, 3)
-                .toUpperCase();
-
-            internal_address += sector_code;
-        }
-
-        // FLOOR
-        if (floor) {
-            internal_address += (internal_address ? '/' : '') + 'A' + '-' + floor;
-        }
-
-        // POSITION
-        if (post_work) {
-            internal_address += (internal_address ? '/' : '') + 'P' + '-' + post_work;
-        }
-
-        // STATION
-        if (station) {
-            internal_address += (internal_address ? '/' : '') + station.toUpperCase();
-        }
-
-        // UPDATE INPUT
-        $('#id_internal_address').val(internal_address);
-    }
-
-    // LISTEN TO CHANGES
-    $('#id_floor, #id_post_work, #id_station, #id_sector_name')
-        .on('change keyup', generateinternal_address);
-
-    // GENERATE ON PAGE LOAD
-    generateinternal_address();
-
-});
 
 // --------------------------------------------------
 
@@ -98,7 +41,7 @@ $('#genericModal').on('show.bs.modal', function (event) {
 
 });
 
-// SHOW MODAL CREATE
+// SHOW MODAL CREATE (in: id,title,url)
 $('#createModal').on('show.bs.modal', function (event) {
     var button = $(event.relatedTarget);
     var url = button.data('url');
@@ -131,7 +74,6 @@ $(document).ready(function () {
     });
 
 });
-
 
 
 // CREATE ITEM IN MODALS (BUTTON +)

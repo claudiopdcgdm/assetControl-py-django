@@ -59,106 +59,89 @@
                                     {{ form.non_field_errors }}
                                 </div>
                             {% endif %}
-
-                            <div class="form-group">
-                                <div class="input-group mb-2 d-flex align-items-start w-100">
-                                    {% comment %} CNPJ {% endcomment %}
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary"> 
-                                                    <i class="fas fa-id-card text-white"></i>
-                                                </div>
+                            <div class="input-group mb-2 d-flex align-items-start w-100">
+                                {% comment %} INTERNAL_CODE - CNPJ {% endcomment %}
+                                <div class="d-flex flex-column flex-grow-1">
+                                    <div class="input-group w-100">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text bg-primary"> 
+                                                <i class="fas fa-id-card text-white"></i>
                                             </div>
-                                            {{ form.internalCode }}
                                         </div>
-                                        {% for error in form.internalCode.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
+                                        {{ form.internalCode }}
                                     </div>
-
-                                    {% comment %} nome fantasia {% endcomment %}
-                                    <div class="d-flex flex-column flex-grow-1 ml-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                    <i class="fas fa-building text-white"></i>
-                                                </div>
-                                            </div>
-                                            {{ form.businessName }}
-                                        </div>
-                                        {% for error in form.businessName.errors %}
-                                            <small class="text-danger">{{ error }}</small>
-                                        {% endfor %}
-                                    </div>
-                                </div>
-                                {% comment %} endereço {% endcomment %}
-                                <div class="input-group mb-2 d-flex align-items-start w-100">
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                    <i class="fas fa-map-marker-alt text-white"></i>
-                                                </div>
-                                            </div>
-                                            {{ form.address }}
-                                            {% for error in form.address.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-
-                                            <!-- ADD NOVO ENDEREÇO -->
-                                            <a 
-                                                href="#"
-                                                data-toggle="modal"
-                                                data-target="#createModal"
-                                                data-field-target="id_address"
-                                                class="btn btn-success btn-xs ml-1"
-                                                
-                                                data-url="{% url 'address_create'%}"
-                                            >
-                                                <i class="fas fa-plus text-white"></i>
-                                            </a>
-                                        </div>
-                                    </div>
+                                    {% for error in form.internalCode.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
 
-                                {% comment %} setores {% endcomment %}
-                                {% comment %} <div class="input-group mb-2 d-flex align-items-start w-100">
-                                    <div class="d-flex flex-column flex-grow-1">
-                                        <div class="input-group w-100">
-                                            <div class="input-group-prepend">
-                                                <div class="input-group-text bg-primary">
-                                                   <i class="text-white">Setores/Deptos</i>
-                                                </div>
+                                {% comment %} NOME FANTASIA {% endcomment %}
+                                <div class="d-flex flex-column flex-grow-1 ml-1">
+                                    <div class="input-group w-100">
+                                        <div class="input-group-prepend">
+                                            <div class="input-group-text bg-primary">
+                                                <i class="fas fa-building text-white"></i>
                                             </div>
-                                            {{ form.sector }}
-                                            {% for error in form.sector.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
                                         </div>
-                                        
+                                        {{ form.businessName }}
                                     </div>
-                                </div>
-                                <small>*Segure <kbd>ctrl</kbd> para selecionar varios</small><br>
-                                <small>*Pressiona <kbd>ctrl + a</kbd> para selecionar todos</small>
-                                 {% endcomment %}
-                                <hr>
-                                <div class="form-group row justify-content-end text-center">
-                                    <div class="col-sm-2 mb-3">
-
-                                        <button type="submit" class="btn btn-primary btn-block">
-                                            <i class="fas fa-save fa-fw"></i>
-                                        </button>
-                                    
-                                    </div>
-
-                                    <div class="col-sm-2 mb-3">
-                                        <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
-                                            <i class="fas fa-times fa-fw"></i>
-                                        </a>
-                                    </div>
+                                    {% for error in form.businessName.errors %}
+                                        <small class="text-danger">{{ error }}</small>
+                                    {% endfor %}
                                 </div>
                             </div>
+                            
+                            {% comment %} ENDEREÇO {% endcomment %}
+                            <div class="input-group mb-2 w-100 align-items-center">
+
+                                <!-- ÍCONE -->
+                                <div class="input-group-prepend">
+                                    <div class="input-group-text bg-primary">
+                                        <span class="text-white">Endereço</span>
+                                    </div>
+                                </div>
+
+                                <!-- SELECT E ERROS -->
+                                <div class="flex-grow-1">
+                                    {{ form.address }}
+
+                                    {% for error in form.address.errors %}
+                                        <small class="text-danger d-block">{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+
+                                <!-- ADD NOVO ENDEREÇO -->
+                                <a
+                                    href="#"
+                                    data-toggle="modal"
+                                    data-target="#createModal"
+                                    class="btn btn-success btn-xs ml-1"
+                                    data-field-target="id_address"
+                                    data-modal-title="Novo Endereço"
+                                    data-url="{% url 'address_create' %}"
+                                >
+                                    <i class="fas fa-plus text-white"></i>
+                                </a>
+                            </div>
+
+                            <hr>
+
+                            <div class="form-group row justify-content-end text-center">
+                                <div class="col-sm-2 mb-3">
+
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fas fa-save fa-fw"></i>
+                                    </button>
+                                
+                                </div>
+
+                                <div class="col-sm-2 mb-3">
+                                    <a href="{% url 'wharehouse_index' %}" class="btn btn-danger btn-block">
+                                        <i class="fas fa-times fa-fw"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
                         </form>
                         <hr>
                        

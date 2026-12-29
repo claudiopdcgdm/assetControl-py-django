@@ -40,18 +40,20 @@ class SectorForm(forms.ModelForm):
             'wharehouse': forms.Select(attrs={
                 'class': 'form-control',
                 'placeholder': 'Selecione',
+                'id': 'id_wharehouse',
                 
             }),
             
             'sector_name': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Nome setor',
-                'id': 'id_sector_name'
+                'id': 'id_sector_name',
+                'data-uppercase': 'true'
             }),
             
             'internal_address': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Endereço',
+                'placeholder': 'Localidade',
                 'readonly': True,
                 'id': 'id_internal_address'
             }),
@@ -73,7 +75,7 @@ class SectorForm(forms.ModelForm):
             }),
 
             'client': forms.Select(attrs={
-                'class': 'form-control',
+                'class': 'form-control select2',
                 'placeholder': 'Selecione',
                 'data-field': 'generic-select',
                 'data-target': 'id_client'
@@ -82,10 +84,11 @@ class SectorForm(forms.ModelForm):
             'description': forms.TextInput(attrs={
                 'class': 'form-control',
                 'placeholder': 'Descrição',
+                'data-uppercase': 'true'
             }),
                         
             'isActive': forms.CheckboxInput(attrs={
-                'class': 'form-check-input'
+                'class': ''
             })
         }
         

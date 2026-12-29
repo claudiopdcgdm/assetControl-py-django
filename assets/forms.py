@@ -124,6 +124,6 @@ class AssetForm(forms.ModelForm):
             }),
 
             'supplier': forms.SelectMultiple(attrs={
-                'class': 'form-control'
+                'class': 'form-control select2'
             }),
         }

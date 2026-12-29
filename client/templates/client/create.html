@@ -1,3 +1,6 @@
+ {%load static%}
+<script src="{%static 'js/custom-masks.js'%}"></script>
+
  <form method="POST" class="user" id="formGeneric" action="{%url 'client_create'%}">
     {% csrf_token %}
 
@@ -23,11 +26,11 @@
                 {% endfor %}
             </div>
 
-            <div class="d-flex flex-column flex-grow-1">
+            <div class="d-flex flex-column flex-grow-1 ml-1">
                 <div class="input-group w-100">
                     <div class="input-group-prepend">
                         <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-road"></i>
+                            <i class="fas fa-building text-white"></i>
                         </div>
                     </div>
                     {{ form.name }}
@@ -37,11 +40,11 @@
                 {% endfor %}
             </div>
 
-            <div class="d-flex flex-column flex-grow-1">
+            <div class="d-flex flex-column flex-grow-1 ml-1">
                 <div class="input-group w-100">
                     <div class="input-group-prepend">
                         <div class="input-group-text bg-primary">
-                            <i class="fas text-white fa-solid fa-city"></i>
+                            <i class="fas text-white fa-solid fa-toggle-on"></i>
                         </div>
                     </div>
                     {{ form.status }}
@@ -57,7 +60,7 @@
         <div class="form-group row justify-content-end text-center">
             <div class="col-sm-2 mb-3">
                 <button type="submit" class="btn btn-primary btn-block">
-                    <i class="fas fa-save fa-fw"></i>Salvar view
+                    <i class="fas fa-save fa-fw"></i>Salvar
                 </button>
             </div>
 

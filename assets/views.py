@@ -13,7 +13,7 @@ def index(request):
     form = AssetForm()
     context = {
         'assets': assets,
-        'form': form,
+        'form': form,  #por causa do checkbox acções
     }
     return render(request, template_name, context)
 
@@ -26,7 +26,7 @@ def create(request):
         if form.is_valid():
             form.save()
             messages.success(request,'Ativo incluido com sucesso')
-            return redirect('index')
+            return redirect('create')
 
     else:
         form = AssetForm()
@@ -123,7 +123,7 @@ def delete_lote(request):
     return redirect('index')
 
 # TYPE_ASSETS
-def indexTypeAssets(request):
+def index_type_asset(request):
     template_name = 'type_asset/index.html'
     assetTypes = AssetType.objects.all()
     

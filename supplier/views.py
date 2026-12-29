@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 from django.db.models import ProtectedError
 from .forms import SupplierForm
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden,JsonResponse
 
 def index(request):
     template_name = 'supplier/index.html'
@@ -26,6 +26,34 @@ def index(request):
     }
 
     return render(request, template_name, context)
+
+def create(request):
+    
+    if request.method == 'POST':
+        form = SupplierForm(request.POST)
+        print('#metodo POST')
+        if form.is_valid():
+            supplier = form.save()
+            print('#form VALIDO')
+            return JsonResponse({
+                'success': True,
+                'id': supplier.id,
+                'text': str(supplier)
+            })
+        print('#form INVALIDO')
+        return render(
+            request,
+            'supplier/create.html',
+            {'form': form},
+        )
+    
+    form = SupplierForm()
+
+    return render(
+        request,
+        'supplier/create.html',
+        {'form': form},
+    )
 
 def update(request, id):
     template_name = 'supplier/index.html'

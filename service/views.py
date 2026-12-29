@@ -65,6 +65,7 @@ def read_ufs(request, id_country):
             (c for c in countries if str(c['name']) == str(id_country)),
             None
         )
+        print(country)
 
         if not country:
             return JsonResponse([], safe=False)

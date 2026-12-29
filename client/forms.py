@@ -24,7 +24,8 @@ class ClientForm(forms.ModelForm):
             
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome'
+                'placeholder': 'Nome',
+                'data-uppercase': 'true'
             }),
             
 

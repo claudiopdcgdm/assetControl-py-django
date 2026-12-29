@@ -26,11 +26,12 @@ class WhareHouseForm(forms.ModelForm):
 
             'businessName': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome Fantasia'
+                'placeholder': 'Nome fantasia / Localidade',
+                'data-uppercase': 'true'
             }),
 
             'address': forms.Select(attrs={
-                'class': 'form-control',
+                'class': 'form-control select2',
                 'placeholder': 'Selecione',
                 'data-field': 'generic-select'
             }),

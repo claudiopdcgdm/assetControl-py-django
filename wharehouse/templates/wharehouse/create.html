@@ -1,4 +1,7 @@
- <form method="POST" class="user" id="formGeneric" action="{%url 'wharehouse_create'%}">
+{% load static %}
+<script src="{%static 'js/custom-masks.js'%}"></script>
+
+<form method="POST" class="user" id="formGeneric" action="{%url 'wharehouse_create'%}">
     
     {% csrf_token %}
 

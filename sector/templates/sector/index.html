@@ -60,125 +60,130 @@
                             {% endif %}
 
                             <div class="form-group">
+                                
+                                {% comment %} EMPRESA {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
-                                     {% comment %} EMPRESA {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1">
-                                            <div class="input-group w-100">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text bg-primary">
-                                                        <i class="text-white">Estabelecimento</i>
-                                                    </div>
-                                                </div>
-                                                {{ form.wharehouse }}
-                                            </div>
-                                            {% for error in form.wharehouse.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-                                        </div>
-                                    </div>
-                                    <div class="input-group mb-2 d-flex align-items-start w-100">
-                                        {% comment %} NOME {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1">
-                                            <div class="input-group w-100">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text bg-primary">
-                                                        <i class="text-white">Nome</i>
-                                                    </div>
-                                                </div>
-                                                {{ form.sector_name }}
-                                            </div>
-                                            {% for error in form.sector_name.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-                                        </div>
-
-                                        {% comment %} ANDAR {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1 ml-1">
-                                            <div class="input-group w-100">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text bg-primary">
-                                                        <i class="text-white">Piso/Andar</i>
-                                                    </div>
-                                                </div>
-                                                {{ form.floor }}
-                                            </div>
-                                            {% for error in form.floor.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-                                        </div>
-                                        {% comment %} POSTO (DUTY) {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1 ml-1">
-                                            <div class="input-group w-100">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text bg-primary">
-                                                        <i class="text-white">Posto</i>
-                                                    </div>
-                                                </div>
-                                                {{ form.post_work }}
-                                            </div>
-                                            {% for error in form.post_work.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-                                        </div>
-                                    
-                                        {% comment %} POSITION {% endcomment %}
-                                        <div class="d-flex flex-column flex-grow-1 ml-1">
-                                            <div class="input-group w-100">
-                                                <div class="input-group-prepend">
-                                                    <div class="input-group-text bg-primary">
-                                                        <i class="text-white">Estação</i>
-                                                    </div>
-                                                </div>
-                                                {{ form.station }}
-                                            </div>
-                                            {% for error in form.station.errors %}
-                                                <small class="text-danger">{{ error }}</small>
-                                            {% endfor %}
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="input-group mb-2 d-flex align-items-start w-100">
-                                     <div class="d-flex flex-column flex-grow-1">
+                                    <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
-                                                    <i class="text-white">Cliente</i>
+                                                    <i class="text-white">Estabelecimento</i>
                                                 </div>
                                             </div>
-                                            {{ form.client }}
-
-                                            <!-- BOTÃO ADICIONA NOVO CLIENTE -->
-                                            <a 
-                                                href="#"
-                                                data-toggle="modal"
-                                                data-target="#createModal"
-                                                data-field-target="id_client"
-                                                class="btn btn-success btn-xs ml-1"
-                                                data-url="{% url 'client_create'%}"
-                                            >
-                                                <i class="fas fa-plus text-white"></i>
-                                            </a>
+                                            {{ form.wharehouse }}
                                         </div>
-                                        
-                                        {% for error in form.client.errors %}
+                                        {% for error in form.wharehouse.errors %}
                                             <small class="text-danger">{{ error }}</small>
                                         {% endfor %}
-
-                                        
+                                    </div>
+                                </div>
+                                {% comment %} NOME {% endcomment %}
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Nome</i>
+                                                </div>
+                                            </div>
+                                            {{ form.sector_name }}
+                                        </div>
+                                        {% for error in form.sector_name.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
                                     </div>
 
-                                    <div class="form-check d-flex align-items-center ml-5">
-                                        {{ form.isActive }}
-                                        <label class="form-check-label ml-2 mb-0" for="{{ form.isActive.id_for_label }}">
-                                            Ativo
-                                        </label>
+                                    {% comment %} ANDAR {% endcomment %}
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Piso/Andar</i>
+                                                </div>
+                                            </div>
+                                            {{ form.floor }}
+                                        </div>
+                                        {% for error in form.floor.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
                                     </div>
-                                    {% for error in form.isActive.errors %}
+                                    {% comment %} POSTO (DUTY) {% endcomment %}
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Posto</i>
+                                                </div>
+                                            </div>
+                                            {{ form.post_work }}
+                                        </div>
+                                        {% for error in form.post_work.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                
+                                    {% comment %} POSITION {% endcomment %}
+                                    <div class="d-flex flex-column flex-grow-1 ml-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                <div class="input-group-text bg-primary">
+                                                    <i class="text-white">Estação</i>
+                                                </div>
+                                            </div>
+                                            {{ form.station }}
+                                        </div>
+                                        {% for error in form.station.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                    
+                                {% comment %} SELECT2 CLIENTE {% endcomment %}
+                                <div class="input-group mb-2 w-100 align-items-center">
+                                    <div class="input-group-prepend">
+                                        <div class="input-group-text bg-primary">
+                                            <i class="text-white">Cliente</i>
+                                        </div>
+                                    </div>
+                                    <!-- SELECT E ERROS -->
+                                    <div class="flex-grow-1">
+                                        {{ form.client }}
+                                        {% for error in form.client.errors %}
+
                                         <small class="text-danger">{{ error }}</small>
-                                    {% endfor %}
+                                        {% endfor %}
+                                    </div>
+                                    <!-- BOTÃO ADICIONA NOVO CLIENTE -->
+                                    <a 
+                                        href="#"
+                                        data-toggle="modal"
+                                        data-target="#createModal"
+                                        data-field-target="id_client"
+                                        class="btn btn-success btn-xs ml-1"
+                                        data-url="{% url 'client_create'%}"
+                                    >
+                                        <i class="fas fa-plus text-white"></i>
+                                    </a>
+                                </div>
+
+                                {% comment %} ATIVO/INATIVO {% endcomment %}
+                                <div class="input-group mb-2 d-flex align-items-start w-100">
+                                    <div class="d-flex flex-column flex-grow-1">
+                                        <div class="input-group w-100">
+                                            <div class="input-group-prepend">
+                                                {{ form.isActive }}
+                                            </div>
+                                            <label class="form-check-label ml-2 mb-0" for="{{ form.isActive.id_for_label }}">
+                                                Ativo
+                                            </label>
+                                        </div>
+                                        {% for error in form.isActive.errors %}
+                                            <small class="text-danger">{{ error }}</small>
+                                        {% endfor %}
+                                    </div>
                                 </div>
                                 
-                                
+                                {% comment %} DESCRIÇÃO {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
@@ -195,12 +200,13 @@
                                     </div>
                                 </div>
                                 
+                                {% comment %} ENDEREÇO {% endcomment %}
                                 <div class="input-group mb-2 d-flex align-items-start w-100">
                                     <div class="d-flex flex-column flex-grow-1">
                                         <div class="input-group w-100">
                                             <div class="input-group-prepend">
                                                 <div class="input-group-text bg-primary">
-                                                    <i class="text-white">Endereço</i>
+                                                    <i class="text-white">Localidade</i>
                                                 </div>
                                             </div>
                                             {{ form.internal_address }}
@@ -210,6 +216,7 @@
                                         {% endfor %}
                                     </div>
                                 </div>
+
 
                                 <!--SELECT 2 -->
                                 <div class="input-group mb-2 w-100 align-items-start">
@@ -228,6 +235,7 @@
                                     </div>
 
                                 </div>
+                                
                                 <hr>
                                 <div class="form-group row justify-content-end text-center">
                                     <div class="col-sm-2 mb-3">
