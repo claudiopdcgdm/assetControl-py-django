@@ -2,7 +2,9 @@ from django import forms
 from .models import Client
 
 class ClientForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+        required=False,
+    )
     class Meta:
         model = Client
 
@@ -22,7 +24,8 @@ class ClientForm(forms.ModelForm):
             
             'name': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Nome'
+                'placeholder': 'Nome',
+                'data-uppercase': 'true'
             }),
             
 

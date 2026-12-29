@@ -2,7 +2,9 @@ from django import forms
 from .models import Assets,AssetType
 
 class AssetTypeForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+            required=False,
+    )
     class Meta:
         model = AssetType
 
@@ -18,7 +20,9 @@ class AssetTypeForm(forms.ModelForm):
         }
 
 class AssetForm(forms.ModelForm):
-
+    check = forms.BooleanField(
+        required=False,
+    )
     class Meta:
         model = Assets
 
@@ -120,6 +124,6 @@ class AssetForm(forms.ModelForm):
             }),
 
             'supplier': forms.SelectMultiple(attrs={
-                'class': 'form-control'
+                'class': 'form-control select2'
             }),
         }

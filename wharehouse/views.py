@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect, get_object_or_404
 from django.http import HttpResponseForbidden, HttpResponse, JsonResponse
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from django.db.models import ProtectedError
 
@@ -102,4 +103,34 @@ def delete(request, id):
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta EMPRESA, pois existem ATIVOS vinculados.')
         return redirect('wharehouse_index')
+    return redirect('wharehouse_index')
+
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('wharehouse_index')
+
+    try:
+        wharehouse = WhareHouse.objects.filter(id__in=ids)
+        quantidade = wharehouse.count()
+
+        wharehouse.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem EMPRESAS vinculados a outros registros.'
+        )
+
     return redirect('wharehouse_index')

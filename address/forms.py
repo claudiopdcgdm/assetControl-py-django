@@ -7,7 +7,7 @@ class AddressForm(forms.ModelForm):
         required=True,
         widget=forms.Select(attrs={
             'class': 'form-control',
-            'id': 'id_country'
+            'id': 'id_country',
         })
     )
     
@@ -25,6 +25,9 @@ class AddressForm(forms.ModelForm):
             'class': 'form-control',
             'id': 'id_city'
         })
+    )
+    check = forms.BooleanField(
+        required=False,
     )
     
     class Meta:
@@ -47,7 +50,8 @@ class AddressForm(forms.ModelForm):
 
             'street': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Rua'
+                'placeholder': 'Rua',
+                'data-uppercase': 'true'
             }),
 
             # 'country': forms.Select(attrs={

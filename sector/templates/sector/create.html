@@ -1,3 +1,8 @@
+
+{%load static%}
+{% comment %} <script src="{%static 'js/custom-scripts.js'%}"></script> {% endcomment %}
+<script src="{%static 'js/custom-masks.js'%}"></script>
+
 <form method="POST" class="user" id="formGeneric" action="{%url 'sector_create'%}">
 {% csrf_token %}
 
@@ -9,7 +14,8 @@
 
 <div class="form-group">
     <div class="input-group mb-2 d-flex align-items-start w-100">
-            {% comment %} EMPRESA {% endcomment %}
+            
+        {% comment %} EMPRESA {% endcomment %}
             <div class="d-flex flex-column flex-grow-1">
                 <div class="input-group w-100">
                     <div class="input-group-prepend">
@@ -17,15 +23,16 @@
                             <i class="text-white">Estabelecimento</i>
                         </div>
                     </div>
-                    {{ form.wharehouse }}
+                    {{ form.wharehouse }} 
                 </div>
                 {% for error in form.wharehouse.errors %}
                     <small class="text-danger">{{ error }}</small>
                 {% endfor %}
             </div>
         </div>
+
+        {% comment %} NOME {% endcomment %}
         <div class="input-group mb-2 d-flex align-items-start w-100">
-            {% comment %} NOME {% endcomment %}
             <div class="d-flex flex-column flex-grow-1">
                 <div class="input-group w-100">
                     <div class="input-group-prepend">
@@ -96,7 +103,7 @@
                 {{ form.client }}
 
                 <!-- BOTÃO ADICIONA NOVO CLIENTE -->
-                <a 
+                {% comment %} <a 
                     href="#"
                     data-toggle="modal"
                     data-target="#createModal"
@@ -105,7 +112,7 @@
                     data-url="{% url 'client_create'%}"
                 >
                     <i class="fas fa-plus text-white"></i>
-                </a>
+                </a> {% endcomment %}
             </div>
             
             {% for error in form.client.errors %}
@@ -157,22 +164,6 @@
             {% endfor %}
         </div>
     </div>
-
-    <div class="input-group mb-2 d-flex align-items-start w-100">
-        <div class="d-flex flex-column flex-grow-1">
-            <div class="input-group w-100">
-                <div class="input-group-prepend">
-                    <div class="input-group-text bg-primary">
-                        <i class="text-white">Ativos</i>
-                    </div>
-                </div>
-                {{ form.equipments }}
-            </div>
-            {% for error in form.equipments.errors %}
-                <small class="text-danger">{{ error }}</small>
-            {% endfor %}
-        </div>
-    </div>
     <hr>
     <div class="form-group row justify-content-end text-center">
         <div class="col-sm-2 mb-3">
@@ -182,16 +173,16 @@
         </div>
 
         <div class="col-sm-2 mb-3">
-            <a href="{% url 'sector_index' %}" class="btn btn-danger btn-block">
+            <button type="button" class="btn btn-danger btn-block" data-dismiss="modal">
                 <i class="fas fa-times fa-fw"></i>
-            </a>
+            </button>
         </div>
     </div>
 </div>
 
 <hr>
 </form>
-<script>
+{% comment %} <script>
 // GENERATE internal_address AUTOMATICALLY (SECTOR)
 $(document).ready(function () {
 
@@ -241,4 +232,4 @@ $(document).ready(function () {
     generateinternal_address();
 
 });
-</script>
+</script> {% endcomment %}

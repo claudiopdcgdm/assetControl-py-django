@@ -1,6 +1,7 @@
 from django.shortcuts import render,redirect, get_object_or_404
 from django.contrib import messages
 from django.db.models import ProtectedError
+from django.views.decorators.http import require_POST
 from .models import Client
 from .forms import ClientForm
 from django.http import HttpResponseForbidden,JsonResponse
@@ -101,4 +102,34 @@ def delete(request,id):
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta CLIENTE, pois existem ITENS vinculados.')
             return redirect('client_index')
+    return redirect('client_index')
+
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('client_index')
+
+    try:
+        client = Client.objects.filter(id__in=ids)
+        quantidade = client.count()
+
+        client.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem CLIENTES vinculados a outros registros.'
+        )
+
     return redirect('client_index')

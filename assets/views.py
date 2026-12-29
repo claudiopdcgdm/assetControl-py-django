@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
+from django.views.decorators.http import require_POST
 from django.http import HttpResponseForbidden,JsonResponse
 from .models import Assets,AssetType
 from .forms import AssetForm, AssetTypeForm
@@ -9,8 +10,10 @@ from django.db.models import ProtectedError
 def index(request):
     template_name = 'asset/index.html'
     assets = Assets.objects.all().order_by('-create_at')
+    form = AssetForm()
     context = {
         'assets': assets,
+        'form': form,  #por causa do checkbox acções
     }
     return render(request, template_name, context)
 
@@ -23,7 +26,7 @@ def create(request):
         if form.is_valid():
             form.save()
             messages.success(request,'Ativo incluido com sucesso')
-            return redirect('index')
+            return redirect('create')
 
     else:
         form = AssetForm()
@@ -89,8 +92,38 @@ def delete(request, id):
             messages.warning(request,'Não é possível excluir esta A ATIVO, pois existem ITENS vinculadas.')
         return redirect('index')
 
+@require_POST
+def delete_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('index')
+
+    try:
+        assets = Assets.objects.filter(id__in=ids)
+        quantidade = assets.count()
+
+        assets.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem setores vinculados a outros registros.'
+        )
+
+    return redirect('index')
+
 # TYPE_ASSETS
-def indexTypeAssets(request):
+def index_type_asset(request):
     template_name = 'type_asset/index.html'
     assetTypes = AssetType.objects.all()
     
@@ -159,7 +192,7 @@ def update_type_asset(request, id):
         'assetTypes': assetTypes,
         'assetType': assetType
     }
-
+    
     return render(request, template_name, context)
 
 def details_type_asset(request, id):
@@ -170,6 +203,7 @@ def details_type_asset(request, id):
     context = {
         'assetType':assetType
     }
+    
     return render(request, template_name, context)
 
 def delete_type_asset(request, id):
@@ -182,4 +216,34 @@ def delete_type_asset(request, id):
         except ProtectedError:
             messages.warning(request,'Não é possível excluir esta TIPO, pois existem ATIVOS vinculadas.')
         return redirect('index_type_asset')
+    return redirect('index_type_asset')
+
+@require_POST
+def delete_type_lote(request):
+
+    ids = request.POST.getlist('ids[]')
+    print("##### ids informados ###")
+    print(ids)
+
+    if not ids:
+        messages.warning(request, 'Nenhum registro selecionado.')
+        return redirect('index_type_asset')
+
+    try:
+        asset_type = AssetType.objects.filter(id__in=ids)
+        quantidade = asset_type.count()
+
+        asset_type.delete()
+
+        messages.success(
+            request,
+            f'{quantidade} registro(s) excluído(s) com sucesso!'
+        )
+
+    except ProtectedError:
+        messages.error(
+            request,
+            'Não foi possível excluir. Existem EMPRESAS vinculados a outros registros.'
+        )
+
     return redirect('index_type_asset')

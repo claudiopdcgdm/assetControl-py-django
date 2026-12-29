@@ -1,37 +1,16 @@
  
 <div class="col-sm-12">
 
-        <div class="form-group row">
+        {% comment %} <div class="form-group row">
             <div class="col-sm-3">
                 <label class="font-weight-bold">Codigo:</label>
-                
             </div>
             <div class="col-sm-3">
                 <p>{{ sector.id }}</p>
             </div>
             
-        </div>
-        <div class="form-group row">
-            <div class="col-sm-3">
-                <label class="font-weight-bold">Nome:</label>
-                
-            </div>
-            <div class="col-sm-3">
-                <p>{{ sector.sector_name }}</p>
-            </div>
-            
+        </div> {% endcomment %}
 
-        </div>
-        <div class="form-group row">
-            <div class="col-sm-3">
-                <label class="font-weight-bold">Posto:</label>
-                
-            </div>
-            <div class="col-sm-3">
-                <p>{{ sector.post_work }}</p>
-            </div>
-            
-        </div>
         <div class="form-group row">
             <div class="col-sm-3">
                 <label class="font-weight-bold">Cliente:</label>
@@ -40,8 +19,59 @@
             <div class="col-sm-3">
                 <p>{{ sector.client }}</p>
             </div>
-            
         </div>
+
+        <div class="form-group row">
+            <div class="col-sm-3">
+                <label class="font-weight-bold">Setor:</label>
+                
+            </div>
+            <div class="col-sm-3">
+                <p>{{ sector.sector_name }}</p>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-3">
+                <label class="font-weight-bold">Andar:</label>
+                
+            </div>
+            <div class="col-sm-3">
+                <p>{{ sector.floor }}</p>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-3">
+                <label class="font-weight-bold">Posto:</label>
+                
+            </div>
+            <div class="col-sm-3">
+                <p>{{ sector.post_work }}</p>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <div class="col-sm-3">
+                <label class="font-weight-bold">Estação:</label>
+                
+            </div>
+            <div class="col-sm-3">
+                <p>{{ sector.station }}</p>
+            </div>
+        </div>
+        
+        <div class="form-group row">
+            <div class="col-sm-3">
+                <label class="font-weight-bold">Descrição:</label>
+                
+            </div>
+            <div class="col-sm-3">
+                <p>{{ sector.description }}</p>
+            </div>
+        </div>
+        
+
         <div class="form-group row">
             <div class="col-sm-3">
                 <label class="font-weight-bold">Ativo:</label>

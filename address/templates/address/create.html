@@ -1,6 +1,7 @@
  {%load static%}
  <script src="{%static 'ajax/scripts.js'%}"></script>
- 
+ <script src="{%static 'js/custom-masks.js'%}"></script>
+
  <form method="POST" class="user" id="formGeneric" action="{%url 'address_create'%}">
     {% csrf_token %}
 
@@ -103,3 +104,4 @@
         </div>
     </div>
 </form>
+

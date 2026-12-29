@@ -32,6 +32,7 @@ def index(request):
 
     return render(request, template_name, context)
 
+
 def create(request):
     template_name = 'sector/create.html'
     if request.method == 'POST':
@@ -39,12 +40,12 @@ def create(request):
 
         if form.is_valid():
             sector = form.save()
-
-            return JsonResponse({
+            result = JsonResponse({
                 'success': True,
                 'id': sector.id,
                 'text': str(sector)
             })
+            return result
 
         return render(
             request,
@@ -102,29 +103,6 @@ def update(request, id):
     }
 
     return render(request, template_name, context)
-# def update(request, id):
-#     template_name = 'sector/index.html'
-    
-#     sector = get_object_or_404(Sector, id=id)
-#     sectors = Sector.objects.all()
-
-#     if request.method == 'POST':
-#         form = SectorForm(request.POST, instance=sector)
-
-#         if form.is_valid():
-#             form.save()
-#             messages.success(request,f"{sector.internal_address} atualiado com sucesso")
-#             return redirect('sector_index')
-#     else:
-#         form = SectorForm(instance=sector)
-
-#     context = {
-#         'form': form,
-#         'sectors': sectors,
-#         'sector': sectors
-#     }
-
-#     return render(request, template_name, context)
 
 # flag_view=false(deleção), flag_view=true (visual para detalhes, esconde os botões)
 def detail(request,id,flag_view=True):
